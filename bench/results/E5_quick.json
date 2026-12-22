@@ -1,0 +1,4788 @@
+{
+ "experiment": "E5",
+ "title": "Resilience: fallback and circuit breaker under fault injection",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:49:11+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.5205078125,
+   2.154296875,
+   2.68115234375
+  ],
+  "experiment_started_utc": "2026-12-22T16:51:55Z"
+ },
+ "elapsed_s": 66.9,
+ "params": {
+  "p_fail": [
+   0.0,
+   0.5
+  ],
+  "n_per_cell": 24,
+  "pool_models": 6,
+  "pool_per_model": 4,
+  "timeline": {
+   "healthy_s": 6,
+   "outage_s": 6,
+   "recovery_s": 40,
+   "rate": 8
+  },
+  "timeout_p": 0.3,
+  "provider_timeout_s": 1.0,
+  "timeout_n": 12,
+  "conc": 4,
+  "upstream_ms": 50
+ },
+ "fail_sweep": {
+  "0.0": {
+   "no_fallback": {
+    "n": 24,
+    "success": 24,
+    "success_rate": [
+     1.0,
+     0.8620237953250198,
+     1.0
+    ],
+    "p95_ms_all": [
+     102.27859830101805,
+     90.1133838990063,
+     112.5839160013129
+    ],
+    "p50_ms_all": 71.25950000045123,
+    "p95_ms_success": 102.27859830101805,
+    "attempts_per_request": 1.0,
+    "wasted_attempts_per_request": 0.0,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback": {
+    "n": 24,
+    "success": 24,
+    "success_rate": [
+     1.0,
+     0.8620237953250198,
+     1.0
+    ],
+    "p95_ms_all": [
+     86.18422064919285,
+     79.96436260551945,
+     88.01841600143234
+    ],
+    "p50_ms_all": 74.46279150099144,
+    "p95_ms_success": 86.18422064919285,
+    "attempts_per_request": 1.0,
+    "wasted_attempts_per_request": 0.0,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback_breaker": {
+    "n": 24,
+    "success": 24,
+    "success_rate": [
+     1.0,
+     0.8620237953250198,
+     1.0
+    ],
+    "p95_ms_all": [
+     65.96581434841937,
+     64.16059093862259,
+     66.35212499895715
+    ],
+    "p50_ms_all": 63.62981250276789,
+    "p95_ms_success": 65.96581434841937,
+    "attempts_per_request": 1.0,
+    "wasted_attempts_per_request": 0.0,
+    "primary_attempts_per_request": 1.0
+   }
+  },
+  "0.5": {
+   "no_fallback": {
+    "n": 24,
+    "success": 12,
+    "success_rate": [
+     0.5,
+     0.3142742581957335,
+     0.6857257418042665
+    ],
+    "p95_ms_all": [
+     73.22909649883513,
+     64.71767545737293,
+     74.56383400131017
+    ],
+    "p50_ms_all": 40.13233350269729,
+    "p95_ms_success": 73.91641524973238,
+    "attempts_per_request": 1.0,
+    "wasted_attempts_per_request": 0.5,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback": {
+    "n": 24,
+    "success": 24,
+    "success_rate": [
+     1.0,
+     0.8620237953250198,
+     1.0
+    ],
+    "p95_ms_all": [
+     88.4092125495954,
+     86.19915673967625,
+     90.04550000099698
+    ],
+    "p50_ms_all": 77.9124584987585,
+    "p95_ms_success": 88.4092125495954,
+    "attempts_per_request": 1.5833333333333333,
+    "wasted_attempts_per_request": 0.5833333333333334,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback_breaker": {
+    "n": 24,
+    "success": 24,
+    "success_rate": [
+     1.0,
+     0.8620237953250198,
+     1.0
+    ],
+    "p95_ms_all": [
+     85.30582510047675,
+     66.41324999873177,
+     97.06187499978114
+    ],
+    "p50_ms_all": 64.50487450092623,
+    "p95_ms_success": 85.30582510047675,
+    "attempts_per_request": 1.4166666666666667,
+    "wasted_attempts_per_request": 0.4166666666666667,
+    "primary_attempts_per_request": 1.0
+   }
+  }
+ },
+ "timeout_sweep": {
+  "0.3": {
+   "no_fallback": {
+    "n": 12,
+    "success": 10,
+    "success_rate": [
+     0.8333333333333334,
+     0.5519691377470266,
+     0.9530348578161463
+    ],
+    "p95_ms_all": [
+     1025.3750767516976,
+     79.70452485042188,
+     1032.3099580018607
+    ],
+    "p50_ms_all": 75.88954199854925,
+    "p95_ms_success": 82.05664605084166,
+    "attempts_per_request": 1.0,
+    "wasted_attempts_per_request": 0.16666666666666666,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback": {
+    "n": 12,
+    "success": 12,
+    "success_rate": [
+     1.0,
+     0.7575059933447592,
+     1.0
+    ],
+    "p95_ms_all": [
+     1122.000204350843,
+     1074.1836585519195,
+     1124.509625002247
+    ],
+    "p50_ms_all": 109.7234170010779,
+    "p95_ms_success": 1122.000204350843,
+    "attempts_per_request": 1.4166666666666667,
+    "wasted_attempts_per_request": 0.4166666666666667,
+    "primary_attempts_per_request": 1.0
+   },
+   "fallback_breaker": {
+    "n": 12,
+    "success": 12,
+    "success_rate": [
+     1.0,
+     0.7575059933447592,
+     1.0
+    ],
+    "p95_ms_all": [
+     1075.151593901137,
+     66.67381430831485,
+     1075.3872920031426
+    ],
+    "p50_ms_all": 63.72470850146783,
+    "p95_ms_success": 1075.151593901137,
+    "attempts_per_request": 1.25,
+    "wasted_attempts_per_request": 0.25,
+    "primary_attempts_per_request": 1.0
+   }
+  }
+ },
+ "timeline": {
+  "params": {
+   "healthy_s": 6,
+   "outage_s": 6,
+   "recovery_s": 40,
+   "rate": 8
+  },
+  "requests": [
+   {
+    "t": 0.012412833002599655,
+    "status": 200,
+    "lat_ms": 64.33887499952107,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.12711208300243015,
+    "status": 200,
+    "lat_ms": 67.41429199973936,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.2522059580005589,
+    "status": 200,
+    "lat_ms": 71.25245800125413,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.37729920800120453,
+    "status": 200,
+    "lat_ms": 78.11025000046357,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.5022393330000341,
+    "status": 200,
+    "lat_ms": 75.1490830007242,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.62726716600082,
+    "status": 200,
+    "lat_ms": 77.13241699821083,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.7509104580021813,
+    "status": 200,
+    "lat_ms": 76.51508299750276,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 0.8771682910009986,
+    "status": 200,
+    "lat_ms": 68.8730840010976,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.0011098329996457,
+    "status": 200,
+    "lat_ms": 67.44616700234474,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.1272135409999464,
+    "status": 200,
+    "lat_ms": 75.75879200157942,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.2522461250009655,
+    "status": 200,
+    "lat_ms": 74.07570799841778,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.3772235409996938,
+    "status": 200,
+    "lat_ms": 77.37495900073554,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.5022857500007376,
+    "status": 200,
+    "lat_ms": 75.78641600048286,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.6272580410004593,
+    "status": 200,
+    "lat_ms": 75.47550000163028,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.7522131250007078,
+    "status": 200,
+    "lat_ms": 80.69687500028522,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 1.8772066250021453,
+    "status": 200,
+    "lat_ms": 75.42233300046064,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.0023805830023775,
+    "status": 200,
+    "lat_ms": 78.6307919988758,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.127242250000563,
+    "status": 200,
+    "lat_ms": 70.58070800121641,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.2521967079992464,
+    "status": 200,
+    "lat_ms": 77.47583300078986,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.3753240830010327,
+    "status": 200,
+    "lat_ms": 68.79829199897358,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.501343915999314,
+    "status": 200,
+    "lat_ms": 68.94137500057695,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.6270968329990865,
+    "status": 200,
+    "lat_ms": 65.7337920019927,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.752175707999413,
+    "status": 200,
+    "lat_ms": 72.79112499963958,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 2.8766483330000483,
+    "status": 200,
+    "lat_ms": 68.80725000155508,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.0020957500018994,
+    "status": 200,
+    "lat_ms": 62.93729100070777,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.1258797910013527,
+    "status": 200,
+    "lat_ms": 67.73524999880465,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.252219165999122,
+    "status": 200,
+    "lat_ms": 73.33545900110039,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.3771318750004866,
+    "status": 200,
+    "lat_ms": 67.19183300083387,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.5021192080021137,
+    "status": 200,
+    "lat_ms": 69.39216699902317,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.6272414160011976,
+    "status": 200,
+    "lat_ms": 80.27674999902956,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.752208707999671,
+    "status": 200,
+    "lat_ms": 76.77308300117147,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 3.8772032500019122,
+    "status": 200,
+    "lat_ms": 72.84170799903222,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.00224791599976,
+    "status": 200,
+    "lat_ms": 77.59654199981014,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.127235457999632,
+    "status": 200,
+    "lat_ms": 73.6845000028552,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.252243250000902,
+    "status": 200,
+    "lat_ms": 75.68754100066144,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.3767361659993185,
+    "status": 200,
+    "lat_ms": 76.97587500297232,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.502200625000114,
+    "status": 200,
+    "lat_ms": 75.08700000107638,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.627271290999488,
+    "status": 200,
+    "lat_ms": 76.16933400277048,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.7522291660025076,
+    "status": 200,
+    "lat_ms": 76.96716699865647,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 4.877290874999744,
+    "status": 200,
+    "lat_ms": 75.27133300027344,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.0022400000016205,
+    "status": 200,
+    "lat_ms": 76.20104099987657,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.127243291000923,
+    "status": 200,
+    "lat_ms": 76.66437499938183,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.252220541002316,
+    "status": 200,
+    "lat_ms": 76.66995899853646,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.377196207999077,
+    "status": 200,
+    "lat_ms": 83.5982500029786,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.5022257910022745,
+    "status": 200,
+    "lat_ms": 77.71225000033155,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.627231000002212,
+    "status": 200,
+    "lat_ms": 79.45466599994688,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.752239583001938,
+    "status": 200,
+    "lat_ms": 73.47591699726763,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 5.878617250000389,
+    "status": 200,
+    "lat_ms": 88.99412499886239,
+    "provider": "ollama",
+    "attempts": 2,
+    "fallback": true
+   },
+   {
+    "t": 6.003690583002026,
+    "status": 200,
+    "lat_ms": 75.67154199932702,
+    "provider": "ollama",
+    "attempts": 2,
+    "fallback": true
+   },
+   {
+    "t": 6.127240416000859,
+    "status": 200,
+    "lat_ms": 78.51608399869292,
+    "provider": "ollama",
+    "attempts": 2,
+    "fallback": true
+   },
+   {
+    "t": 6.251031957999658,
+    "status": 200,
+    "lat_ms": 69.41612499940675,
+    "provider": "ollama",
+    "attempts": 2,
+    "fallback": true
+   },
+   {
+    "t": 6.375425791000453,
+    "status": 200,
+    "lat_ms": 61.92170899885241,
+    "provider": "ollama",
+    "attempts": 2,
+    "fallback": true
+   },
+   {
+    "t": 6.500202625000384,
+    "status": 200,
+    "lat_ms": 60.026291001122445,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 6.627134041002137,
+    "status": 200,
+    "lat_ms": 69.55879199813353,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 6.752094375002343,
+    "status": 200,
+    "lat_ms": 94.01595799863571,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 6.877134375001333,
+    "status": 200,
+    "lat_ms": 102.14520799854654,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.011103666001873,
+    "status": 200,
+    "lat_ms": 137.31749999715248,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.125738665999961,
+    "status": 200,
+    "lat_ms": 90.06183400197187,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.250199875001272,
+    "status": 200,
+    "lat_ms": 74.30558299893164,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.375130915999762,
+    "status": 200,
+    "lat_ms": 60.40970899994136,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.500886541001819,
+    "status": 200,
+    "lat_ms": 61.34183399990434,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.625324041000567,
+    "status": 200,
+    "lat_ms": 63.43795900102123,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.750090707999334,
+    "status": 200,
+    "lat_ms": 59.96179200155893,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 7.876647500001127,
+    "status": 200,
+    "lat_ms": 62.971415998617886,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.00069245800114,
+    "status": 200,
+    "lat_ms": 65.6736249984533,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.125477041001432,
+    "status": 200,
+    "lat_ms": 68.8012089995027,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.252323125001567,
+    "status": 200,
+    "lat_ms": 76.3181660004193,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.377214415999333,
+    "status": 200,
+    "lat_ms": 79.76612499987823,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.5022979580026,
+    "status": 200,
+    "lat_ms": 79.81820799977868,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.627250875000755,
+    "status": 200,
+    "lat_ms": 76.99929099908331,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.752229000001535,
+    "status": 200,
+    "lat_ms": 77.08849999835365,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 8.876903541000502,
+    "status": 200,
+    "lat_ms": 74.05366700186278,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.002211582999735,
+    "status": 200,
+    "lat_ms": 79.71387500219862,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.127201125000283,
+    "status": 200,
+    "lat_ms": 73.9860409994435,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.252216290999058,
+    "status": 200,
+    "lat_ms": 75.89866700072889,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.376434166002582,
+    "status": 200,
+    "lat_ms": 73.03608399888617,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.502215791002527,
+    "status": 200,
+    "lat_ms": 80.02958399811178,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.625391083001887,
+    "status": 200,
+    "lat_ms": 74.76562499869033,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.752225625001302,
+    "status": 200,
+    "lat_ms": 78.04879099785467,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 9.878010791002453,
+    "status": 200,
+    "lat_ms": 82.77029199962271,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.001539000000776,
+    "status": 200,
+    "lat_ms": 81.02158299880102,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.127323250002519,
+    "status": 200,
+    "lat_ms": 81.88216599955922,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.252153249999537,
+    "status": 200,
+    "lat_ms": 67.74766600210569,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.377163916000427,
+    "status": 200,
+    "lat_ms": 63.51337500018417,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.5020848330023,
+    "status": 200,
+    "lat_ms": 66.11216699820943,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.627214541000285,
+    "status": 200,
+    "lat_ms": 73.53179200072191,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.752255999999761,
+    "status": 200,
+    "lat_ms": 79.05937500254367,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 10.87724050000179,
+    "status": 200,
+    "lat_ms": 70.26391599720228,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.002190458002588,
+    "status": 200,
+    "lat_ms": 76.8121249966498,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.127253416001622,
+    "status": 200,
+    "lat_ms": 76.87095899746055,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.252267500000016,
+    "status": 200,
+    "lat_ms": 75.03366600212757,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.377229000001535,
+    "status": 200,
+    "lat_ms": 73.19749999805936,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.502274916001625,
+    "status": 200,
+    "lat_ms": 74.33737499741255,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.62647141600246,
+    "status": 200,
+    "lat_ms": 78.74795899988385,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.752179291001084,
+    "status": 200,
+    "lat_ms": 62.88558400046895,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 11.878365583001141,
+    "status": 200,
+    "lat_ms": 69.38562499999534,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.003299457999674,
+    "status": 200,
+    "lat_ms": 72.35154199952376,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.127221041002485,
+    "status": 200,
+    "lat_ms": 77.5041249980859,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.252296458002093,
+    "status": 200,
+    "lat_ms": 72.78458299697377,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.377258250002342,
+    "status": 200,
+    "lat_ms": 77.24208299987367,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.502096083000652,
+    "status": 200,
+    "lat_ms": 72.04762499895878,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.627245874999062,
+    "status": 200,
+    "lat_ms": 77.37483300297754,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.751757375001034,
+    "status": 200,
+    "lat_ms": 71.3595829984115,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 12.877281541001139,
+    "status": 200,
+    "lat_ms": 78.95804199870327,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.00037441600216,
+    "status": 200,
+    "lat_ms": 73.37999999799649,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.127269208001962,
+    "status": 200,
+    "lat_ms": 79.1514169977745,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.251346749999357,
+    "status": 200,
+    "lat_ms": 81.09370800229954,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.377292125001986,
+    "status": 200,
+    "lat_ms": 79.15554099963629,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.502277457999298,
+    "status": 200,
+    "lat_ms": 81.90483300131746,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.6272635000023,
+    "status": 200,
+    "lat_ms": 75.67604099676828,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.752226291002444,
+    "status": 200,
+    "lat_ms": 71.57366699902923,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 13.877263958002004,
+    "status": 200,
+    "lat_ms": 76.97579199884785,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.002254958002595,
+    "status": 200,
+    "lat_ms": 77.31295799749205,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.127228290999483,
+    "status": 200,
+    "lat_ms": 77.02274999974179,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.252210500002548,
+    "status": 200,
+    "lat_ms": 77.12824999907752,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.37725995800065,
+    "status": 200,
+    "lat_ms": 75.71416700011468,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.500745000001189,
+    "status": 200,
+    "lat_ms": 72.77270800113911,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.627284958001837,
+    "status": 200,
+    "lat_ms": 76.33633300065412,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.752218916000857,
+    "status": 200,
+    "lat_ms": 75.07975000044098,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 14.875235625000641,
+    "status": 200,
+    "lat_ms": 74.89120800164528,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.00230454100165,
+    "status": 200,
+    "lat_ms": 85.53799999936018,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.127222250001068,
+    "status": 200,
+    "lat_ms": 77.97574999858625,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.25225683300232,
+    "status": 200,
+    "lat_ms": 78.06729199728579,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.377214832999016,
+    "status": 200,
+    "lat_ms": 78.29670800128952,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.50228833300207,
+    "status": 200,
+    "lat_ms": 80.08570799938752,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.626514957999461,
+    "status": 200,
+    "lat_ms": 74.02179200289538,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.750459041002614,
+    "status": 200,
+    "lat_ms": 77.39220899748034,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 15.875753958000132,
+    "status": 200,
+    "lat_ms": 72.62720799917588,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.00230895799905,
+    "status": 200,
+    "lat_ms": 79.82170800096355,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.125252750000072,
+    "status": 200,
+    "lat_ms": 80.82979100072407,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.250868625000294,
+    "status": 200,
+    "lat_ms": 68.22891599949799,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.377121041001374,
+    "status": 200,
+    "lat_ms": 69.80850000036298,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.502193791002355,
+    "status": 200,
+    "lat_ms": 78.83362499705981,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.626085541000066,
+    "status": 200,
+    "lat_ms": 76.98154199897544,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.752234291001514,
+    "status": 200,
+    "lat_ms": 76.93720899987966,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 16.877264540999022,
+    "status": 200,
+    "lat_ms": 78.01058400218608,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.002217875000497,
+    "status": 200,
+    "lat_ms": 77.43212499917718,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.127248666001833,
+    "status": 200,
+    "lat_ms": 73.56529199751094,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.252293125002325,
+    "status": 200,
+    "lat_ms": 74.86287499705213,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.377270125001814,
+    "status": 200,
+    "lat_ms": 74.52595799986739,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.50177904100201,
+    "status": 200,
+    "lat_ms": 73.86050000059186,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.62727445800192,
+    "status": 200,
+    "lat_ms": 71.69633299781708,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.752263958002004,
+    "status": 200,
+    "lat_ms": 75.2564579997852,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 17.87726716600082,
+    "status": 200,
+    "lat_ms": 80.1179170011892,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.002334291002626,
+    "status": 200,
+    "lat_ms": 69.96704199991655,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.127239458000986,
+    "status": 200,
+    "lat_ms": 77.88595799866016,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.252243499999167,
+    "status": 200,
+    "lat_ms": 73.98295800157939,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.377223457999207,
+    "status": 200,
+    "lat_ms": 77.64029200188816,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.50094262499988,
+    "status": 200,
+    "lat_ms": 72.46483299968531,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.627240791000077,
+    "status": 200,
+    "lat_ms": 71.41154200144229,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.752098832999764,
+    "status": 200,
+    "lat_ms": 68.0232500017155,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 18.877205625001807,
+    "status": 200,
+    "lat_ms": 79.11891599724186,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.000834333000967,
+    "status": 200,
+    "lat_ms": 73.50383299854002,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.12571575000038,
+    "status": 200,
+    "lat_ms": 76.38833300006809,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.251049875001627,
+    "status": 200,
+    "lat_ms": 78.08166600079858,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.377266833002068,
+    "status": 200,
+    "lat_ms": 80.7888749986887,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.502289874999406,
+    "status": 200,
+    "lat_ms": 85.18070799982524,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.62724304099902,
+    "status": 200,
+    "lat_ms": 76.38037500146311,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.7522600830016,
+    "status": 200,
+    "lat_ms": 76.41737499943702,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 19.8772922499993,
+    "status": 200,
+    "lat_ms": 78.21020800111,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.00184462499965,
+    "status": 200,
+    "lat_ms": 79.37616600247566,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.127220291000413,
+    "status": 200,
+    "lat_ms": 75.17054200070561,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.25222591599959,
+    "status": 200,
+    "lat_ms": 73.44608399944264,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.377278250001837,
+    "status": 200,
+    "lat_ms": 78.46904100006213,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.50226970800213,
+    "status": 200,
+    "lat_ms": 76.16562499970314,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.62727333300063,
+    "status": 200,
+    "lat_ms": 77.7315000013914,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.752110707999236,
+    "status": 200,
+    "lat_ms": 67.13212500108057,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 20.875280500000372,
+    "status": 200,
+    "lat_ms": 69.45395799994003,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.00226716600082,
+    "status": 200,
+    "lat_ms": 81.19154200176126,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.127223875002528,
+    "status": 200,
+    "lat_ms": 76.95816599880345,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.252205708002293,
+    "status": 200,
+    "lat_ms": 77.74304199847393,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.37725654099995,
+    "status": 200,
+    "lat_ms": 76.77320900256746,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.502319416002138,
+    "status": 200,
+    "lat_ms": 75.3534169998602,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.6271794580025,
+    "status": 200,
+    "lat_ms": 62.61924999853363,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.75053466600002,
+    "status": 200,
+    "lat_ms": 66.60545900012949,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 21.875631416001852,
+    "status": 200,
+    "lat_ms": 70.3159999975469,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.00227433300097,
+    "status": 200,
+    "lat_ms": 77.25254199976916,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.125180791001185,
+    "status": 200,
+    "lat_ms": 71.20695900084684,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.25222612500147,
+    "status": 200,
+    "lat_ms": 76.3501660003385,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.37542666599984,
+    "status": 200,
+    "lat_ms": 81.95812499980093,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.502251875001093,
+    "status": 200,
+    "lat_ms": 78.15679099803674,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.62713000000076,
+    "status": 200,
+    "lat_ms": 70.11050000073737,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.752203915999416,
+    "status": 200,
+    "lat_ms": 74.62445900091552,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 22.877220582999144,
+    "status": 200,
+    "lat_ms": 77.09591700040619,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.002226958000392,
+    "status": 200,
+    "lat_ms": 76.92800000222633,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.127288083000167,
+    "status": 200,
+    "lat_ms": 70.57987500229501,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.25221408300058,
+    "status": 200,
+    "lat_ms": 76.183500001207,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.377235208001366,
+    "status": 200,
+    "lat_ms": 75.25387499845237,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.502218083001935,
+    "status": 200,
+    "lat_ms": 76.4605419972213,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.62731154100038,
+    "status": 200,
+    "lat_ms": 74.65445900015766,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.752234375002445,
+    "status": 200,
+    "lat_ms": 75.77520799895865,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 23.877302541000972,
+    "status": 200,
+    "lat_ms": 73.94233399827499,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.0022487080023,
+    "status": 200,
+    "lat_ms": 71.41958299689577,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.12528525000016,
+    "status": 200,
+    "lat_ms": 70.6055410009867,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.250526791001903,
+    "status": 200,
+    "lat_ms": 74.12720899810665,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.377225583000836,
+    "status": 200,
+    "lat_ms": 79.4332920013403,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.502228332999948,
+    "status": 200,
+    "lat_ms": 73.1288749993837,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.62720445800005,
+    "status": 200,
+    "lat_ms": 73.70662500034086,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.75213154100129,
+    "status": 200,
+    "lat_ms": 71.35399999970105,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 24.87728154100114,
+    "status": 200,
+    "lat_ms": 75.2117919982993,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.00216999999975,
+    "status": 200,
+    "lat_ms": 71.70475000020815,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.127241665999463,
+    "status": 200,
+    "lat_ms": 78.96570900265942,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.252224791001936,
+    "status": 200,
+    "lat_ms": 73.2363749993965,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.375874166002177,
+    "status": 200,
+    "lat_ms": 66.16541699986556,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.501721415999782,
+    "status": 200,
+    "lat_ms": 63.32141700113425,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.627119374999893,
+    "status": 200,
+    "lat_ms": 68.98458300202037,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.750672665999446,
+    "status": 200,
+    "lat_ms": 67.7288340011728,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 25.877237000000605,
+    "status": 200,
+    "lat_ms": 80.85345799918287,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.001711000000796,
+    "status": 200,
+    "lat_ms": 77.92720799989183,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.127268333002576,
+    "status": 200,
+    "lat_ms": 75.65054199949373,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.252207166002336,
+    "status": 200,
+    "lat_ms": 77.9932919977,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.377310040999873,
+    "status": 200,
+    "lat_ms": 75.34887500150944,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.5022774579993,
+    "status": 200,
+    "lat_ms": 75.82025000010617,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.626569708001625,
+    "status": 200,
+    "lat_ms": 75.50412499767845,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.752200040999014,
+    "status": 200,
+    "lat_ms": 73.00375000340864,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 26.87727887499932,
+    "status": 200,
+    "lat_ms": 78.76650000252994,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.002278125000885,
+    "status": 200,
+    "lat_ms": 72.80674999856274,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.1260305830001,
+    "status": 200,
+    "lat_ms": 74.38662500135251,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.252248041000712,
+    "status": 200,
+    "lat_ms": 72.61283399930107,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.377229624999018,
+    "status": 200,
+    "lat_ms": 73.4180000035849,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.50225004100139,
+    "status": 200,
+    "lat_ms": 74.39924999926006,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.627203708001616,
+    "status": 200,
+    "lat_ms": 75.75666699995054,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.752211999999417,
+    "status": 200,
+    "lat_ms": 77.63470800273353,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 27.87725804100046,
+    "status": 200,
+    "lat_ms": 76.59370900000795,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.002279625001393,
+    "status": 200,
+    "lat_ms": 80.92820800084155,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.12680545799958,
+    "status": 200,
+    "lat_ms": 75.55466700068791,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.250312457999826,
+    "status": 200,
+    "lat_ms": 76.14900000044145,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.37725133300046,
+    "status": 200,
+    "lat_ms": 74.66029200077173,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.502269041000545,
+    "status": 200,
+    "lat_ms": 78.83737500014831,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.627116250001563,
+    "status": 200,
+    "lat_ms": 71.91658299780102,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.75217854099901,
+    "status": 200,
+    "lat_ms": 76.05600000169943,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 28.875102458001493,
+    "status": 200,
+    "lat_ms": 72.20874999984517,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.0022629160012,
+    "status": 200,
+    "lat_ms": 74.53316700048163,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.12523795800007,
+    "status": 200,
+    "lat_ms": 68.69987500249408,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.252198833000875,
+    "status": 200,
+    "lat_ms": 75.96091699815588,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.377248625001812,
+    "status": 200,
+    "lat_ms": 82.72329099781928,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.502263124999445,
+    "status": 200,
+    "lat_ms": 77.12158300273586,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.62729925000167,
+    "status": 200,
+    "lat_ms": 78.33391600070172,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.75224966600217,
+    "status": 200,
+    "lat_ms": 77.35716699971817,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 29.876816040999984,
+    "status": 200,
+    "lat_ms": 66.0265000005893,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.000545499999134,
+    "status": 200,
+    "lat_ms": 66.43037500180071,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.127263291000418,
+    "status": 200,
+    "lat_ms": 76.929458999075,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.25225275000048,
+    "status": 200,
+    "lat_ms": 76.59616599994479,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.377235083000414,
+    "status": 200,
+    "lat_ms": 73.54758300061803,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.501645250002184,
+    "status": 200,
+    "lat_ms": 77.18437499715947,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.62727008300135,
+    "status": 200,
+    "lat_ms": 74.61766699998407,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.752240624999104,
+    "status": 200,
+    "lat_ms": 75.97308300319128,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 30.877275999999256,
+    "status": 200,
+    "lat_ms": 71.87358300143387,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.002259790999233,
+    "status": 200,
+    "lat_ms": 74.98458400004893,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.127243708000606,
+    "status": 200,
+    "lat_ms": 80.31670800119173,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.25224120799976,
+    "status": 200,
+    "lat_ms": 76.39745800042874,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.37728641600188,
+    "status": 200,
+    "lat_ms": 82.12537500003236,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.50219958299931,
+    "status": 200,
+    "lat_ms": 76.18695800192654,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.627216166001745,
+    "status": 200,
+    "lat_ms": 77.45116699879873,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.750905375000002,
+    "status": 200,
+    "lat_ms": 71.92641599976923,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 31.877270749999298,
+    "status": 200,
+    "lat_ms": 77.23383300253772,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.00109862500176,
+    "status": 200,
+    "lat_ms": 70.06608300071093,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.12722441599908,
+    "status": 200,
+    "lat_ms": 77.79633400059538,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.251079125002434,
+    "status": 200,
+    "lat_ms": 69.91483299862011,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.377271458000905,
+    "status": 200,
+    "lat_ms": 80.73391699872445,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.50042420799946,
+    "status": 200,
+    "lat_ms": 79.10025000091991,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.62729620800019,
+    "status": 200,
+    "lat_ms": 76.72425000055227,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.752279750002344,
+    "status": 200,
+    "lat_ms": 79.47629099726328,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 32.87724937500025,
+    "status": 200,
+    "lat_ms": 78.13033300044481,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.002270666002005,
+    "status": 200,
+    "lat_ms": 77.85849999709171,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.12722650000069,
+    "status": 200,
+    "lat_ms": 75.68383300167625,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.25220658300168,
+    "status": 200,
+    "lat_ms": 75.87958300064201,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.37731849999909,
+    "status": 200,
+    "lat_ms": 77.2661250011879,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.50231204100055,
+    "status": 200,
+    "lat_ms": 75.84033400053158,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.62723054100206,
+    "status": 200,
+    "lat_ms": 76.17745899915462,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.75180249999903,
+    "status": 200,
+    "lat_ms": 75.40229100050055,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 33.87717849999899,
+    "status": 200,
+    "lat_ms": 63.257208003051346,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.00010983299944,
+    "status": 200,
+    "lat_ms": 72.27125000281376,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.12727179099966,
+    "status": 200,
+    "lat_ms": 74.86054200126091,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.25222295799904,
+    "status": 200,
+    "lat_ms": 80.3764170013892,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.377257791002194,
+    "status": 200,
+    "lat_ms": 77.60883399896557,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.50227525000082,
+    "status": 200,
+    "lat_ms": 82.23216600163141,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.6255235000026,
+    "status": 200,
+    "lat_ms": 72.06866599881323,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.75219229100185,
+    "status": 200,
+    "lat_ms": 78.12216700040153,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 34.877258915999846,
+    "status": 200,
+    "lat_ms": 73.88591700146208,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.002252541002235,
+    "status": 200,
+    "lat_ms": 79.02320900029736,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.12711937499989,
+    "status": 200,
+    "lat_ms": 72.74908299950766,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.25219220800136,
+    "status": 200,
+    "lat_ms": 76.6066670003056,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.37638341600177,
+    "status": 200,
+    "lat_ms": 71.16579200010165,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.50223220800035,
+    "status": 200,
+    "lat_ms": 78.42804200117826,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.62553050000133,
+    "status": 200,
+    "lat_ms": 77.71149999825866,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.752217249999376,
+    "status": 200,
+    "lat_ms": 76.34150000012596,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 35.87723666600141,
+    "status": 200,
+    "lat_ms": 82.0676250004908,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 36.00227229099983,
+    "status": 200,
+    "lat_ms": 77.55495899982634,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 36.12726958300118,
+    "status": 200,
+    "lat_ms": 72.4284579991945,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 36.25228358300228,
+    "status": 200,
+    "lat_ms": 75.12199999837321,
+    "provider": "ollama",
+    "attempts": 1,
+    "fallback": true
+   },
+   {
+    "t": 36.376773708001565,
+    "status": 200,
+    "lat_ms": 78.6876249985653,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 36.50225070799934,
+    "status": 200,
+    "lat_ms": 78.84258300327929,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 36.627286124999955,
+    "status": 200,
+    "lat_ms": 75.16054100051406,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 36.750775791002525,
+    "status": 200,
+    "lat_ms": 76.36333399932482,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 36.87571158300125,
+    "status": 200,
+    "lat_ms": 74.24279200131423,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.00223850000111,
+    "status": 200,
+    "lat_ms": 76.72249999814085,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.12723012499919,
+    "status": 200,
+    "lat_ms": 74.43858300030115,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.25225295800192,
+    "status": 200,
+    "lat_ms": 75.48995799879776,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.37724349999917,
+    "status": 200,
+    "lat_ms": 80.3940000005241,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.50224412500029,
+    "status": 200,
+    "lat_ms": 78.73995800036937,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.626240500001586,
+    "status": 200,
+    "lat_ms": 79.45887499954551,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.752232250000816,
+    "status": 200,
+    "lat_ms": 74.30729100087774,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 37.877239666002424,
+    "status": 200,
+    "lat_ms": 80.1525839997339,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.00231720800002,
+    "status": 200,
+    "lat_ms": 74.20191699930001,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.12725212499936,
+    "status": 200,
+    "lat_ms": 78.36366600167821,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.25211191600101,
+    "status": 200,
+    "lat_ms": 69.97016699824599,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.377265082999656,
+    "status": 200,
+    "lat_ms": 88.94304200293845,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.502080500002194,
+    "status": 200,
+    "lat_ms": 62.65158299720497,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.627128333002474,
+    "status": 200,
+    "lat_ms": 72.26762499703909,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.751481916002376,
+    "status": 200,
+    "lat_ms": 70.81412499974249,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 38.87726583300173,
+    "status": 200,
+    "lat_ms": 78.44762499735225,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.002139250002074,
+    "status": 200,
+    "lat_ms": 81.21399999799905,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.127208124999015,
+    "status": 200,
+    "lat_ms": 78.37445800032583,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.252224457999546,
+    "status": 200,
+    "lat_ms": 76.57941700017545,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.37730920800095,
+    "status": 200,
+    "lat_ms": 78.33545799803687,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.501416040999175,
+    "status": 200,
+    "lat_ms": 71.94229200104019,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.62726137500067,
+    "status": 200,
+    "lat_ms": 79.1041660013434,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.752194583001256,
+    "status": 200,
+    "lat_ms": 64.27654199796962,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 39.87713975000224,
+    "status": 200,
+    "lat_ms": 67.85883299744455,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.00220729099965,
+    "status": 200,
+    "lat_ms": 73.98020900291158,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.12538024999958,
+    "status": 200,
+    "lat_ms": 76.90766599989729,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.25221229100134,
+    "status": 200,
+    "lat_ms": 72.59033399895998,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.37722512500113,
+    "status": 200,
+    "lat_ms": 77.05137499942794,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.50227300000188,
+    "status": 200,
+    "lat_ms": 73.02729100047145,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.62722591599959,
+    "status": 200,
+    "lat_ms": 76.31195900103194,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.752208458001405,
+    "status": 200,
+    "lat_ms": 71.38437499816064,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 40.87721229100134,
+    "status": 200,
+    "lat_ms": 74.01429200035636,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.00225587500245,
+    "status": 200,
+    "lat_ms": 80.72520799760241,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.127203374999226,
+    "status": 200,
+    "lat_ms": 74.12854100039112,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.252263958002004,
+    "status": 200,
+    "lat_ms": 75.86429199727718,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.37725833299919,
+    "status": 200,
+    "lat_ms": 73.28433300062898,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.502244499999506,
+    "status": 200,
+    "lat_ms": 77.18654100244748,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.62539300000208,
+    "status": 200,
+    "lat_ms": 72.46616599877598,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.75219383299918,
+    "status": 200,
+    "lat_ms": 77.80912500311388,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 41.87710316599987,
+    "status": 200,
+    "lat_ms": 71.08941700062132,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.00223249999908,
+    "status": 200,
+    "lat_ms": 76.10887500050012,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.12633595800071,
+    "status": 200,
+    "lat_ms": 68.56458300171653,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.2522014999995,
+    "status": 200,
+    "lat_ms": 75.37466600115295,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.37561120800092,
+    "status": 200,
+    "lat_ms": 79.70516700152075,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.500291583000944,
+    "status": 200,
+    "lat_ms": 78.20458299829625,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.627336583002034,
+    "status": 200,
+    "lat_ms": 82.63787499890896,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.75222541599942,
+    "status": 200,
+    "lat_ms": 76.5433340020536,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 42.87550262500008,
+    "status": 200,
+    "lat_ms": 77.10004100226797,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.00162645800083,
+    "status": 200,
+    "lat_ms": 67.88995800161501,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.125701625001966,
+    "status": 200,
+    "lat_ms": 69.12808299966855,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.250992833000055,
+    "status": 200,
+    "lat_ms": 76.69570800135261,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.37727941599951,
+    "status": 200,
+    "lat_ms": 76.806500001112,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.50225341600162,
+    "status": 200,
+    "lat_ms": 79.36841699847719,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.62664541599952,
+    "status": 200,
+    "lat_ms": 74.12083400049596,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.752226374999736,
+    "status": 200,
+    "lat_ms": 75.4554580016702,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 43.87724645799972,
+    "status": 200,
+    "lat_ms": 71.91774999955669,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.00227050000103,
+    "status": 200,
+    "lat_ms": 74.64570799857029,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.126570415999595,
+    "status": 200,
+    "lat_ms": 74.98720900184708,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.252218790999905,
+    "status": 200,
+    "lat_ms": 79.12979200045811,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.37708762500188,
+    "status": 200,
+    "lat_ms": 83.54087499901652,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.5022147080017,
+    "status": 200,
+    "lat_ms": 75.11283299754723,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.627255166000396,
+    "status": 200,
+    "lat_ms": 76.63883400164195,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.75222962499902,
+    "status": 200,
+    "lat_ms": 73.60400000106893,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 44.87725012500232,
+    "status": 200,
+    "lat_ms": 77.891124998132,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.00211158300226,
+    "status": 200,
+    "lat_ms": 70.8751249985653,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.127212708001025,
+    "status": 200,
+    "lat_ms": 76.9336250014021,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.252094916002534,
+    "status": 200,
+    "lat_ms": 72.37058399914531,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.3772697500026,
+    "status": 200,
+    "lat_ms": 80.58062499912921,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.500296041002,
+    "status": 200,
+    "lat_ms": 71.48579199929372,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.627233250001154,
+    "status": 200,
+    "lat_ms": 78.61270799912745,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.75337016599951,
+    "status": 200,
+    "lat_ms": 76.56370900076581,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 45.87724004100164,
+    "status": 200,
+    "lat_ms": 78.00512500034529,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.00228591600171,
+    "status": 200,
+    "lat_ms": 79.30879199921037,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.1272396250024,
+    "status": 200,
+    "lat_ms": 76.29699999961304,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.25221854100164,
+    "status": 200,
+    "lat_ms": 72.45737499761162,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.37726541600205,
+    "status": 200,
+    "lat_ms": 75.6569999975909,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.5022867910011,
+    "status": 200,
+    "lat_ms": 73.89945899922168,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.627123750000464,
+    "status": 200,
+    "lat_ms": 68.34570800128859,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.75218479099931,
+    "status": 200,
+    "lat_ms": 71.90354200065485,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 46.877232124999864,
+    "status": 200,
+    "lat_ms": 74.6958750023623,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.002111041001626,
+    "status": 200,
+    "lat_ms": 62.88795900036348,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.12566504099959,
+    "status": 200,
+    "lat_ms": 68.24570900062099,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.25222645800022,
+    "status": 200,
+    "lat_ms": 75.37650000085705,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.377208665999206,
+    "status": 200,
+    "lat_ms": 76.8741250030871,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.50225508299991,
+    "status": 200,
+    "lat_ms": 71.56087499970454,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.62722154099902,
+    "status": 200,
+    "lat_ms": 74.92745900162845,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.75224399999934,
+    "status": 200,
+    "lat_ms": 82.35591600168846,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 47.87724008300211,
+    "status": 200,
+    "lat_ms": 76.8376249980065,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.00222325000141,
+    "status": 200,
+    "lat_ms": 75.7939159993839,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.12720495800022,
+    "status": 200,
+    "lat_ms": 72.94979200014495,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.250992125002085,
+    "status": 200,
+    "lat_ms": 76.11962499868241,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.37726137500067,
+    "status": 200,
+    "lat_ms": 73.98387500143144,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.50082591600221,
+    "status": 200,
+    "lat_ms": 77.37570899917046,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.62537129100019,
+    "status": 200,
+    "lat_ms": 70.54437500119093,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.75223341600213,
+    "status": 200,
+    "lat_ms": 77.87158399878535,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 48.875505208001414,
+    "status": 200,
+    "lat_ms": 73.29737499821931,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.002256415999,
+    "status": 200,
+    "lat_ms": 77.75629200114054,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.12835970800006,
+    "status": 200,
+    "lat_ms": 78.72062500246102,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.2522671250008,
+    "status": 200,
+    "lat_ms": 75.46575000014855,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.376773415999196,
+    "status": 200,
+    "lat_ms": 76.73662500019418,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.50220950000221,
+    "status": 200,
+    "lat_ms": 75.74791599836317,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.62721558300109,
+    "status": 200,
+    "lat_ms": 75.36741700096172,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.752234583000245,
+    "status": 200,
+    "lat_ms": 77.15020799878403,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 49.877228707999166,
+    "status": 200,
+    "lat_ms": 74.50966700343997,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.000921333001315,
+    "status": 200,
+    "lat_ms": 76.17091700012679,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.12726304100215,
+    "status": 200,
+    "lat_ms": 74.25004199831164,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.25225329100067,
+    "status": 200,
+    "lat_ms": 73.86870900154463,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.37731233299928,
+    "status": 200,
+    "lat_ms": 72.23033300033421,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.502239666002424,
+    "status": 200,
+    "lat_ms": 73.79058399965288,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.627289708001626,
+    "status": 200,
+    "lat_ms": 73.76520799880382,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.752264791000925,
+    "status": 200,
+    "lat_ms": 73.31116700152052,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 50.87721950000196,
+    "status": 200,
+    "lat_ms": 78.02458299920545,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.0022702080023,
+    "status": 200,
+    "lat_ms": 75.6230829974811,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.127245625000796,
+    "status": 200,
+    "lat_ms": 79.05908300017472,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.25088341599985,
+    "status": 200,
+    "lat_ms": 71.66820900238235,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.37725275000048,
+    "status": 200,
+    "lat_ms": 80.09762499932549,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.501291166001465,
+    "status": 200,
+    "lat_ms": 64.21229199986556,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.62703408300149,
+    "status": 200,
+    "lat_ms": 69.42854199951398,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.75166866600193,
+    "status": 200,
+    "lat_ms": 73.58712499990361,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   },
+   {
+    "t": 51.87782429100116,
+    "status": 200,
+    "lat_ms": 80.05537500139326,
+    "provider": "openai",
+    "attempts": 1,
+    "fallback": false
+   }
+  ],
+  "polls": [
+   {
+    "t": 0.012188832999527222,
+    "state": "closed",
+    "primary_received": 24,
+    "primary_failed": 10
+   },
+   {
+    "t": 0.2696653749990219,
+    "state": "closed",
+    "primary_received": 27,
+    "primary_failed": 10
+   },
+   {
+    "t": 0.5262104579996958,
+    "state": "closed",
+    "primary_received": 29,
+    "primary_failed": 10
+   },
+   {
+    "t": 0.7845578330015996,
+    "state": "closed",
+    "primary_received": 31,
+    "primary_failed": 10
+   },
+   {
+    "t": 1.0421513750006852,
+    "state": "closed",
+    "primary_received": 33,
+    "primary_failed": 10
+   },
+   {
+    "t": 1.299375416001567,
+    "state": "closed",
+    "primary_received": 35,
+    "primary_failed": 10
+   },
+   {
+    "t": 1.5604975410024053,
+    "state": "closed",
+    "primary_received": 37,
+    "primary_failed": 10
+   },
+   {
+    "t": 1.8244205830014835,
+    "state": "closed",
+    "primary_received": 39,
+    "primary_failed": 10
+   },
+   {
+    "t": 2.0840583329991205,
+    "state": "closed",
+    "primary_received": 41,
+    "primary_failed": 10
+   },
+   {
+    "t": 2.342070500002592,
+    "state": "closed",
+    "primary_received": 43,
+    "primary_failed": 10
+   },
+   {
+    "t": 2.601743166000233,
+    "state": "closed",
+    "primary_received": 45,
+    "primary_failed": 10
+   },
+   {
+    "t": 2.860150083000917,
+    "state": "closed",
+    "primary_received": 47,
+    "primary_failed": 10
+   },
+   {
+    "t": 3.120915999999852,
+    "state": "closed",
+    "primary_received": 49,
+    "primary_failed": 10
+   },
+   {
+    "t": 3.37774970800092,
+    "state": "closed",
+    "primary_received": 51,
+    "primary_failed": 10
+   },
+   {
+    "t": 3.6332872080020024,
+    "state": "closed",
+    "primary_received": 53,
+    "primary_failed": 10
+   },
+   {
+    "t": 3.894586165999499,
+    "state": "closed",
+    "primary_received": 56,
+    "primary_failed": 10
+   },
+   {
+    "t": 4.152613624999503,
+    "state": "closed",
+    "primary_received": 58,
+    "primary_failed": 10
+   },
+   {
+    "t": 4.41061824999997,
+    "state": "closed",
+    "primary_received": 60,
+    "primary_failed": 10
+   },
+   {
+    "t": 4.6691897500022606,
+    "state": "closed",
+    "primary_received": 62,
+    "primary_failed": 10
+   },
+   {
+    "t": 4.927409166000871,
+    "state": "closed",
+    "primary_received": 64,
+    "primary_failed": 10
+   },
+   {
+    "t": 5.1892097080017265,
+    "state": "closed",
+    "primary_received": 66,
+    "primary_failed": 10
+   },
+   {
+    "t": 5.450872125002206,
+    "state": "closed",
+    "primary_received": 68,
+    "primary_failed": 10
+   },
+   {
+    "t": 5.712542041001143,
+    "state": "closed",
+    "primary_received": 70,
+    "primary_failed": 10
+   },
+   {
+    "t": 5.973372000000381,
+    "state": "closed",
+    "primary_received": 72,
+    "primary_failed": 11
+   },
+   {
+    "t": 6.235254333001649,
+    "state": "closed",
+    "primary_received": 74,
+    "primary_failed": 13
+   },
+   {
+    "t": 6.495989791001193,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 6.750648290999379,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 7.020183500000712,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 7.28530283299915,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 7.538971083002252,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 7.793222374999459,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 8.048854749999009,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 8.306137375002436,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 8.568805875001999,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 8.831972625001072,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 9.09165854100138,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 9.351933291000023,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 9.612244915999327,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 9.876328375001322,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 10.142915458000061,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 10.403844083000877,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 10.658011040999554,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 10.915979916000651,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 11.17246333300136,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 11.43283012500251,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 11.69411191600011,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 11.956907291001698,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 12.215007082999364,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 12.473990791000688,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 12.73403579099977,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 12.995492000001832,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 13.255958833000477,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 13.516704749999917,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 13.777109082999232,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 14.034933375001856,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 14.295102666001185,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 14.554985250000755,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 14.814388666000013,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 15.074984082999435,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 15.339605125001981,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 15.599518082999566,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 15.861700541001483,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 16.122881957999198,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 16.39097416599907,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 16.648424708000675,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 16.906891791000817,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 17.165699958000914,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 17.42419191600129,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 17.68285320799987,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 17.942969291001646,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 18.207208250001713,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 18.46673854099936,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 18.726083041001402,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 18.985331083000347,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 19.249371750000137,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 19.51262716600104,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 19.7738386250021,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 20.03041854100229,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 20.29155874999924,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 20.551691125001526,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 20.813089250001212,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 21.069984249999834,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 21.333617666001373,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 21.594716416002484,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 21.853089958000055,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 22.111966708002,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 22.373647041000368,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 22.63922566600013,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 22.897193541000888,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 23.15458750000107,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 23.412426208000397,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 23.671138958001393,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 23.930006624999805,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 24.18971279100151,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 24.447704791000433,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 24.707252000000153,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 24.96488329100248,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 25.22383066600014,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 25.483079000001453,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 25.73869454099986,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 25.999791500002175,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 26.26502362500105,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 26.524444082999253,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 26.782517250001547,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 27.03869991600004,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 27.29765100000077,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 27.5566994159999,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 27.817597666002257,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 28.081453165999847,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 28.34026204100155,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 28.600590791000286,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 28.861433833000774,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 29.12145112500002,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 29.378781833001995,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 29.642445500001486,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 29.902066375001596,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 30.15792875000261,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 30.41391187499903,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 30.673903540999163,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 30.93381345799935,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 31.195167500001844,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 31.457900083001732,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 31.717992541001877,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 31.976740458001586,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 32.236854999999196,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 32.49823716600076,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 32.76408950000041,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 33.022330540999974,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 33.280776999999944,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 33.539171750002424,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 33.79927049999969,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 34.061347750001005,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 34.32380479100175,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 34.58284687500054,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 34.84142504100237,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 35.100514416000806,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 35.36116204100108,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 35.62203804100136,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 35.886028000000806,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 36.146119083001395,
+    "state": "open",
+    "primary_received": 76,
+    "primary_failed": 15
+   },
+   {
+    "t": 36.4032478750014,
+    "state": "half_open",
+    "primary_received": 77,
+    "primary_failed": 15
+   },
+   {
+    "t": 36.66210412500004,
+    "state": "closed",
+    "primary_received": 79,
+    "primary_failed": 15
+   },
+   {
+    "t": 36.91936524999983,
+    "state": "closed",
+    "primary_received": 81,
+    "primary_failed": 15
+   },
+   {
+    "t": 37.180169208000734,
+    "state": "closed",
+    "primary_received": 83,
+    "primary_failed": 15
+   },
+   {
+    "t": 37.44246225000097,
+    "state": "closed",
+    "primary_received": 85,
+    "primary_failed": 15
+   },
+   {
+    "t": 37.707164999999804,
+    "state": "closed",
+    "primary_received": 87,
+    "primary_failed": 15
+   },
+   {
+    "t": 37.96623229100078,
+    "state": "closed",
+    "primary_received": 89,
+    "primary_failed": 15
+   },
+   {
+    "t": 38.22650416599936,
+    "state": "closed",
+    "primary_received": 91,
+    "primary_failed": 15
+   },
+   {
+    "t": 38.48654754100062,
+    "state": "closed",
+    "primary_received": 93,
+    "primary_failed": 15
+   },
+   {
+    "t": 38.7433477500017,
+    "state": "closed",
+    "primary_received": 95,
+    "primary_failed": 15
+   },
+   {
+    "t": 39.003781333001825,
+    "state": "closed",
+    "primary_received": 97,
+    "primary_failed": 15
+   },
+   {
+    "t": 39.26667679100137,
+    "state": "closed",
+    "primary_received": 100,
+    "primary_failed": 15
+   },
+   {
+    "t": 39.52529383300134,
+    "state": "closed",
+    "primary_received": 102,
+    "primary_failed": 15
+   },
+   {
+    "t": 39.781666875001974,
+    "state": "closed",
+    "primary_received": 104,
+    "primary_failed": 15
+   },
+   {
+    "t": 40.037470666000445,
+    "state": "closed",
+    "primary_received": 106,
+    "primary_failed": 15
+   },
+   {
+    "t": 40.29483770799925,
+    "state": "closed",
+    "primary_received": 108,
+    "primary_failed": 15
+   },
+   {
+    "t": 40.551818791002006,
+    "state": "closed",
+    "primary_received": 110,
+    "primary_failed": 15
+   },
+   {
+    "t": 40.80953691600007,
+    "state": "closed",
+    "primary_received": 112,
+    "primary_failed": 15
+   },
+   {
+    "t": 41.07061495800008,
+    "state": "closed",
+    "primary_received": 114,
+    "primary_failed": 15
+   },
+   {
+    "t": 41.33322933300224,
+    "state": "closed",
+    "primary_received": 116,
+    "primary_failed": 15
+   },
+   {
+    "t": 41.591615125002136,
+    "state": "closed",
+    "primary_received": 118,
+    "primary_failed": 15
+   },
+   {
+    "t": 41.85055983300117,
+    "state": "closed",
+    "primary_received": 120,
+    "primary_failed": 15
+   },
+   {
+    "t": 42.1106731660002,
+    "state": "closed",
+    "primary_received": 122,
+    "primary_failed": 15
+   },
+   {
+    "t": 42.37213954099934,
+    "state": "closed",
+    "primary_received": 124,
+    "primary_failed": 15
+   },
+   {
+    "t": 42.63505891599925,
+    "state": "closed",
+    "primary_received": 126,
+    "primary_failed": 15
+   },
+   {
+    "t": 42.89721975000066,
+    "state": "closed",
+    "primary_received": 129,
+    "primary_failed": 15
+   },
+   {
+    "t": 43.1537114160019,
+    "state": "closed",
+    "primary_received": 131,
+    "primary_failed": 15
+   },
+   {
+    "t": 43.411281583001255,
+    "state": "closed",
+    "primary_received": 133,
+    "primary_failed": 15
+   },
+   {
+    "t": 43.669277000000875,
+    "state": "closed",
+    "primary_received": 135,
+    "primary_failed": 15
+   },
+   {
+    "t": 43.927788125001825,
+    "state": "closed",
+    "primary_received": 137,
+    "primary_failed": 15
+   },
+   {
+    "t": 44.186336833001405,
+    "state": "closed",
+    "primary_received": 139,
+    "primary_failed": 15
+   },
+   {
+    "t": 44.44641983300244,
+    "state": "closed",
+    "primary_received": 141,
+    "primary_failed": 15
+   },
+   {
+    "t": 44.71137375000035,
+    "state": "closed",
+    "primary_received": 143,
+    "primary_failed": 15
+   },
+   {
+    "t": 44.96991770800014,
+    "state": "closed",
+    "primary_received": 145,
+    "primary_failed": 15
+   },
+   {
+    "t": 45.229379500000505,
+    "state": "closed",
+    "primary_received": 147,
+    "primary_failed": 15
+   },
+   {
+    "t": 45.48939387499922,
+    "state": "closed",
+    "primary_received": 149,
+    "primary_failed": 15
+   },
+   {
+    "t": 45.7522108330013,
+    "state": "closed",
+    "primary_received": 151,
+    "primary_failed": 15
+   },
+   {
+    "t": 46.01809974999924,
+    "state": "closed",
+    "primary_received": 154,
+    "primary_failed": 15
+   },
+   {
+    "t": 46.275819665999734,
+    "state": "closed",
+    "primary_received": 156,
+    "primary_failed": 15
+   },
+   {
+    "t": 46.53282566599955,
+    "state": "closed",
+    "primary_received": 158,
+    "primary_failed": 15
+   },
+   {
+    "t": 46.78962670799956,
+    "state": "closed",
+    "primary_received": 160,
+    "primary_failed": 15
+   },
+   {
+    "t": 47.04686579100235,
+    "state": "closed",
+    "primary_received": 162,
+    "primary_failed": 15
+   },
+   {
+    "t": 47.30317329100217,
+    "state": "closed",
+    "primary_received": 164,
+    "primary_failed": 15
+   },
+   {
+    "t": 47.562028332999034,
+    "state": "closed",
+    "primary_received": 166,
+    "primary_failed": 15
+   },
+   {
+    "t": 47.82240470800025,
+    "state": "closed",
+    "primary_received": 168,
+    "primary_failed": 15
+   },
+   {
+    "t": 48.084935875001975,
+    "state": "closed",
+    "primary_received": 170,
+    "primary_failed": 15
+   },
+   {
+    "t": 48.343348958002025,
+    "state": "closed",
+    "primary_received": 172,
+    "primary_failed": 15
+   },
+   {
+    "t": 48.604645708001044,
+    "state": "closed",
+    "primary_received": 174,
+    "primary_failed": 15
+   },
+   {
+    "t": 48.86639650000143,
+    "state": "closed",
+    "primary_received": 176,
+    "primary_failed": 15
+   },
+   {
+    "t": 49.12723566600107,
+    "state": "closed",
+    "primary_received": 178,
+    "primary_failed": 15
+   },
+   {
+    "t": 49.392919624999195,
+    "state": "closed",
+    "primary_received": 181,
+    "primary_failed": 15
+   },
+   {
+    "t": 49.65009354100039,
+    "state": "closed",
+    "primary_received": 183,
+    "primary_failed": 15
+   },
+   {
+    "t": 49.9078733330025,
+    "state": "closed",
+    "primary_received": 185,
+    "primary_failed": 15
+   },
+   {
+    "t": 50.1659378330005,
+    "state": "closed",
+    "primary_received": 187,
+    "primary_failed": 15
+   },
+   {
+    "t": 50.42397925000114,
+    "state": "closed",
+    "primary_received": 189,
+    "primary_failed": 15
+   },
+   {
+    "t": 50.68282675000228,
+    "state": "closed",
+    "primary_received": 191,
+    "primary_failed": 15
+   },
+   {
+    "t": 50.94259304099978,
+    "state": "closed",
+    "primary_received": 193,
+    "primary_failed": 15
+   },
+   {
+    "t": 51.20532800000001,
+    "state": "closed",
+    "primary_received": 195,
+    "primary_failed": 15
+   },
+   {
+    "t": 51.461334040999645,
+    "state": "closed",
+    "primary_received": 197,
+    "primary_failed": 15
+   },
+   {
+    "t": 51.72540954100259,
+    "state": "closed",
+    "primary_received": 199,
+    "primary_failed": 15
+   }
+  ]
+ },
+ "notes": [
+  "(i)/(ii) use a pool of distinct model ids, each receiving <=4 requests, so <5 failures can accumulate and the breaker (threshold 5 failures/60 s) never opens: this isolates the effect of fallback itself.",
+  "(iii) uses one fresh model per cell with paced traffic (20 req/s) so breaker open/half-open/closed dynamics apply (open time 30 s, fixed in code).",
+  "wasted attempts = upstream calls that failed or hung, per client request, from upstream counters."
+ ],
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

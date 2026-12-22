@@ -1,0 +1,22 @@
+[
+  {
+    "file": "arch.html",
+    "title": "Architecture",
+    "description": "Layered architecture diagram: clients, hosting, gateway edge, API surface, pipeline, providers and storage."
+  },
+  {
+    "file": "use-case-code-walkthrough.html",
+    "title": "Use-case code walkthrough",
+    "description": "Code-level walkthrough of use cases UC01-UC70: what happens inside, with verified code snippets and file and line references."
+  },
+  {
+    "file": "guide.html",
+    "title": "User Guide & FAQ",
+    "description": "Quickstart, concepts, console tour, recipes, request/response reference, error codes, limits, security, troubleshooting and 30+ FAQs."
+  },
+  {
+    "file": "use-case-io.html",
+    "title": "Use case inputs and outputs",
+    "description": "For each use case: the request that goes in and the response that comes out."
+  }
+]

@@ -1,0 +1,288 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{1}{section*.1}\protected@file@percent }
+\citation{litellm_docs}
+\citation{portkey_docs}
+\citation{kong_ai_gateway}
+\citation{cloudflare_ai_gateway}
+\citation{azure_apim_ai_gateway}
+\citation{openrouter_docs}
+\citation{helicone_docs}
+\citation{bedrock_guardrails}
+\citation{chen2023frugalgpt}
+\citation{ong2024routellm}
+\citation{ding2024hybridllm}
+\citation{kwon2023vllm}
+\citation{yu2022orca}
+\citation{gptcache}
+\citation{gill2024meancache}
+\citation{lewis2020rag}
+\citation{zou2024poisonedrag}
+\citation{perez2022ignore}
+\citation{greshake2023indirect}
+\citation{debenedetti2024agentdojo}
+\citation{inan2023llamaguard}
+\citation{lukas2023pii}
+\citation{presidio}
+\citation{owasp_llm_2026}
+\citation{owasp_llm_2025}
+\citation{owasp_api_2023}
+\citation{mitre_atlas}
+\citation{liang2022helm}
+\citation{zheng2023judge}
+\citation{liu2023geval}
+\citation{nygard2018release}
+\citation{fowler2014circuitbreaker}
+\citation{tarjan2017ratelimiters}
+\citation{cuervo2017overload}
+\citation{bezemer2010multitenant}
+\citation{rfc2104}
+\citation{rfc7519}
+\citation{rfc8725}
+\citation{oidc_core}
+\citation{rfc7517}
+\citation{openai_chat_api}
+\citation{whatwg_sse}
+\citation{anthropic_messages_api}
+\citation{aws_sigv4}
+\citation{json_schema_2020_12}
+\citation{otlp_spec}
+\citation{mcp_spec_2025_03_26}
+\citation{mcp_spec_2026_07_28}
+\citation{nist_ai_rmf}
+\citation{nist_ai_600_1}
+\citation{iso_27001}
+\citation{iso_42001}
+\citation{iso_23894}
+\citation{eu_ai_act}
+\citation{gdpr}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and related work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Background and related work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Gateways and routers.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Serving, caching and RAG.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Security of LLM applications.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation, resilience and tenancy.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Protocols and standards used.}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Threat model and requirements}{2}{section.3}\protected@file@percent }
+\newlabel{sec:threat}{{3}{2}{Threat model and requirements}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Assets and actors.}{2}{section*.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Architecture of the gateway. Clients (OpenAI-compatible SDKs, MCP tools and the management console BFF) reach a single FastAPI process; middleware assigns request context, identity is resolved from API key, JWT or OIDC, authorisation enforces RBAC/ABAC with tenant isolation, and the chat pipeline orchestrates limits, guardrails, cache and routing with fallback before provider adapters. State is behind storage protocols (SQL and key-value).}}{3}{figure.caption.9}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:arch}{{1}{3}{Architecture of the gateway. Clients (OpenAI-compatible SDKs, MCP tools and the management console BFF) reach a single FastAPI process; middleware assigns request context, identity is resolved from API key, JWT or OIDC, authorisation enforces RBAC/ABAC with tenant isolation, and the chat pipeline orchestrates limits, guardrails, cache and routing with fallback before provider adapters. State is behind storage protocols (SQL and key-value)}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Requirements.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}System design}{3}{section.4}\protected@file@percent }
+\newlabel{sec:design}{{4}{3}{System design}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Request pipeline}{3}{subsection.4.1}\protected@file@percent }
+\citation{rfc2104}
+\citation{rfc7519}
+\citation{rfc8725}
+\citation{oidc_core}
+\citation{rfc7517}
+\citation{nygard2018release}
+\citation{fowler2014circuitbreaker}
+\citation{aws_sigv4}
+\citation{rfc6585}
+\citation{rfc9110}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Chat request pipeline, ordering as implemented in \texttt  {core/pipeline.py}. Boxes carry the span name recorded in the request log; red-outlined side labels give the typical rejection status. Dashed boxes are optional stages.}}{4}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:pipeline}{{2}{4}{Chat request pipeline, ordering as implemented in \texttt {core/pipeline.py}. Boxes carry the span name recorded in the request log; red-outlined side labels give the typical rejection status. Dashed boxes are optional stages}{figure.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Authentication and authorisation}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}PII redaction and the streaming hold buffer}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Routing, circuit breaking and retry}{4}{subsection.4.4}\protected@file@percent }
+\citation{mcp_spec_2025_03_26}
+\citation{lewis2020rag}
+\citation{greshake2023indirect}
+\citation{zou2024poisonedrag}
+\citation{zheng2023judge}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Engineering summary.}}{5}{table.caption.13}\protected@file@percent }
+\newlabel{tab:e12-summary}{{1}{5}{Engineering summary}{table.caption.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Limits and run-level breakers}{5}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Tools, MCP and RAG}{5}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Evaluations, governance, configuration and high availability}{5}{subsection.4.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Implementation}{5}{section.5}\protected@file@percent }
+\newlabel{sec:impl}{{5}{5}{Implementation}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Size and tests.}{5}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{API surface.}{5}{section*.12}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces E1: median added latency (gateway minus direct, same client) for configurations A--E at three fake-upstream latencies; bootstrap 95\% CI. Left: one client; right: 16 clients. \textsc  {Preliminary}.}}{6}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:e1p50}{{3}{6}{E1: median added latency (gateway minus direct, same client) for configurations A--E at three fake-upstream latencies; bootstrap 95\% CI. Left: one client; right: 16 clients. \prelim }{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Evaluation}{6}{section.6}\protected@file@percent }
+\newlabel{sec:eval}{{6}{6}{Evaluation}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Status and method}{6}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Environment (from the JSON environment log).}{6}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}E1: gateway overhead}{6}{subsection.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces E1: tail latency and per-stage breakdown. \textsc  {Preliminary}.}}{7}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:e1tail}{{4}{7}{E1: tail latency and per-stage breakdown. \prelim }{figure.caption.16}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Mean per-stage span duration (ms) from request-log spans, upstream 50 ms, concurrency 1.}}{7}{table.caption.17}\protected@file@percent }
+\newlabel{tab:e1-stages}{{2}{7}{Mean per-stage span duration (ms) from request-log spans, upstream 50 ms, concurrency 1}{table.caption.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}E2: throughput and saturation}{7}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}E3: PII detection and streaming leakage}{7}{subsection.6.4}\protected@file@percent }
+\citation{perez2022ignore}
+\citation{debenedetti2024agentdojo}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Throughput and latency versus client concurrency (50 ms upstream, one worker).}}{8}{table.caption.18}\protected@file@percent }
+\newlabel{tab:e2-throughput}{{3}{8}{Throughput and latency versus client concurrency (50 ms upstream, one worker)}{table.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces E2: sustained throughput and client-observed latency (p50 solid, p95 dashed) for configurations A and E and direct calls. \textsc  {Preliminary}.}}{8}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:e2}{{5}{8}{E2: sustained throughput and client-observed latency (p50 solid, p95 dashed) for configurations A and E and direct calls. \prelim }{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}E4: injection and moderation heuristics}{8}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}E5: resilience}{8}{subsection.6.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces PII detection on the synthetic corpus (document-level bootstrap 95\% CI).}}{9}{table.caption.20}\protected@file@percent }
+\newlabel{tab:e3-pii}{{4}{9}{PII detection on the synthetic corpus (document-level bootstrap 95\% CI)}{table.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces E3: per-type precision, recall and F1 on the synthetic corpus (document-level bootstrap 95\% CI), hard negatives included. \textsc  {Preliminary}.}}{9}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:e3prf}{{6}{9}{E3: per-type precision, recall and F1 on the synthetic corpus (document-level bootstrap 95\% CI), hard negatives included. \prelim }{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}E6: cache}{9}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.8}E7: limits and safety}{9}{subsection.6.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.9}E8: cost accounting}{9}{subsection.6.9}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Streaming leak rate vs chunk size (Wilson 95\% CI).}}{10}{table.caption.22}\protected@file@percent }
+\newlabel{tab:e3-stream}{{5}{10}{Streaming leak rate vs chunk size (Wilson 95\% CI)}{table.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces E3: streaming leak rate (Wilson 95\% CI) and the cost of the 128-character hold. \textsc  {Preliminary}.}}{10}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:e3stream}{{7}{10}{E3: streaming leak rate (Wilson 95\% CI) and the cost of the 128-character hold. \prelim }{figure.caption.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.10}E9: routing strategies}{10}{subsection.6.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.11}E10: tenant isolation and authentication negatives}{10}{subsection.6.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.12}E11: streaming latency}{10}{subsection.6.12}\protected@file@percent }
+\citation{owasp_llm_2026}
+\citation{owasp_llm_2025}
+\citation{owasp_api_2023}
+\citation{nist_ai_rmf}
+\citation{nist_ai_600_1}
+\citation{otlp_spec}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Heuristic detectors on a small hand-written labeled set (Wilson / bootstrap 95\% CI). Not a benchmark.}}{11}{table.caption.24}\protected@file@percent }
+\newlabel{tab:e4-detection}{{6}{11}{Heuristic detectors on a small hand-written labeled set (Wilson / bootstrap 95\% CI). Not a benchmark}{table.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Per-category detection rate (TPR, Wilson 95\% CI).}}{11}{table.caption.25}\protected@file@percent }
+\newlabel{tab:e4-categories}{{7}{11}{Per-category detection rate (TPR, Wilson 95\% CI)}{table.caption.25}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.13}E12: engineering metrics}{11}{subsection.6.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Standards alignment}{11}{section.7}\protected@file@percent }
+\newlabel{sec:standards}{{7}{11}{Standards alignment}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{OWASP LLM Top 10 (2026 edition) \cite  {owasp_llm_2026}.}{11}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{NIST AI RMF and AI 600-1 \cite  {nist_ai_rmf,nist_ai_600_1}.}{11}{section*.44}\protected@file@percent }
+\citation{iso_27001}
+\citation{iso_42001}
+\citation{iso_23894}
+\citation{gdpr}
+\citation{eu_ai_act}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces E4: detection rate (Wilson 95\% CI) per attack category and false-positive rate on benign groups. Small hand-written set; not a benchmark. \textsc  {Preliminary}.}}{12}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:e4}{{8}{12}{E4: detection rate (Wilson 95\% CI) per attack category and false-positive rate on benign groups. Small hand-written set; not a benchmark. \prelim }{figure.caption.26}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Resilience under fault injection on the primary upstream (Wilson / bootstrap 95\% CI).}}{12}{table.caption.27}\protected@file@percent }
+\newlabel{tab:e5-resilience}{{8}{12}{Resilience under fault injection on the primary upstream (Wilson / bootstrap 95\% CI)}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {paragraph}{ISO/IEC 27001, 42001 and 23894 \cite  {iso_27001,iso_42001,iso_23894}.}{12}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{GDPR \cite  {gdpr} and EU AI Act \cite  {eu_ai_act}.}{12}{section*.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Security review}{12}{section.8}\protected@file@percent }
+\newlabel{sec:security}{{8}{12}{Security review}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{High.}{12}{section*.47}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces E5: resilience under fault injection and the breaker timeline through an outage at 8 req/s (quick configuration). \textsc  {Preliminary}.}}{13}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:e5}{{9}{13}{E5: resilience under fault injection and the breaker timeline through an outage at 8 req/s (quick configuration). \prelim }{figure.caption.28}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Cache hit rate and savings by workload (Wilson 95\% CI).}}{13}{table.caption.29}\protected@file@percent }
+\newlabel{tab:e6-cache}{{9}{13}{Cache hit rate and savings by workload (Wilson 95\% CI)}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {paragraph}{Medium.}{13}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Low.}{13}{section*.49}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces E6: cache hit rate (dashed: ideal sequential rate) and latency savings. \textsc  {Preliminary}.}}{14}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:e6}{{10}{14}{E6: cache hit rate (dashed: ideal sequential rate) and latency savings. \prelim }{figure.caption.30}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Limits and safety controls: violations per check (0 expected).}}{14}{table.caption.31}\protected@file@percent }
+\newlabel{tab:e7-limits}{{10}{14}{Limits and safety controls: violations per check (0 expected)}{table.caption.31}{}}
+\@writefile{toc}{\contentsline {paragraph}{Remediation status.}{14}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Limitations and threats to validity}{14}{section.9}\protected@file@percent }
+\newlabel{sec:limits}{{9}{14}{Limitations and threats to validity}{section.9}{}}
+\citation{presidio}
+\citation{inan2023llamaguard}
+\citation{zheng2023judge}
+\bibstyle{plain}
+\bibdata{refs}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces E7: call-quota and concurrency-cap enforcement. \textsc  {Preliminary}.}}{15}{figure.caption.32}\protected@file@percent }
+\newlabel{fig:e7}{{11}{15}{E7: call-quota and concurrency-cap enforcement. \prelim }{figure.caption.32}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Gateway-reported cost versus ground truth (upstream usage x registry prices).}}{15}{table.caption.33}\protected@file@percent }
+\newlabel{tab:e8-cost}{{11}{15}{Gateway-reported cost versus ground truth (upstream usage x registry prices)}{table.caption.33}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusion and future work}{15}{section.10}\protected@file@percent }
+\newlabel{sec:conclusion}{{10}{15}{Conclusion and future work}{section.10}{}}
+\bibcite{aws_sigv4}{1}
+\bibcite{bedrock_guardrails}{2}
+\bibcite{anthropic_messages_api}{3}
+\bibcite{nist_ai_600_1}{4}
+\bibcite{litellm_docs}{5}
+\bibcite{bezemer2010multitenant}{6}
+\bibcite{chen2023frugalgpt}{7}
+\bibcite{cloudflare_ai_gateway}{8}
+\bibcite{cuervo2017overload}{9}
+\bibcite{debenedetti2024agentdojo}{10}
+\bibcite{ding2024hybridllm}{11}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces E8: cost error against ground truth with and without provider-reported usage. \textsc  {Preliminary}.}}{16}{figure.caption.34}\protected@file@percent }
+\newlabel{fig:e8}{{12}{16}{E8: cost error against ground truth with and without provider-reported usage. \prelim }{figure.caption.34}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Weighted routing, N=200, chi-square p=0.902.}}{16}{table.caption.35}\protected@file@percent }
+\newlabel{tab:e9-weighted}{{12}{16}{Weighted routing, N=200, chi-square p=0.902}{table.caption.35}{}}
+\bibcite{gdpr}{12}
+\bibcite{eu_ai_act}{13}
+\bibcite{rfc9110}{14}
+\bibcite{fowler2014circuitbreaker}{15}
+\bibcite{gill2024meancache}{16}
+\bibcite{greshake2023indirect}{17}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces E9: routing strategies. \textsc  {Preliminary}.}}{17}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:e9}{{13}{17}{E9: routing strategies. \prelim }{figure.caption.36}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Randomized isolation fuzz (violations counted from response data and post-fuzz state diff).}}{17}{table.caption.37}\protected@file@percent }
+\newlabel{tab:e10-isolation}{{13}{17}{Randomized isolation fuzz (violations counted from response data and post-fuzz state diff)}{table.caption.37}{}}
+\bibcite{helicone_docs}{18}
+\bibcite{inan2023llamaguard}{19}
+\bibcite{iso_27001}{20}
+\bibcite{iso_23894}{21}
+\bibcite{iso_42001}{22}
+\bibcite{rfc7517}{23}
+\bibcite{rfc7519}{24}
+\bibcite{kong_ai_gateway}{25}
+\bibcite{rfc2104}{26}
+\bibcite{kwon2023vllm}{27}
+\bibcite{lewis2020rag}{28}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces E10: outcome of randomised cross-tenant and escalation attempts by family. \textsc  {Preliminary}.}}{18}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:e10}{{14}{18}{E10: outcome of randomised cross-tenant and escalation attempts by family. \prelim }{figure.caption.38}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces End-to-end streaming (fake upstream: 50 ms first-byte, 20 ms between 4-character chunks).}}{18}{table.caption.39}\protected@file@percent }
+\newlabel{tab:e11-streaming}{{14}{18}{End-to-end streaming (fake upstream: 50 ms first-byte, 20 ms between 4-character chunks)}{table.caption.39}{}}
+\bibcite{liang2022helm}{29}
+\bibcite{liu2023geval}{30}
+\bibcite{lukas2023pii}{31}
+\bibcite{azure_apim_ai_gateway}{32}
+\bibcite{mitre_atlas}{33}
+\bibcite{mcp_spec_2025_03_26}{34}
+\bibcite{mcp_spec_2026_07_28}{35}
+\bibcite{rfc6585}{36}
+\bibcite{nygard2018release}{37}
+\bibcite{ong2024routellm}{38}
+\bibcite{openai_chat_api}{39}
+\bibcite{openrouter_docs}{40}
+\bibcite{otlp_spec}{41}
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces E11: streaming TTFT and gaps for direct, A and E. \textsc  {Preliminary}.}}{19}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:e11}{{15}{19}{E11: streaming TTFT and gaps for direct, A and E. \prelim }{figure.caption.40}{}}
+\bibcite{owasp_api_2023}{42}
+\bibcite{owasp_llm_2025}{43}
+\bibcite{owasp_llm_2026}{44}
+\bibcite{perez2022ignore}{45}
+\bibcite{portkey_docs}{46}
+\bibcite{presidio}{47}
+\bibcite{oidc_core}{48}
+\bibcite{rfc8725}{49}
+\bibcite{nist_ai_rmf}{50}
+\bibcite{tarjan2017ratelimiters}{51}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces E12: source lines of code per gateway package and test lines of code.}}{20}{figure.caption.41}\protected@file@percent }
+\newlabel{fig:e12}{{16}{20}{E12: source lines of code per gateway package and test lines of code}{figure.caption.41}{}}
+\bibcite{whatwg_sse}{52}
+\bibcite{json_schema_2020_12}{53}
+\bibcite{yu2022orca}{54}
+\bibcite{zheng2023judge}{55}
+\bibcite{gptcache}{56}
+\bibcite{zou2024poisonedrag}{57}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Controls versus frameworks from the status column of the mapping (combined statuses take the more conservative value). The counts are generated by a script from the mapping; they have not been reconciled row by row with the prose below and should be treated as indicative.}}{21}{figure.caption.42}\protected@file@percent }
+\newlabel{fig:standards}{{17}{21}{Controls versus frameworks from the status column of the mapping (combined statuses take the more conservative value). The counts are generated by a script from the mapping; they have not been reconciled row by row with the prose below and should be treated as indicative}{figure.caption.42}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Reproducibility}{21}{appendix.A}\protected@file@percent }
+\newlabel{app:repro}{{A}{21}{Reproducibility}{appendix.A}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Added latency of the gateway relative to a direct call to the same fake upstream (bootstrap 95\% CI).}}{22}{table.caption.53}\protected@file@percent }
+\newlabel{tab:e1-overhead}{{15}{22}{Added latency of the gateway relative to a direct call to the same fake upstream (bootstrap 95\% CI)}{table.caption.53}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Additional tables}{22}{appendix.B}\protected@file@percent }
+\newlabel{app:tables}{{B}{22}{Additional tables}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Source size by package (simple line-based counter).}}{23}{table.caption.54}\protected@file@percent }
+\newlabel{tab:e12-loc}{{16}{23}{Source size by package (simple line-based counter)}{table.caption.54}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Canary (user share, stickiness) and round-robin evenness.}}{23}{table.caption.55}\protected@file@percent }
+\newlabel{tab:e9-canary}{{17}{23}{Canary (user share, stickiness) and round-robin evenness}{table.caption.55}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Authentication/authorization negative suite: 34/34 passed.}}{23}{table.caption.56}\protected@file@percent }
+\newlabel{tab:e10-auth}{{18}{23}{Authentication/authorization negative suite: 34/34 passed}{table.caption.56}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Kill-switch propagation latency (single gateway process, in-process cache invalidation).}}{24}{table.caption.57}\protected@file@percent }
+\newlabel{tab:e7-kill}{{19}{24}{Kill-switch propagation latency (single gateway process, in-process cache invalidation)}{table.caption.57}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces Cache tenant-isolation check: identical prompts sent by two tenants.}}{24}{table.caption.58}\protected@file@percent }
+\newlabel{tab:e6-isolation}{{20}{24}{Cache tenant-isolation check: identical prompts sent by two tenants}{table.caption.58}{}}
+\gdef \@abspage@last{24}

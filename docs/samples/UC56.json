@@ -1,0 +1,105 @@
+{
+  "base_url": "http://127.0.0.1:8911 (local temp DB + demo/fake_upstream.py; no real provider/secret store)",
+  "result": {
+    "id": "UC56",
+    "type": "Access & Governance",
+    "subtype": "Secrets management",
+    "name": "Per-tenant provider keys (BYOK), encrypted at rest",
+    "title": "UC56 \u00b7 Access & Governance \u203a Secrets management \u203a Per-tenant provider keys (BYOK), encrypted at rest",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.18,
+    "error": null,
+    "evidence": {
+      "stored_record": {
+        "tenant_id": "uc56-sandbox",
+        "provider": "openai",
+        "label": "demo key",
+        "masked": "****7777",
+        "key_id": "k1",
+        "status": "active",
+        "extra": {},
+        "created_at": "2026-12-22T16:35:37.398203Z",
+        "updated_at": "2026-12-22T16:35:37.398203Z",
+        "rotated_at": null
+      }
+    },
+    "checks": [
+      {
+        "label": "PUT key -> 200 with masked last4",
+        "ok": true,
+        "actual": "{'tenant_id': 'uc56-sandbox', 'provider': 'openai', 'label': 'demo key', 'masked': '****7777', 'key_id': 'k1', 'status': 'active', 'extra': {}, 'created_at': '2026-12-22T16:35:37.398203Z', 'updated_at': '2026-12-22T16:35..."
+      },
+      {
+        "label": "response carries no key / ciphertext",
+        "ok": true,
+        "actual": "value absent from responses"
+      },
+      {
+        "label": "GET list is masked too",
+        "ok": true,
+        "actual": "value absent from responses"
+      },
+      {
+        "label": "record shows sealing key id (gwe1 master key)",
+        "ok": true,
+        "actual": "k1"
+      },
+      {
+        "label": "app role cannot list BYOK keys",
+        "ok": true,
+        "actual": "403 permission_denied"
+      },
+      {
+        "label": "other tenant sees none of it",
+        "ok": true,
+        "actual": "[]"
+      },
+      {
+        "label": "other tenant naming ours -> 403 tenant_access_denied",
+        "ok": true,
+        "actual": "403 tenant_access_denied"
+      },
+      {
+        "label": "unsupported provider rejected (400)",
+        "ok": true,
+        "actual": "400 invalid_request"
+      },
+      {
+        "label": "chat uses the TENANT key (\u20267777)",
+        "ok": true,
+        "actual": "openai-compat served-by-key-ending-7777"
+      },
+      {
+        "label": "other tenant still on the platform key",
+        "ok": true,
+        "actual": "openai-compat served-by-key-ending-0001"
+      },
+      {
+        "label": "chat response never echoes the key",
+        "ok": true,
+        "actual": "value absent from responses"
+      },
+      {
+        "label": "rotated tenant key takes effect immediately (\u20268888)",
+        "ok": true,
+        "actual": "openai-compat served-by-key-ending-8888"
+      },
+      {
+        "label": "disabled key -> platform key again",
+        "ok": true,
+        "actual": "openai-compat served-by-key-ending-0001"
+      },
+      {
+        "label": "master-key rotation endpoint reports counts",
+        "ok": true,
+        "actual": "{'rotated': 0, 'already_current': 1, 'failed': 0, 'active_key_id': 'k1'}"
+      },
+      {
+        "label": "DELETE -> 204",
+        "ok": true,
+        "actual": "204"
+      }
+    ]
+  }
+}

@@ -1,0 +1,305 @@
+{
+ "experiment": "E9",
+ "title": "Routing strategies",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:49:11+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.5205078125,
+   2.154296875,
+   2.68115234375
+  ],
+  "experiment_started_utc": "2026-12-22T16:52:40Z"
+ },
+ "elapsed_s": 16.4,
+ "params": {
+  "n_weighted": 200,
+  "weights": {
+   "w-a": 0.5,
+   "w-b": 0.3,
+   "w-c": 0.2
+  },
+  "canary_users": 40,
+  "canary_reqs_per_user": 2,
+  "canary_pcts": [
+   10
+  ],
+  "n_rr": 60,
+  "latency_n": 40,
+  "latency_switch_at": 20,
+  "chisq_reps": 3
+ },
+ "weighted": {
+  "n": 200,
+  "targets": [
+   "w-a",
+   "w-b",
+   "w-c"
+  ],
+  "weights": {
+   "w-a": 0.5,
+   "w-b": 0.3,
+   "w-c": 0.2
+  },
+  "observed": [
+   103,
+   59,
+   38
+  ],
+  "expected": [
+   100.0,
+   60.0,
+   40.0
+  ],
+  "share": [
+   [
+    0.515,
+    0.44610849192745716,
+    0.5833261482812249
+   ],
+   [
+    0.295,
+    0.23613943856849148,
+    0.36158714524618774
+   ],
+   [
+    0.19,
+    0.14167171527790676,
+    0.25001238707599854
+   ]
+  ],
+  "chisq": 0.20666666666666667,
+  "p_value": 0.9018263146029529,
+  "errors": 0,
+  "rep_p_values": [
+   0.9604013198123579,
+   0.07843739051713064,
+   0.32260934972155586
+  ],
+  "rep_fraction_p_below_0.05": 0.0,
+  "rep_ks_uniformity_p": null
+ },
+ "canary": [
+  {
+   "percent": 10,
+   "users": 40,
+   "requests": 80,
+   "sticky_users": 40,
+   "stickiness": 1.0,
+   "canary_user_share": [
+    0.075,
+    0.025836025774588198,
+    0.19864233524310543
+   ],
+   "canary_request_share": [
+    0.075,
+    0.03482524929300514,
+    0.15412016081219287
+   ],
+   "abs_share_error_pp": 2.5
+  }
+ ],
+ "round_robin": {
+  "sequential": {
+   "n": 60,
+   "counts": [
+    20,
+    20,
+    20
+   ],
+   "max_minus_min": 0,
+   "chisq_p": 1.0,
+   "errors": 0
+  },
+  "concurrent8": {
+   "n": 60,
+   "counts": [
+    20,
+    20,
+    20
+   ],
+   "max_minus_min": 0,
+   "chisq_p": 1.0,
+   "errors": 0
+  }
+ },
+ "latency": [
+  {
+   "rep": 0,
+   "n": 40,
+   "switch_at": 20,
+   "faster_arm_frac_pre": 1.0,
+   "faster_arm_frac_post_tail": 0.8,
+   "requests_to_converge_after_switch": 12,
+   "faster_arm_sequence": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "rep": 1,
+   "n": 40,
+   "switch_at": 20,
+   "faster_arm_frac_pre": 1.0,
+   "faster_arm_frac_post_tail": 0.6,
+   "requests_to_converge_after_switch": 14,
+   "faster_arm_sequence": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "rep": 2,
+   "n": 40,
+   "switch_at": 20,
+   "faster_arm_frac_pre": 1.0,
+   "faster_arm_frac_post_tail": 0.7,
+   "requests_to_converge_after_switch": 13,
+   "faster_arm_sequence": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  }
+ ],
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

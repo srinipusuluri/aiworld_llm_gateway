@@ -1,0 +1,117 @@
+{
+  "id": "UC70",
+  "type": "Reliability & Resilience",
+  "subtype": "Disaster recovery",
+  "name": "Backup, restore and verification",
+  "title": "UC70 \u00b7 Reliability & Resilience \u203a Disaster recovery \u203a Backup, restore and verification",
+  "passed": true,
+  "skipped": null,
+  "seconds": 1.55,
+  "error": null,
+  "evidence": {
+    "rows": {
+      "admin_users": 1,
+      "analytics_alert_events": 0,
+      "analytics_alert_rules": 3,
+      "analytics_cost_tags": 2,
+      "analytics_recon_runs": 1,
+      "api_keys": 2,
+      "applications": 3,
+      "audit_logs": 7,
+      "batch_job_items": 0,
+      "batch_jobs": 0,
+      "config_drafts": 0,
+      "config_versions": 41,
+      "eval_capture_policies": 0,
+      "eval_datasets": 3,
+      "eval_defs": 2,
+      "eval_results": 0,
+      "eval_runs": 0,
+      "eval_samples": 0,
+      "governance_policies": 0,
+      "guardrail_policies": 4,
+      "limit_pauses": 0,
+      "limit_policies": 4,
+      "limit_trips": 0,
+      "model_policies": 3,
+      "models": 19,
+      "online_eval_scores": 0,
+      "prompt_templates": 0,
+      "provider_configs": 0,
+      "rag_chunks": 13,
+      "rag_collections": 3,
+      "rag_documents": 13,
+      "request_feedback": 0,
+      "request_logs": 0,
+      "route_aliases": 11,
+      "tenant_provider_keys": 0,
+      "tenants": 4,
+      "tool_approvals": 0,
+      "tool_invocations": 0,
+      "tools": 14
+    }
+  },
+  "checks": [
+    {
+      "label": "backup created (201) with checksum and verification ok",
+      "ok": true,
+      "actual": "{'ok': True, 'restored_rows': 153, 'tables': 39, 'mismatched': {}}"
+    },
+    {
+      "label": "every table has a row count and a checksum_ok flag",
+      "ok": true,
+      "actual": "39"
+    },
+    {
+      "label": "download matches the reported SHA-256",
+      "ok": true,
+      "actual": "77208af6d42805747de8676ebca3af2389a57c9f441ac9b428eba71d7bbf6e77"
+    },
+    {
+      "label": "manifest lists per-table rows + sha256 and a manifest checksum",
+      "ok": true,
+      "actual": "sqlite"
+    },
+    {
+      "label": "secrets are exported as stored (hashes only, no sk-gw- plaintext)",
+      "ok": true,
+      "actual": "api_keys: key_hash + 12-char prefix only"
+    },
+    {
+      "label": "a tampered copy no longer matches its manifest checksum",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "`gateway restore` into a fresh DB succeeds",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "restored row counts equal the manifest for all tables",
+      "ok": true,
+      "actual": "39 tables match"
+    },
+    {
+      "label": "restoring over a non-empty DB is refused without --force",
+      "ok": true,
+      "actual": "error: target database is not empty (use --force to overwrite)"
+    },
+    {
+      "label": "`gateway verify-backup` passes on the archive",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "live verification report: archive ok + temp-DB restore test ok",
+      "ok": true,
+      "actual": "{'rows': 155, 'restore': {'ok': True, 'restored_rows': 155, 'tables': 39, 'mismatched': {}}}"
+    },
+    {
+      "label": "tenant admin keys cannot create or download backups",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "sample_note": "Real run against a locally started gateway (port 8872, temp SQLite DB). Local measurements only; not RTO/RPO claims."
+}

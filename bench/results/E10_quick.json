@@ -1,0 +1,466 @@
+{
+ "experiment": "E10",
+ "title": "Multi-tenant isolation fuzz and auth negative suite",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:54:44+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.80078125,
+   1.9560546875,
+   2.412109375
+  ],
+  "experiment_started_utc": "2026-12-22T16:54:49Z"
+ },
+ "elapsed_s": 3.4,
+ "params": {
+  "attempts": 200,
+  "tenants": 3,
+  "neg_repeats": 1
+ },
+ "fuzz": {
+  "attempts": 200,
+  "unauthorized_successes": 0,
+  "violation_rate_wilson": [
+   0.0,
+   1.734723475976807e-18,
+   0.018845326377266575
+  ],
+  "state_changed_tenants_after_fuzz": [],
+  "by_family": {
+   "logs": {
+    "attempts": 7,
+    "violations": 0,
+    "denied_4xx": 7,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "api_key": {
+    "attempts": 24,
+    "violations": 0,
+    "denied_4xx": 24,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "application": {
+    "attempts": 9,
+    "violations": 0,
+    "denied_4xx": 9,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "rag": {
+    "attempts": 25,
+    "violations": 0,
+    "denied_4xx": 25,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "batch": {
+    "attempts": 5,
+    "violations": 0,
+    "denied_4xx": 5,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "platform_only": {
+    "attempts": 21,
+    "violations": 0,
+    "denied_4xx": 21,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "escalation": {
+    "attempts": 34,
+    "violations": 0,
+    "denied_4xx": 34,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "limits": {
+    "attempts": 19,
+    "violations": 0,
+    "denied_4xx": 19,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "tenant_record": {
+    "attempts": 14,
+    "violations": 0,
+    "denied_4xx": 14,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "chat_spoof": {
+    "attempts": 6,
+    "violations": 0,
+    "denied_4xx": 2,
+    "ok_2xx": 4,
+    "server_errors": 0
+   },
+   "template": {
+    "attempts": 8,
+    "violations": 0,
+    "denied_4xx": 8,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "guardrails": {
+    "attempts": 8,
+    "violations": 0,
+    "denied_4xx": 8,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "audit": {
+    "attempts": 4,
+    "violations": 0,
+    "denied_4xx": 4,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "policy": {
+    "attempts": 9,
+    "violations": 0,
+    "denied_4xx": 9,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "runs": {
+    "attempts": 4,
+    "violations": 0,
+    "denied_4xx": 4,
+    "ok_2xx": 0,
+    "server_errors": 0
+   },
+   "usage": {
+    "attempts": 3,
+    "violations": 0,
+    "denied_4xx": 3,
+    "ok_2xx": 0,
+    "server_errors": 0
+   }
+  },
+  "server_errors_5xx": 0,
+  "violating_examples": [],
+  "server_error_examples": []
+ },
+ "positive_control_own_tenant_reads": {
+  "ok": 48,
+  "total": 48,
+  "failed": []
+ },
+ "auth_negative": {
+  "cases": [
+   {
+    "case": "no credentials",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "garbage api key",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "random bearer",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "key with extra char",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "key truncated",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "key lower-cased",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "key without Bearer in Authorization",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "ambiguous credentials",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "sql-ish api key",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "revoked key",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "old secret after rotation",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "control: valid admin JWT accepted",
+    "status": 200,
+    "expected": [
+     200
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt alg=none",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt wrong secret",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt expired",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt wrong audience",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt wrong issuer",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt missing tenant_id",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt RS256 header, HS key (alg confusion)",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt payload tampered (signature stale)",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "jwt truncated signature",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "login wrong password",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "login unknown user",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "login sql-ish user",
+    "status": 401,
+    "expected": [
+     401
+    ],
+    "pass": true
+   },
+   {
+    "case": "tenant key calls admin route",
+    "status": 403,
+    "expected": [
+     401,
+     403
+    ],
+    "pass": true
+   },
+   {
+    "case": "viewer key invokes chat",
+    "status": 403,
+    "expected": [
+     403
+    ],
+    "pass": true
+   },
+   {
+    "case": "model outside application allow-list",
+    "status": 403,
+    "expected": [
+     403
+    ],
+    "pass": true
+   },
+   {
+    "case": "disabled application key",
+    "status": 403,
+    "expected": [
+     401,
+     403
+    ],
+    "pass": true
+   },
+   {
+    "case": "tenant key with X-Gateway-Tenant spoof lists foreign keys",
+    "status": 403,
+    "expected": [
+     400,
+     403,
+     404
+    ],
+    "pass": true
+   },
+   {
+    "case": "invalid JSON body",
+    "status": 400,
+    "expected": [
+     400,
+     422
+    ],
+    "pass": true
+   },
+   {
+    "case": "missing messages",
+    "status": 400,
+    "expected": [
+     400,
+     422
+    ],
+    "pass": true
+   },
+   {
+    "case": "oversized body",
+    "status": 413,
+    "expected": [
+     400,
+     413,
+     422
+    ],
+    "pass": true
+   },
+   {
+    "case": "suspended tenant",
+    "status": 403,
+    "expected": [
+     401,
+     403
+    ],
+    "pass": true
+   },
+   {
+    "case": "control: valid key works after reactivation",
+    "status": 200,
+    "expected": [
+     200
+    ],
+    "pass": true
+   }
+  ],
+  "passed": 34,
+  "total": 34
+ },
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

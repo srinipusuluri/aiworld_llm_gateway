@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrlrrrrr}
+\toprule
+Dist. & Repetition & Hit rate & Ideal & Hit p50 (ms) & Miss p50 (ms) & Calls avoided & Saved (m\textbackslash\{\}\$) \\
+\midrule
+uniform & 0.00 & 0.000 [0.000, 0.046] & 0.00 & -- & 71.78 & 0 & 0.00 \\
+uniform & 0.59 & 0.562 [0.453, 0.666] & 0.59 & 13.37 & 65.85 & 45 & 3.74 \\
+uniform & 0.90 & 0.875 [0.785, 0.931] & 0.90 & 17.95 & 69.06 & 70 & 5.81 \\
+zipf & 0.00 & 0.000 [0.000, 0.046] & 0.00 & -- & 68.51 & 0 & 0.00 \\
+zipf & 0.71 & 0.637 [0.528, 0.734] & 0.71 & 11.14 & 65.55 & 51 & 4.23 \\
+zipf & 0.90 & 0.863 [0.770, 0.921] & 0.90 & 15.54 & 68.97 & 69 & 5.73 \\
+\bottomrule
+\end{tabular}
+\caption{Cache hit rate and savings by workload (Wilson 95\% CI).}
+\label{tab:e6-cache}
+\end{table}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Gateway – User Guide &amp; FAQ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 50V30a15 15 0 0 1 30 0v20'/%3E%3Cpath d='M9 40h38M39 32l8 8-8 8' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--panel:#f8fafc;--code:#f1f5f9;--brand:#2563eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--soon:#fef3c7;--soonfg:#92400e}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e6edf8;--mut:#93a4c3;--line:#26324d;--panel:#0f1a30;--code:#111c33;--brand:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--soon:#3b2a08;--soonfg:#fcd34d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px;border-right:1px solid var(--line);font-size:13px}
+nav.toc .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:0 8px 12px}
+nav.toc a{display:block;color:var(--mut);text-decoration:none;padding:3px 8px;border-radius:4px}
+nav.toc a:hover,nav.toc a.on{color:var(--fg);background:var(--code)}nav.toc a.on{color:var(--brand);font-weight:600}
+main{padding:28px 36px 0;min-width:0}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:2.4em 0 .6em;scroll-margin-top:12px}
+h3{font-size:16.5px;margin:1.6em 0 .4em;scroll-margin-top:12px}p{margin:.6em 0}
+a{color:var(--brand)}code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;margin:.8em 0}pre code{background:none;padding:0;line-height:1.5}
+.tw{overflow:auto;margin:.8em 0}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+.lead{color:var(--mut);font-size:16px;margin-bottom:1em}
+.soon{display:inline-block;background:var(--soon);color:var(--soonfg);border-radius:999px;font-size:11px;font-weight:600;padding:1px 8px;vertical-align:middle;margin-left:4px;white-space:nowrap}
+.live{display:inline-block;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);border-radius:999px;font-size:11px;font-weight:600;padding:1px 8px;vertical-align:middle}
+.note{border-left:4px solid var(--brand);background:var(--panel);padding:8px 14px;border-radius:0 8px 8px 0;margin:1em 0}.note.warn{border-color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:1em 0}.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}.card b{display:block;margin-bottom:2px}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}summary{cursor:pointer;padding:10px 14px;font-weight:600}details[open] summary{border-bottom:1px solid var(--line)}details .a{padding:4px 14px 10px}
+.search{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);font:inherit}
+.hidden{display:none}#nores{color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:.8em}.tabs button{border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:4px 12px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}.tabs button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.site-footer{border-top:1px solid var(--line);margin-top:3em;padding:16px 0 28px;color:var(--mut);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}.site-footer a{color:var(--mut);text-decoration:none;margin-right:14px}.site-footer a:hover{text-decoration:underline}
+dl dt{font-weight:600;margin-top:.8em}dl dd{margin:0 0 0 1em;color:var(--mut)}
+@media(max-width:860px){.wrap{display:block}nav.toc{position:static;height:auto;max-height:220px;border-right:0;border-bottom:1px solid var(--line)}main{padding:16px}}
+@media print{nav.toc,.search{display:none}.wrap{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">LLM Gateway</div>
+  <a href="#what">What it is</a>
+  <a href="#quickstart">Quickstart (5 min)</a>
+  <a href="#concepts">Core concepts</a>
+  <a href="#tour">Console tour</a>
+  <a href="#recipes">Common tasks</a>
+  <a href="#reference">Request &amp; response reference</a>
+  <a href="#errors">Error codes</a>
+  <a href="#limits">Limits &amp; safety</a>
+  <a href="#security">Security model</a>
+  <a href="#deploy">Deployment</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#faq">FAQ</a>
+  <a href="#glossary">Glossary</a>
+</nav>
+<main>
+<h1>LLM Gateway: User Guide &amp; FAQ</h1>
+<p class="lead">For application developers who call the gateway and platform admins who run it.</p>
+<p>Badges: <span class="live">Live</span> works today. Items still in progress are marked as such on the Use cases page.</p>
+
+<h2 id="what">What it is</h2>
+<p>LLM Gateway is one OpenAI-compatible endpoint in front of many model providers. Your applications talk to the gateway with a gateway API key and a <em>model alias</em> such as <code>fast</code>; the gateway then authenticates the caller, applies tenant policies, redacts PII, checks the cache, routes to a provider (with fallback and circuit breaking), records cost, and writes a request log you can inspect in the console.</p>
+<div class="grid">
+  <div class="card"><b>Gateway API</b>FastAPI service. <code>/v1/chat/completions</code>, <code>/v1/models</code>, <code>/admin/*</code>.</div>
+  <div class="card"><b>Admin console</b>Next.js app for keys, models, policies, logs, usage and audit. It talks to the gateway through a server-side proxy.</div>
+  <div class="card"><b>Clients</b>Any OpenAI SDK by changing <code>base_url</code>; a TypeScript SDK and an MCP server live in <code>packages/</code>.</div>
+</div>
+<p>It works with <strong>no provider keys</strong>: a built-in mock provider answers so you can try everything. Add real provider keys on the gateway to route to real models.</p>
+
+<h2 id="quickstart">Quickstart (5 minutes)</h2>
+<h3>1. Sign in to the console</h3>
+<p>Open the console and sign in with the admin credentials configured on the gateway (<code>ADMIN_USERNAME</code> / <code>ADMIN_PASSWORD</code>). If the banner says <em>Demo mode</em>, the console is running on built-in mock data (no gateway attached): any non-empty username and password work, and changes live in memory only.</p>
+<h3>2. Get an API key</h3>
+<p>Go to <strong>API keys</strong> &rarr; <strong>Create key</strong>, pick an application and role (use <code>app</code> for a service that only calls models), and copy the <code>sk-gw-...</code> secret. <strong>It is shown only once.</strong> In a local gateway you can also use the seeded <code>DEMO_API_KEY</code> from your <code>.env</code>.</p>
+<h3>3. Call it</h3>
+<div class="tabs" role="tablist" data-tabs>
+  <button role="tab" aria-selected="true" data-t="curl">curl</button><button role="tab" aria-selected="false" data-t="py">OpenAI Python</button><button role="tab" aria-selected="false" data-t="node">OpenAI Node</button><button role="tab" aria-selected="false" data-t="anth">Anthropic SDK</button><button role="tab" aria-selected="false" data-t="mcp">MCP</button>
+</div>
+<div data-pane="curl"><pre><code>curl -s $GATEWAY/v1/chat/completions \
+  -H "Authorization: Bearer sk-gw-YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"fast","messages":[{"role":"user","content":"Say hello"}]}'</code></pre>
+<p>You can also send the key as <code>X-API-Key: sk-gw-...</code>. Use one or the other, not both.</p></div>
+<div data-pane="py" class="hidden"><pre><code>from openai import OpenAI
+client = OpenAI(base_url="https://YOUR-GATEWAY/v1", api_key="sk-gw-YOUR_KEY")
+r = client.chat.completions.create(model="fast", messages=[{"role": "user", "content": "hello"}])
+print(r.choices[0].message.content)
+print(r.model_extra["gateway"])   # cost, provider, cache_hit, pii_redactions ...</code></pre></div>
+<div data-pane="node" class="hidden"><pre><code>import OpenAI from "openai";
+const client = new OpenAI({ baseURL: "https://YOUR-GATEWAY/v1", apiKey: process.env.GW_KEY });
+const r = await client.chat.completions.create({ model: "fast", messages: [{ role: "user", content: "hello" }] });
+console.log(r.choices[0].message.content);</code></pre></div>
+<div data-pane="anth" class="hidden"><p>Anthropic Messages API (<code>/v1/messages</code>) <span class="live">Live</span> Point an Anthropic client at the gateway: base URL <code>https://YOUR-GATEWAY</code>, your gateway key as the API key, and call <code>POST /v1/messages</code> (also <code>/v1/messages/count_tokens</code>) with a model alias. The same auth, policies, PII redaction, limits and logging apply as on the OpenAI-compatible endpoint.</p></div>
+<div data-pane="mcp" class="hidden"><p>The repo ships an MCP server (<code>packages/mcp-server</code>) that exposes the gateway as tools to MCP clients such as Claude Desktop or Claude Code. The Console's <strong>Settings</strong> page shows a ready-to-copy config snippet. The gateway also hosts MCP over HTTP: <code>POST /mcp</code> (JSON-RPC) lists and calls the governed tools your key may use. <span class="live">Live</span></p></div>
+<p><code>model</code> is a gateway <strong>alias</strong>, not a provider model id. List what your key may use: <code>GET /v1/models</code>.</p>
+
+<h2 id="concepts">Core concepts</h2>
+<dl>
+<dt>Tenants</dt><dd>An isolated customer or team. Keys, applications, policies, guardrails, prompt templates, cache entries and logs are all scoped to one tenant. The tenant always comes from your credential, never from the request body.</dd>
+<dt>Applications</dt><dd>A named consumer inside a tenant (for example "support-bot"). Keys belong to an application; policies can target one.</dd>
+<dt>API keys &amp; roles</dt><dd>Keys are <code>sk-gw-...</code> secrets stored as peppered hashes. Roles: <code>platform_admin</code> (everything, any tenant), <code>tenant_admin</code> (manage keys, applications, policies, guardrails, templates, read usage/logs/audit within its tenant), <code>developer</code> (call models, manage templates, read usage/logs), <code>app</code> (call models and list models only), <code>viewer</code> (read-only usage/logs/models).</dd>
+<dt>Model aliases &amp; routes</dt><dd>An alias maps a friendly name to a provider and model id (with context window, capabilities and prices). A <em>route</em> is an alias that lists several targets in priority order for fallback.</dd>
+<dt>Policies</dt><dd>Rules per tenant, application and model alias: allow/deny, max tokens, daily token and cost budgets, and a requests-per-minute limit. Deny wins; numeric limits take the minimum. A <strong>locked</strong> policy is set by the platform and cannot be edited or deleted by tenant admins.</dd>
+<dt>Guardrails &amp; PII modes</dt><dd>Per tenant: PII mode, which PII types to detect, blocked terms, prompt-injection detection, a max input size and output PII redaction. PII modes: <code>off</code>, <code>redact</code> (replace with placeholders), <code>redact_restore</code> (replace, then put the originals back in the reply for the caller) and <code>block</code> (reject the request). A tenant has a <code>min_pii_mode</code> floor; a request can only tighten, never loosen.</dd>
+<dt>Budgets</dt><dd>Daily token and cost budgets (UTC day) enforced from policies. Exceeding one returns 429 <code>quota_exceeded</code>.</dd>
+<dt>Rate limits</dt><dd>Requests per minute per key (default 60) and per tenant (default 600), lowered by a policy <code>rpm_limit</code>. Responses carry <code>X-RateLimit-*</code> headers; over the limit returns 429 <code>rate_limit_exceeded</code> with <code>Retry-After</code>.</dd>
+<dt>Cache</dt><dd>Optional response cache, per tenant, keyed on the <em>redacted</em> request. Opt in per request with <code>gateway.cache</code>. Default TTL 300 s.</dd>
+<dt>Fallback &amp; circuit breaker</dt><dd>If a provider errors, the next target in the route is tried (<code>gateway.fallback</code>, default true). A per-provider breaker opens after 5 failures within 60 s, skips that provider for 30 s, then lets a probe through (half-open) before closing again.</dd>
+<dt>Tools are never executed by the chat path</dt><dd>If you send <code>tools</code>, the gateway passes them to the model and returns the model's <code>tool_calls</code>. Your application runs the tool and sends the result back. The gateway never runs your tools.</dd>
+<dt>Request logs &amp; audit</dt><dd>Every request gets a log row (metadata, tokens, cost, latency, attempts, spans, PII counts, guardrail flags). Prompts and responses are not stored unless the operator sets <code>LOG_PROMPTS=true</code>. The audit log records authorization decisions, impersonation and admin changes.</dd>
+</dl>
+
+<h2 id="tour">Console tour</h2>
+<div class="tw"><table>
+<tr><th>Page</th><th>What it is for</th><th>Key actions</th></tr>
+<tr><td>Dashboard</td><td>14-day overview for the selected tenant scope.</td><td>Read requests/cost per day, top models. Platform admins pick a tenant scope in the header.</td></tr>
+<tr><td>Playground</td><td>Send a request through the full pipeline.</td><td>Choose alias, set gateway options (cache, fallback, PII mode, template), stream, and inspect routing, redactions and cost in the metadata panel.</td></tr>
+<tr><td>API keys</td><td>Key lifecycle.</td><td>Create (secret shown once), rotate, revoke, view per-key usage.</td></tr>
+<tr><td>Models</td><td>Aliases, routes and provider health.</td><td>See fallbacks, capabilities, prices and circuit state (closed / open / half-open). Platform admins add and edit models and routes.</td></tr>
+<tr><td>Tenants</td><td>Customers and their applications.</td><td>Create a tenant, open its page for applications, keys and guardrails.</td></tr>
+<tr><td>Policies</td><td>Per tenant/app/model rules.</td><td>Create, edit, delete policies; use the <em>Effective policy checker</em> to see the result of combined rules. Locked rows are read-only for tenant admins.</td></tr>
+<tr><td>Logs</td><td>Every request, filterable.</td><td>Open a request for its trace: attempts, spans, PII counts, guardrail flags.</td></tr>
+<tr><td>Usage</td><td>Aggregates from logs.</td><td>Requests, tokens, cost, latency, cache hits grouped by day, model, application, provider or key.</td></tr>
+<tr><td>Audit</td><td>Who did what, allowed or denied.</td><td>Review authorization decisions and impersonation.</td></tr>
+<tr><td>Settings</td><td>Integration help.</td><td>Copy OpenAI Python/Node, curl and MCP snippets with your gateway URL.</td></tr>
+<tr><td>Limits and safety</td><td>Quotas, caps, breakers and kill switches.</td><td>Create limit policies (tenant, app or key scope), read the effective merged limits, watch usage meters, pause a tenant/app/key/model/provider (platform admins also get the global kill switch with a typed confirmation), and reset tripped agent runs and consumers.</td></tr>
+<tr><td>Tools and MCP</td><td>Governed tool registry.</td><td>Register, enable/disable and delete tools, set role and application allow-lists, approve or deny pending calls (the requester cannot approve their own), and review the invocation log.</td></tr>
+<tr><td>RAG</td><td>Document collections for retrieval.</td><td>Create collections, add or delete documents (PII is redacted before storage), and test BM25 or embedding search with scores.</td></tr>
+<tr><td>Keys and secrets</td><td>Provider credentials, write-only.</td><td>Add, rotate, disable or delete tenant provider keys (BYOK); inspect masked secret references and test-resolve them. Values are never shown.</td></tr>
+<tr><td>Data governance</td><td>Retention, erasure, export, residency.</td><td>Edit retention and legal hold, dry-run or run a purge, erase a data subject with a receipt, export a tenant, offboard it (typed confirmation) and review model regions.</td></tr>
+<tr><td>Config</td><td>Versioned configuration.</td><td>View version history and diffs, roll back with a reason, export and import bundles (dry run first), simulate a draft against sample requests, and publish drafts immediately, staged or scheduled.</td></tr>
+<tr><td>Billing and analytics</td><td>Cost allocation and alerts.</td><td>Showback table with CSV download, daily trend with an estimate-labelled month-end forecast, invoice reconciliation with variance, alert rules and history, and a link to Prometheus <code>/metrics</code>.</td></tr>
+<tr><td>Operations and HA</td><td>Readiness and backups.</td><td>See dependency checks, create and download backups, verify that the live database is restorable, and read failover status (platform admin).</td></tr>
+<tr><td>Docs group</td><td>This documentation.</td><td>Architecture, Use cases (taxonomy with status and run commands), Guide &amp; FAQ, Code walkthrough.</td></tr>
+</table></div>
+
+<h2 id="recipes">Common tasks</h2>
+<h3>Create a tenant, application and key</h3>
+<p><strong>Tenants</strong> &rarr; New tenant &rarr; open it &rarr; add an application &rarr; <strong>API keys</strong> &rarr; Create key for that application. Or by API (admin token):</p>
+<pre><code>POST /admin/tenants                         {"name":"acme"}
+POST /admin/tenants/{id}/applications       {"name":"support-bot"}
+POST /admin/api-keys                        {"name":"support-bot-prod","application_id":"...","roles":["app"]}</code></pre>
+<h3>Rotate a key</h3>
+<p>API keys &rarr; Rotate. The new secret is shown once. <strong>The old key stops working immediately</strong> (no grace period). If you need an overlap, create a second key first, switch clients, then revoke the old one. API: <code>POST /admin/api-keys/{id}/rotate</code>.</p>
+<h3>Restrict a model for an app</h3>
+<p>Policies &rarr; New policy: tenant + application + model alias, <em>allowed</em> off. Use the Effective policy checker to confirm. Callers then get 403 <code>model_not_allowed</code>. A platform admin can mark the policy <em>locked</em>.</p>
+<h3>Turn on PII block mode</h3>
+<p>Open the tenant &rarr; Guardrails &rarr; set PII mode to <code>block</code> (and optionally the types to detect). Test text first with <code>POST /admin/guardrails/test</code>. Requests containing PII then fail with 400 <code>pii_blocked</code>. Per request you can only tighten: <code>"gateway":{"pii_mode":"block"}</code>.</p>
+<h3>Set a budget</h3>
+<p>Policies &rarr; New policy with <em>daily token budget</em> and/or <em>daily cost budget (USD)</em>, optionally scoped to an application or alias. When exhausted: 429 <code>quota_exceeded</code> until the next UTC day.</p>
+<h3>Add a route with fallback</h3>
+<p>Models &rarr; add/edit a route alias with ordered targets (for example <code>primary</code>, <code>backup</code>). Or <code>PUT /admin/routes/{alias}</code>. A failing primary is skipped and the response reports <code>fallback_used: true</code>. (Platform admin only.)</p>
+<h3>Read a trace</h3>
+<p>Logs &rarr; click a request id (also returned in <code>gateway.request_id</code> and the <code>X-Request-ID</code> header). You see each provider attempt with status and latency, timing spans, PII counts and guardrail flags.</p>
+<h3>Export usage</h3>
+<p>Usage page for charts, or <code>GET /admin/usage/summary?group_by=model</code> (also <code>day</code>, <code>application</code>, <code>provider</code>, <code>api_key</code>) and <code>GET /admin/logs</code> for raw rows. A dedicated CSV export button is not in the console today.</p>
+<h3>Use prompt templates</h3>
+<p>Create with <code>POST /admin/prompt-templates</code> (name, template text with variables). Call with <code>"gateway":{"prompt_template":"greeting@2","variables":{"name":"Ada"}}</code>. Omit <code>@version</code> for the latest. Unknown names give 400 <code>template_not_found</code>.</p>
+
+<h2 id="reference">Request &amp; response reference</h2>
+<p><strong>Base URL</strong> <code>https://&lt;your-gateway&gt;</code>; OpenAI clients use <code>&lt;base&gt;/v1</code>. <strong>Auth</strong> <code>X-API-Key: sk-gw-...</code> or <code>Authorization: Bearer sk-gw-...</code>; other Bearer tokens are treated as JWTs; sending an <code>X-API-Key</code> plus a non-<code>sk-gw</code> Bearer gives 401 <code>ambiguous_credentials</code>.</p>
+<div class="tw"><table>
+<tr><th>Endpoint</th><th>Purpose</th><th></th></tr>
+<tr><td><code>POST /v1/chat/completions</code></td><td>OpenAI-shape chat, plus <code>gateway</code> object</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>GET /v1/models</code></td><td>Aliases your key may use</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>POST /v1/gateway/chat</code>, <code>POST /chat</code></td><td>Simplified chat shapes</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>/admin/*</code>, <code>/auth/token</code>, <code>/auth/me</code></td><td>Administration (keys, tenants, models, policies, logs, usage, audit)</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>GET /health</code>, <code>/ready</code>, <code>/version</code></td><td>Health</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>POST /v1/messages</code> (Anthropic)</td><td>Anthropic Messages protocol (plus <code>/v1/messages/count_tokens</code>)</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>POST /v1/embeddings</code></td><td>Embeddings</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>POST /v1/batch/chat</code>, <code>/v1/batch/jobs</code>, <code>/v1/batch/jobs/{id}/run</code></td><td>Bulk processing and cron-drivable batch jobs</td><td><span class="live">Live</span></td></tr>
+<tr><td><code>/mcp</code>, governed tool gateway, RAG</td><td>Tool invocation with approval, MCP over HTTP, grounded answers (<code>/v1/tools</code>, <code>/mcp</code>, <code>/v1/rag/*</code>)</td><td><span class="live">Live</span></td></tr>
+</table></div>
+
+<h3>Gateway options (request field <code>gateway</code>)</h3>
+<div class="tw"><table>
+<tr><th>Field</th><th>Type</th><th>Meaning</th></tr>
+<tr><td><code>cache</code></td><td>bool</td><td>Use the per-tenant response cache for this request.</td></tr>
+<tr><td><code>fallback</code></td><td>bool (default true)</td><td>Try the next route target if a provider fails. Set false to fail fast.</td></tr>
+<tr><td><code>pii_mode</code></td><td><code>off|redact|redact_restore|block</code></td><td>Can only tighten the tenant policy.</td></tr>
+<tr><td><code>prompt_template</code></td><td>string</td><td><code>name</code> or <code>name@3</code>.</td></tr>
+<tr><td><code>variables</code></td><td>object</td><td>Values for the template's variables.</td></tr>
+<tr><td><code>tags</code></td><td>string[]</td><td>Free labels stored with the request log.</td></tr>
+</table></div>
+<pre><code>{"model":"fast","messages":[{"role":"user","content":"Hi, I'm ada@example.com"}],
+ "gateway":{"cache":true,"pii_mode":"redact_restore","tags":["support"]}}</code></pre>
+
+<h3>Response <code>gateway</code> metadata</h3>
+<div class="tw"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>request_id</code></td><td>Gateway-generated id; look it up in Logs.</td></tr>
+<tr><td><code>alias</code></td><td>The alias that finally answered (differs from <code>model</code> after fallback).</td></tr>
+<tr><td><code>provider</code>, <code>provider_model</code></td><td>Who actually served it.</td></tr>
+<tr><td><code>cost_usd</code></td><td>Estimated cost.</td></tr>
+<tr><td><code>cache_hit</code></td><td>Served from cache.</td></tr>
+<tr><td><code>fallback_used</code>, <code>attempts</code></td><td>Whether and how many providers were tried.</td></tr>
+<tr><td><code>latency_ms</code></td><td>Total gateway latency.</td></tr>
+<tr><td><code>pii_redactions</code></td><td>Counts by PII type.</td></tr>
+<tr><td><code>guardrail_flags</code></td><td>Non-blocking guardrail findings.</td></tr>
+</table></div>
+<h3>Headers</h3>
+<p>Response: <code>X-Request-ID</code>, <code>X-Gateway-Provider</code>, <code>X-Gateway-Model</code>, <code>X-Gateway-Cost-USD</code>, <code>X-Gateway-Cache</code>, <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>, and <code>Retry-After</code> on 429. A client-sent <code>X-Request-ID</code> is stored as <code>client_request_id</code> and echoed as <code>X-Client-Request-ID</code>; the gateway always generates its own id.</p>
+<h3>Streaming</h3>
+<p>Set <code>"stream": true</code>. You receive SSE chunks; the final chunk carries <code>usage</code> and <code>gateway</code>, then <code>data: [DONE]</code>. PII in streamed output is held in a small buffer so redaction works across chunk boundaries.</p>
+<h3>Error envelope</h3>
+<pre><code>{"error":{"message":"Model not allowed","type":"permission_error","code":"model_not_allowed","param":null,"request_id":"req_..."}}</code></pre>
+
+<h2 id="errors">Error codes</h2>
+<div class="tw"><table>
+<tr><th>HTTP</th><th>code</th><th>Meaning</th><th>What to do</th></tr>
+<tr><td>400</td><td><code>invalid_request</code></td><td>Malformed or invalid body.</td><td>Check field names and types.</td></tr>
+<tr><td>400</td><td><code>capability_not_supported</code></td><td>Model lacks a feature you used (tools, vision, JSON mode, streaming).</td><td>Pick an alias with that capability (see <code>/v1/models</code>).</td></tr>
+<tr><td>400</td><td><code>context_length_exceeded</code></td><td>Input plus requested output exceeds the context window.</td><td>Shorten input or lower <code>max_tokens</code>.</td></tr>
+<tr><td>400</td><td><code>content_policy_violation</code></td><td>Blocked term or prompt-injection guardrail.</td><td>Change content, or ask an admin to review guardrails.</td></tr>
+<tr><td>400</td><td><code>pii_blocked</code></td><td>PII found while in <code>block</code> mode.</td><td>Remove PII, or use <code>redact</code> if the policy floor allows.</td></tr>
+<tr><td>400</td><td><code>template_not_found</code></td><td>Unknown prompt template or version.</td><td>Check name and version in your tenant.</td></tr>
+<tr><td>401</td><td><code>missing_credentials</code></td><td>No key or token.</td><td>Send <code>Authorization: Bearer</code> or <code>X-API-Key</code>.</td></tr>
+<tr><td>401</td><td><code>invalid_api_key</code></td><td>Unknown or malformed key.</td><td>Re-copy the key; check the gateway URL/environment.</td></tr>
+<tr><td>401</td><td><code>key_revoked</code></td><td>Key was revoked or rotated.</td><td>Use the new key.</td></tr>
+<tr><td>401</td><td><code>key_expired</code></td><td>Key past its expiry.</td><td>Create a new key.</td></tr>
+<tr><td>401</td><td><code>invalid_token</code></td><td>Bad or expired JWT.</td><td>Sign in again.</td></tr>
+<tr><td>401</td><td><code>ambiguous_credentials</code></td><td>Both <code>X-API-Key</code> and a non-gateway Bearer sent.</td><td>Send only one.</td></tr>
+<tr><td>403</td><td><code>permission_denied</code></td><td>Role lacks the permission.</td><td>Use a key with the needed role.</td></tr>
+<tr><td>403</td><td><code>model_not_allowed</code></td><td>A policy denies this alias for your tenant/app.</td><td>Use an allowed alias or ask your admin.</td></tr>
+<tr><td>403</td><td><code>tenant_access_denied</code></td><td>Tried to reach another tenant's resource.</td><td>Use your own tenant's ids.</td></tr>
+<tr><td>404</td><td><code>model_not_found</code></td><td>Alias does not exist or is disabled.</td><td>List with <code>GET /v1/models</code>.</td></tr>
+<tr><td>404</td><td><code>not_found</code></td><td>Resource or route not found.</td><td>Check the path and ids.</td></tr>
+<tr><td>429</td><td><code>rate_limit_exceeded</code></td><td>Requests-per-minute exceeded.</td><td>Wait <code>Retry-After</code> seconds; back off.</td></tr>
+<tr><td>429</td><td><code>quota_exceeded</code></td><td>Daily token or cost budget used up.</td><td>Wait for the next UTC day or raise the budget.</td></tr>
+<tr><td>500</td><td><code>internal_error</code></td><td>Unexpected gateway error (details in server logs only).</td><td>Retry; report the <code>request_id</code>.</td></tr>
+<tr><td>502</td><td><code>provider_error</code></td><td>Provider failed and no fallback succeeded.</td><td>Retry; check provider status in Models.</td></tr>
+<tr><td>503</td><td><code>all_providers_unavailable</code></td><td>Every target is failing or its breaker is open.</td><td>Retry after ~30 s; check provider keys and health.</td></tr>
+<tr><td>504</td><td><code>upstream_timeout</code></td><td>Provider too slow for the deadline.</td><td>Use a faster alias or smaller request.</td></tr>
+</table></div>
+<p>Requests above <code>MAX_BODY_BYTES</code> (default 4 MiB) get HTTP 413; too many admin logins get 429.</p>
+
+<h2 id="limits">Limits &amp; safety overview</h2>
+<div class="tw"><table>
+<tr><th>Control</th><th>Status</th><th>Notes</th></tr>
+<tr><td>Requests-per-minute (key, tenant, policy)</td><td><span class="live">Live</span></td><td>Defaults 60 per key and 600 per tenant; headers on every response.</td></tr>
+<tr><td>Daily token and cost budgets</td><td><span class="live">Live</span></td><td>Per tenant, application or alias via policies; UTC day.</td></tr>
+<tr><td>Max output tokens, input size, context window checks</td><td><span class="live">Live</span></td><td>Policy <code>max_tokens</code>; guardrail <code>max_input_chars</code>.</td></tr>
+<tr><td>Provider circuit breaker and fallback</td><td><span class="live">Live</span></td><td>5 failures / 60 s opens for 30 s.</td></tr>
+<tr><td>Call-count quotas (per minute/hour/day/month), TPM and spend caps with 80% warning</td><td><span class="live">Live</span></td><td>Configure under Limits (<code>/admin/limits/policies</code>); effective values at <code>/admin/limits/effective</code>, meters at <code>/admin/limits/usage</code>.</td></tr>
+<tr><td>Concurrency limits, bulk and per-request size limits</td><td><span class="live">Live</span></td><td>Exceeding them returns a clear 429/400 error envelope.</td></tr>
+<tr><td>Run-level circuit breaker (stop after N calls), loop and duplicate detection</td><td><span class="live">Live</span></td><td>Send <code>gateway.run_id</code> or <code>X-Gateway-Run-Id</code>; inspect with <code>GET /v1/runs/{run_id}</code>.</td></tr>
+<tr><td>Consumer abuse breaker, kill switches / emergency stop, anomaly auto-throttle</td><td><span class="live">Live</span></td><td>Pause/resume via <code>/admin/limits/pause</code> and <code>/resume</code>; tripped breakers are listed under <code>/admin/limits/*/tripped</code>.</td></tr>
+</table></div>
+<p>See the <strong>Use cases</strong> page for the live status of each item.</p>
+
+<h2 id="security">Security model</h2>
+<ul>
+<li>Tenant comes from the credential, never the body. Platform admins can impersonate a tenant with <code>X-Gateway-Tenant</code>; this is audited.</li>
+<li>API keys are stored as HMAC hashes (with a server pepper); the plaintext is shown once.</li>
+<li>PII is redacted before the cache key, provider call and every log write. Detection is regex plus validators: a safety net, not a compliance guarantee (it misses names and free-form addresses).</li>
+<li>Prompts and responses are not logged unless <code>LOG_PROMPTS=true</code>; keep it off.</li>
+<li>The console proxies server-side; the browser never sees gateway credentials or <code>GATEWAY_URL</code>.</li>
+<li>Production refuses to start without real <code>API_KEY_PEPPER</code> and <code>JWT_SECRET</code>.</li>
+<li>Admin JWTs cannot be revoked inside their TTL; rotating <code>JWT_SECRET</code> revokes all.</li>
+<li>The gateway never executes tools requested by a model.</li>
+<li>The static docs under <code>/docs/*.html</code> are public and contain no secrets.</li>
+</ul>
+
+<h2 id="deploy">Deployment summary</h2>
+<p>Two Vercel projects from one repo: <code>llm-gateway-api</code> (root <code>apps/gateway</code>, Python) and <code>llm-gateway-console</code> (root <code>apps/console</code>, Next.js). Use Neon Postgres (<code>DATABASE_URL</code>) and Upstash Redis (<code>KV_REST_API_URL/TOKEN</code>) for persistence and shared limits. Required on the gateway: <code>API_KEY_PEPPER</code>, <code>JWT_SECRET</code>, <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSWORD</code>. On the console: <code>GATEWAY_URL</code> (server-side), <code>NEXT_PUBLIC_GATEWAY_PUBLIC_URL</code>, <code>NEXT_PUBLIC_OWNER_NAME</code> (footer name). Docker and Compose are also supported. Full steps and the complete variable table: <code>docs/deployment-vercel.md</code>.</p>
+<div class="note warn">Without <code>DATABASE_URL</code> on Vercel the gateway uses ephemeral sqlite in <code>/tmp</code> (data resets on cold start) and limits/cache are per instance. Fine for demos only.</div>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="tw"><table>
+<tr><th>Symptom</th><th>Likely cause and fix</th></tr>
+<tr><td>401 right after creating a key</td><td>Wrong gateway URL or environment, or an extra space/newline in the key.</td></tr>
+<tr><td>Console shows a "Demo mode" banner</td><td><code>GATEWAY_URL</code> is unset on the console; set it and restart.</td></tr>
+<tr><td>"Mock fallback active" banner / answers look like echoes</td><td>No real provider keys configured; the mock provider is answering.</td></tr>
+<tr><td>"Ephemeral storage" banner</td><td>No <code>DATABASE_URL</code>; data will be lost on cold start.</td></tr>
+<tr><td>Vercel login page instead of JSON</td><td>Deployment Protection on a preview deployment; use a bypass token.</td></tr>
+<tr><td>Streaming stalls on Vercel</td><td>Set <code>STREAMING_MODE=buffered</code> on the gateway.</td></tr>
+<tr><td>Long requests time out (504)</td><td>Serverless 60 s cap; the gateway deadline is 50 s. Use a faster model.</td></tr>
+<tr><td>Rate limits feel inconsistent</td><td>Without Upstash, counters are per instance.</td></tr>
+<tr><td>Everything 401 after redeploy</td><td><code>API_KEY_PEPPER</code> changed, which invalidates all keys.</td></tr>
+</table></div>
+
+<h2 id="faq">FAQ</h2>
+<div class="search"><input id="q" type="search" placeholder="Search the FAQ (for example: 403, PII, streaming)" aria-label="Search FAQ"></div>
+<p id="nores" class="hidden">No matching questions.</p>
+<div id="faqlist">
+<details><summary>Why do I get 403 <code>model_not_allowed</code>?</summary><div class="a">A policy denies that alias for your tenant or application (or a locked platform policy does). Call <code>GET /v1/models</code> for what you may use, or ask a tenant admin to check the Effective policy checker on the Policies page.</div></details>
+<details><summary>Why is my PII not restored in the reply?</summary><div class="a">Restoration only happens in <code>redact_restore</code> mode. In <code>redact</code> mode placeholders stay in place. Also, the tenant's <code>min_pii_mode</code> floor may force a stricter mode than you asked for, and a request can only tighten, never loosen.</div></details>
+<details><summary>Why did I get 429?</summary><div class="a">Either <code>rate_limit_exceeded</code> (too many requests per minute; wait <code>Retry-After</code> seconds) or <code>quota_exceeded</code> (daily token/cost budget used; resets at 00:00 UTC). Check <code>error.code</code>.</div></details>
+<details><summary>Does the gateway execute my tools?</summary><div class="a">No. On the chat path tools are passed to the model and <code>tool_calls</code> are returned to you; your code runs them. The separate governed tool gateway (<code>/v1/tools</code>, with allow-lists and human approvals) runs registered tools server-side. <span class="live">Live</span></div></details>
+<details><summary>Where do my provider keys go?</summary><div class="a">Into environment variables on the gateway project (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>MISTRAL_API_KEY</code>, <code>GROQ_API_KEY</code>, <code>TOGETHER_API_KEY</code>), marked Sensitive. Applications never see them; they only hold gateway keys.</div></details>
+<details><summary>What happens during a provider outage?</summary><div class="a">Failed attempts fall through the route's targets. After 5 failures in 60 s the breaker opens for that provider for 30 s, so traffic skips it immediately, then a probe tests recovery. If every target fails you get 503 <code>all_providers_unavailable</code>.</div></details>
+<details><summary>Is streaming supported on Vercel?</summary><div class="a">Yes, but serverless intermediaries may buffer or cut SSE. If clients stall, set <code>STREAMING_MODE=buffered</code>; the response still ends with <code>[DONE]</code>. The 60 s function limit still applies.</div></details>
+<details><summary>How do I add a provider or model?</summary><div class="a">Set the provider's API key env var on the gateway, then (platform admin) add a model alias on the Models page or <code>POST /admin/models</code> with provider, model id, context window, capabilities and prices. Add it to a route for fallback.</div></details>
+<details><summary>Can I use it with Claude Code?</summary><div class="a">Via MCP, yes: use the MCP server config from Settings. Pointing Claude Code's own model traffic at the gateway needs the Anthropic Messages endpoint, which the gateway now serves at <code>/v1/messages</code>.</div></details>
+<details><summary>Can I use it with LangChain or LlamaIndex?</summary><div class="a">Yes. Both support an OpenAI-compatible base URL: set <code>base_url</code> to <code>https://YOUR-GATEWAY/v1</code>, <code>api_key</code> to your gateway key and <code>model</code> to an alias. The repo's <code>examples/</code> has a LangChain sample.</div></details>
+<details><summary>How are costs computed?</summary><div class="a">Input and output tokens times the alias's per-1k prices. Tokens come from the provider's usage when reported; otherwise they are estimated at roughly characters divided by 4. Treat costs as estimates, not invoices.</div></details>
+<details><summary>How long are logs kept?</summary><div class="a">There is no automatic retention job today: rows stay in your database until you delete them. Logs hold metadata only; prompt/response text is stored only if the operator enabled <code>LOG_PROMPTS</code>. On ephemeral demo storage they vanish on cold start.</div></details>
+<details><summary>How do I reset the demo data?</summary><div class="a">Console demo mode: restart the console server (mock data is in memory). Local gateway: remove the sqlite file and run <code>python -m gateway.cli init-db --seed</code>. Vercel without a database resets itself on cold start.</div></details>
+<details><summary>What is the difference between the app, developer and tenant_admin roles?</summary><div class="a"><code>app</code> can call models and list them. <code>developer</code> adds template management and reading usage and logs. <code>tenant_admin</code> adds managing keys, applications, policies and guardrails, and reading audit, within its tenant. <code>platform_admin</code> can do everything across tenants; <code>viewer</code> is read-only.</div></details>
+<details><summary>What is the difference between an alias and a route?</summary><div class="a">An alias points at one provider model. A route is an alias with an ordered list of targets used for fallback. Callers use both the same way in <code>model</code>.</div></details>
+<details><summary>Can a tenant admin override a locked policy?</summary><div class="a">No. Locked policies are set by a platform admin and cannot be edited or deleted by tenant admins.</div></details>
+<details><summary>Does a rotated key keep working for a while?</summary><div class="a">No. The old key is revoked immediately. Create a second key first if you need overlap.</div></details>
+<details><summary>I lost my API key secret. Can I see it again?</summary><div class="a">No. Only a hash is stored. Rotate the key to get a new secret.</div></details>
+<details><summary>Are prompts and responses stored?</summary><div class="a">Not by default. Logs store metadata (tokens, cost, latency, status, PII counts). Previews appear only when the operator sets <code>LOG_PROMPTS=true</code>.</div></details>
+<details><summary>Does caching serve one tenant's answer to another?</summary><div class="a">No. The cache is per tenant and keyed on the redacted request.</div></details>
+<details><summary>How do I turn the cache on?</summary><div class="a">Send <code>"gateway":{"cache":true}</code>. Entries live 300 s by default (<code>CACHE_TTL_S</code>). Check <code>gateway.cache_hit</code> or the <code>X-Gateway-Cache</code> header.</div></details>
+<details><summary>Which PII types are detected?</summary><div class="a">Emails, phone numbers, credit cards, SSNs, IBANs, IP addresses, dates of birth, AWS keys and generic secrets, among others. Names and free-form addresses are not reliably detected.</div></details>
+<details><summary>Can I set the tenant in the request?</summary><div class="a">No. The tenant is derived from your key. Only platform admins may use the audited <code>X-Gateway-Tenant</code> header.</div></details>
+<details><summary>My <code>X-Request-ID</code> is not the one in the logs. Why?</summary><div class="a">The gateway always generates its own id. Yours is stored as <code>client_request_id</code> and echoed in <code>X-Client-Request-ID</code>.</div></details>
+<details><summary>Why does the response have an extra <code>gateway</code> object?</summary><div class="a">It carries cost, provider, cache and PII metadata. OpenAI SDKs ignore unknown fields; in Python read it from <code>response.model_extra["gateway"]</code>.</div></details>
+<details><summary>Why did I get 400 <code>capability_not_supported</code>?</summary><div class="a">The alias does not support something in your request (tools, vision, JSON mode, streaming). Check capabilities in <code>/v1/models</code> or the Models page.</div></details>
+<details><summary>How do I know if a fallback happened?</summary><div class="a"><code>gateway.fallback_used</code> is true and <code>gateway.alias</code> shows the target that answered. The Logs trace lists each attempt.</div></details>
+<details><summary>Does the gateway support the Anthropic API or embeddings?</summary><div class="a">Yes. <code>POST /v1/messages</code> (Anthropic protocol) and <code>POST /v1/embeddings</code> are live alongside <code>/v1/chat/completions</code>.</div></details>
+<details><summary>Can I send many prompts in one call?</summary><div class="a">Yes: <code>POST /v1/batch/chat</code> sends many prompts in one call, and <code>/v1/batch/jobs</code> creates jobs you run with <code>/v1/batch/jobs/{id}/run</code> (cron-drivable). Per-item results are returned; limits still apply.</div></details>
+<details><summary>Can I stop a runaway agent loop?</summary><div class="a">Yes. Tag calls with <code>gateway.run_id</code> (or <code>X-Gateway-Run-Id</code>) so a run-level breaker stops after N calls; loop detection and the consumer abuse breaker also trip automatically, and admins can pause a tenant, app, key or provider instantly under Limits.</div></details>
+<details><summary>Can I limit calls per hour or month?</summary><div class="a">Yes. Limit policies support call-count quotas per minute/hour/day/month, tokens-per-minute, spend caps (with an 80% warning), concurrency and per-request caps.</div></details>
+<details><summary>How do I see everything one key did?</summary><div class="a">API keys &rarr; usage icon for that key, or <code>GET /admin/api-keys/{id}/usage</code>; Logs can be filtered to that key.</div></details>
+<details><summary>Why does the console show different data per tenant scope?</summary><div class="a">Platform admins can switch the Tenant scope selector in the header; "All tenants" aggregates. Tenant users only ever see their own tenant.</div></details>
+<details><summary>How do I stop all traffic in an emergency?</summary><div class="a">Platform admins open Limits and safety, then Pauses and kill switch, and use Pause all traffic (type <code>PAUSE ALL</code> to confirm). Narrower pauses exist for a tenant, app, key, model or provider. Resume from the same page.</div></details>
+<details><summary>A tool call is stuck on "approval required". What now?</summary><div class="a">Open Tools and MCP, Approvals queue, and approve or deny it. The requester cannot approve their own call. An approval returns a one-time token that the requester sends with the retried invocation; it expires after a short time.</div></details>
+<details><summary>Can I read back a provider key I saved?</summary><div class="a">No. BYOK keys are write-only and encrypted at rest; only the last four characters are shown. To change one, add a new key for the same provider (rotation).</div></details>
+<details><summary>How do I check what a purge or erasure would delete?</summary><div class="a">Use the Dry run buttons on Data governance. They return counts (and, for erasure, a receipt marked dry run) without changing anything. Real runs need a typed confirmation, and a legal hold blocks both.</div></details>
+<details><summary>How do I undo a configuration change?</summary><div class="a">Config, Versions and rollback: open the resource, choose the version to restore and give a reason. Rollback creates a new version, so history is preserved.</div></details>
+<details><summary>Is the forecast a billing figure?</summary><div class="a">No. The month-end projection is a labelled estimate from trailing daily spend, and showback costs are gateway-recorded. Use Reconciliation to compare against the provider invoice (variance is gateway minus invoice).</div></details>
+<details><summary>Why can't a page show data as a platform admin?</summary><div class="a">Tenant-scoped pages (Limits, Tools, RAG, Keys, Governance, Config, Billing) need a tenant. Choose one in the Tenant scope selector in the header.</div></details>
+<details><summary>Do I need the console to use the gateway?</summary><div class="a">No. The console is optional; the gateway is a plain HTTP API and all administration is available under <code>/admin</code>.</div></details>
+<details><summary>Where are the interactive API docs?</summary><div class="a">The OpenAPI spec is in <code>docs/openapi.json</code>. The gateway serves <code>/docs</code> and <code>/openapi.json</code> only when <code>ENABLE_DOCS=true</code> (off in production by default).</div></details>
+<details><summary>Is it production ready?</summary><div class="a">It has automated tests but has not been load-tested or independently security-audited, and the Vercel deployment needs the owner's login. Use Postgres and Upstash for anything beyond a demo.</div></details>
+</div>
+
+<h2 id="glossary">Glossary</h2>
+<dl>
+<dt>Alias</dt><dd>A gateway model name mapped to a provider model.</dd>
+<dt>Route</dt><dd>An alias with ordered fallback targets.</dd>
+<dt>Tenant</dt><dd>An isolated customer or team.</dd>
+<dt>Application</dt><dd>A consumer within a tenant that owns API keys.</dd>
+<dt>Policy</dt><dd>Allow/deny and limits per tenant, app and alias.</dd>
+<dt>Locked policy</dt><dd>A platform-set policy tenant admins cannot change.</dd>
+<dt>Guardrail</dt><dd>Content check: PII, blocked terms, injection, size.</dd>
+<dt>PII</dt><dd>Personally identifiable information such as emails or card numbers.</dd>
+<dt>Redact-and-restore</dt><dd>Replace PII with placeholders before the provider, then restore originals in the reply.</dd>
+<dt>Circuit breaker</dt><dd>Temporarily stops calling a failing provider; states closed, open, half-open.</dd>
+<dt>Fallback</dt><dd>Trying the next provider target after a failure.</dd>
+<dt>Budget</dt><dd>A daily token or USD cap enforced from a policy.</dd>
+<dt>RPM</dt><dd>Requests per minute.</dd>
+<dt>SSE</dt><dd>Server-sent events, the streaming format.</dd>
+<dt>MCP</dt><dd>Model Context Protocol for exposing tools to AI clients.</dd>
+<dt>Pepper</dt><dd>Server secret mixed into key hashes.</dd>
+<dt>Audit event</dt><dd>A recorded authorization decision or admin change.</dd>
+</dl>
+
+<footer class="site-footer"><span>&copy; 2026 LLM Gateway &middot; Built by Srini</span><nav aria-label="Documentation"><a href="arch.html">Architecture</a><a href="/use-cases" target="_top">Use cases</a><a href="guide.html">Guide &amp; FAQ</a><a href="guide.html#reference">API docs</a></nav></footer>
+</main>
+</div>
+<script>
+(function(){
+  var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('#faqlist details')),nores=document.getElementById('nores');
+  q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),n=0;items.forEach(function(d){var m=!t||d.textContent.toLowerCase().indexOf(t)>-1;d.classList.toggle('hidden',!m);if(m)n++;if(t&&m)d.open=true;else if(!t)d.open=false});nores.classList.toggle('hidden',n>0)});
+  document.querySelectorAll('[data-tabs]').forEach(function(bar){bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});var p=bar.parentNode;p.querySelectorAll('[data-pane]').forEach(function(d){d.classList.toggle('hidden',d.getAttribute('data-pane')!==b.dataset.t)})})});
+  var links=[].slice.call(document.querySelectorAll('nav.toc a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){var y=window.scrollY+80,c=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)c=i});links.forEach(function(a,i){a.classList.toggle('on',i===c)})}
+  window.addEventListener('scroll',spy,{passive:true});spy();
+  if(location.hash&&/^#faq/.test(location.hash)){}
+})();
+</script>
+</body>
+</html>

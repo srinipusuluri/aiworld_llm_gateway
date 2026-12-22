@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{llrllrr}
+\toprule
+Fault & Mode & N & Success rate & p95 (ms) & Attempts/req & Wasted/req \\
+\midrule
+0\% & (i) no fallback & 24 & 1.000 [0.862, 1.000] & 102 [90, 113] & 1.00 & 0.00 \\
+0\% & (ii) fallback, breaker-free & 24 & 1.000 [0.862, 1.000] & 86 [80, 88] & 1.00 & 0.00 \\
+0\% & (iii) fallback + breaker & 24 & 1.000 [0.862, 1.000] & 66 [64, 66] & 1.00 & 0.00 \\
+50\% & (i) no fallback & 24 & 0.500 [0.314, 0.686] & 73 [65, 75] & 1.00 & 0.50 \\
+50\% & (ii) fallback, breaker-free & 24 & 1.000 [0.862, 1.000] & 88 [86, 90] & 1.58 & 0.58 \\
+50\% & (iii) fallback + breaker & 24 & 1.000 [0.862, 1.000] & 85 [66, 97] & 1.42 & 0.42 \\
+timeout 30\% & (i) no fallback & 12 & 0.833 [0.552, 0.953] & 1025 [80, 1032] & 1.00 & 0.17 \\
+timeout 30\% & (ii) fallback, breaker-free & 12 & 1.000 [0.758, 1.000] & 1122 [1074, 1125] & 1.42 & 0.42 \\
+timeout 30\% & (iii) fallback + breaker & 12 & 1.000 [0.758, 1.000] & 1075 [67, 1075] & 1.25 & 0.25 \\
+\bottomrule
+\end{tabular}
+\caption{Resilience under fault injection on the primary upstream (Wilson / bootstrap 95\% CI).}
+\label{tab:e5-resilience}
+\end{table}

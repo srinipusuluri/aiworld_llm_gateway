@@ -1,0 +1,100 @@
+{
+  "id": "UC61",
+  "type": "Configuration & Change Management",
+  "subtype": "Versioning",
+  "name": "Policy versions, diff and rollback",
+  "title": "UC61 \u00b7 Configuration & Change Management \u203a Versioning \u203a Policy versions, diff and rollback",
+  "passed": true,
+  "skipped": null,
+  "seconds": 0.16,
+  "error": null,
+  "evidence": {
+    "versions": [
+      {
+        "version": 2,
+        "action": "update",
+        "actor": "apikey:key_01maf9sky8cq7ks2n7k8hrgjgt",
+        "reason": "tighten for cost incident",
+        "content_hash": "f38c41304253d45899906b991262647b2561a7f03c9178b552a4eba945f2c283"
+      },
+      {
+        "version": 1,
+        "action": "create",
+        "actor": "apikey:key_01maf9sky8cq7ks2n7k8hrgjgt",
+        "reason": "initial",
+        "content_hash": "fdc1e68152ecb858eafa4f14fa524f7c225c46de2f49ca13629aeec9f47f8675"
+      }
+    ],
+    "diff": {
+      "kind": "policy",
+      "resource_id": "pol_01maf9skybahmvktafb0c2n1db",
+      "tenant_id": "uc61-sandbox",
+      "from": 1,
+      "to": 2,
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/max_tokens",
+          "old": 1000,
+          "value": 200,
+          "text": "~ /max_tokens: 1000 -> 200"
+        }
+      ],
+      "readable": "~ /max_tokens: 1000 -> 200"
+    },
+    "rollback": {
+      "new_version": 3,
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/max_tokens",
+          "old": 200,
+          "value": 1000,
+          "text": "~ /max_tokens: 200 -> 1000"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "label": "two versions recorded, newest first",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "reason + actor + sha256 captured",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "diff shows max_tokens 1000 -> 200",
+      "ok": true,
+      "actual": "~ /max_tokens: 1000 -> 200"
+    },
+    {
+      "label": "rollback creates version 3 (history never rewritten)",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "live policy is back to max_tokens=1000",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "v1 row unchanged after rollback",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "rollback is in the audit trail",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "model-registry versions are platform-only (tenant admin 403)",
+      "ok": true,
+      "actual": "403 permission_denied"
+    }
+  ]
+}

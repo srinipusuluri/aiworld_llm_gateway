@@ -1,0 +1,365 @@
+\begin{thebibliography}{10}
+
+\bibitem{aws_sigv4}
+{Amazon Web Services}.
+\newblock {AWS} signature version 4 for {API} requests.
+\newblock AWS IAM User Guide.
+
+\bibitem{bedrock_guardrails}
+{Amazon Web Services}.
+\newblock Detect and filter harmful content by using amazon bedrock guardrails.
+\newblock Amazon Bedrock User Guide.
+
+\bibitem{anthropic_messages_api}
+{Anthropic}.
+\newblock {API} reference: Messages.
+\newblock Documents POST /v1/messages; the page lists x-api-key and
+  anthropic-version request headers.
+
+\bibitem{nist_ai_600_1}
+Chloe Autio, Reva Schwartz, Jesse Dunietz, Shomik Jain, Martin Stanley, Elham
+  Tabassi, Patrick Hall, and Kamie Roberts.
+\newblock Artificial intelligence risk management framework: Generative
+  artificial intelligence profile.
+\newblock Technical Report NIST AI 600-1, National Institute of Standards and
+  Technology, July 2024.
+
+\bibitem{litellm_docs}
+{BerriAI}.
+\newblock {LiteLLM} proxy ({AI} gateway) documentation.
+
+\bibitem{bezemer2010multitenant}
+Cor-Paul Bezemer and Andy Zaidman.
+\newblock Multi-tenant {SaaS} applications: maintenance dream or nightmare?,
+  2010.
+\newblock ACM, pp. 88--92; workshop/proceedings title not confirmed and
+  omitted.
+
+\bibitem{chen2023frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and
+  improving performance, 2023.
+\newblock arXiv:2305.05176.
+
+\bibitem{cloudflare_ai_gateway}
+{Cloudflare}.
+\newblock Cloudflare {AI} gateway documentation.
+
+\bibitem{cuervo2017overload}
+Alejandro~Forero Cuervo.
+\newblock Handling overload.
+\newblock In {\em Site Reliability Engineering: How Google Runs Production
+  Systems}. O'Reilly Media, 2017.
+\newblock Chapter 21; covers per-customer quotas, client-side throttling,
+  criticality and retry budgets. Book editors not verified and omitted.
+
+\bibitem{debenedetti2024agentdojo}
+Edoardo Debenedetti, Jie Zhang, Mislav Balunovi{\'c}, Luca Beurer-Kellner, Marc
+  Fischer, and Florian Tram{\`e}r.
+\newblock {AgentDojo}: A dynamic environment to evaluate prompt injection
+  attacks and defenses for {LLM} agents, 2024.
+\newblock arXiv:2406.13352.
+
+\bibitem{ding2024hybridllm}
+Dujian Ding, Ankur Mallick, Chi Wang, Robert Sim, Subhabrata Mukherjee, Victor
+  Ruhle, Laks~V.S. Lakshmanan, and Ahmed~Hassan Awadallah.
+\newblock Hybrid {LLM}: Cost-efficient and quality-aware query routing.
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2024.
+\newblock arXiv:2404.14618; venue as stated in the arXiv comments field.
+
+\bibitem{gdpr}
+{European Parliament and Council of the European Union}.
+\newblock Regulation ({EU}) 2016/679 (general data protection regulation).
+\newblock Official Journal of the European Union, L 119, 4.5.2016, pp. 1--88,
+  2016.
+\newblock Corrigendum in OJ L 127, 23.5.2018, p. 2. Direct EUR-Lex fetch
+  returned an empty page; citation details from search results.
+
+\bibitem{eu_ai_act}
+{European Parliament and Council of the European Union}.
+\newblock Regulation ({EU}) 2024/1689 laying down harmonised rules on
+  artificial intelligence (artificial intelligence act), 2024.
+\newblock ELI: http://data.europa.eu/eli/reg/2024/1689/oj. A search result
+  indicates it has since been amended by Regulation (EU) 2026/1744; consult the
+  consolidated text. Direct EUR-Lex fetch returned an empty page.
+
+\bibitem{rfc9110}
+R.~Fielding, M.~Nottingham, and J.~Reschke.
+\newblock {HTTP} semantics.
+\newblock Technical Report RFC 9110 (STD 97), IETF, June 2022.
+
+\bibitem{fowler2014circuitbreaker}
+Martin Fowler.
+\newblock Circuit breaker.
+\newblock martinfowler.com (bliki), March 2014.
+\newblock Published 6 March 2014; credits Nygard's \emph{Release It!} with
+  popularising the pattern.
+
+\bibitem{gill2024meancache}
+Waris Gill, Mohamed Elidrisi, Pallavi Kalapatapu, Ammar Ahmed, Ali Anwar, and
+  Muhammad~Ali Gulzar.
+\newblock {MeanCache}: User-centric semantic caching for {LLM} web services,
+  2024.
+\newblock arXiv:2403.02694; accepted at IEEE IPDPS 2025 per the arXiv page.
+
+\bibitem{greshake2023indirect}
+Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten
+  Holz, and Mario Fritz.
+\newblock Not what you've signed up for: Compromising real-world
+  {LLM}-integrated applications with indirect prompt injection.
+\newblock {\em arXiv preprint arXiv:2302.12173}, 2023.
+
+\bibitem{helicone_docs}
+{Helicone}.
+\newblock Helicone documentation.
+
+\bibitem{inan2023llamaguard}
+Hakan Inan, Kartikeya Upasani, Jianfeng Chi, Rashi Rungta, Krithika Iyer,
+  Yuning Mao, Michael Tontchev, Qing Hu, Brian Fuller, Davide Testuggine, and
+  Madian Khabsa.
+\newblock Llama guard: {LLM}-based input-output safeguard for human-{AI}
+  conversations, 2023.
+\newblock arXiv:2312.06674.
+
+\bibitem{iso_27001}
+{ISO/IEC}.
+\newblock {ISO/IEC} 27001:2022 -- information security, cybersecurity and
+  privacy protection -- information security management systems --
+  requirements.
+\newblock Technical report, International Organization for Standardization,
+  2022.
+\newblock Third edition, 2022-10-25; a 2024 Amendment 1 is listed by the
+  publisher (publisher listing found via search).
+
+\bibitem{iso_23894}
+{ISO/IEC}.
+\newblock {ISO/IEC} 23894:2023 -- information technology -- artificial
+  intelligence -- guidance on risk management.
+\newblock Technical report, International Organization for Standardization,
+  2023.
+\newblock Edition 1, February 2023 (publisher listing found via search; iso.org
+  returned HTTP 403 to automated fetch).
+
+\bibitem{iso_42001}
+{ISO/IEC}.
+\newblock {ISO/IEC} 42001:2023 -- information technology -- artificial
+  intelligence -- management system.
+\newblock Technical report, International Organization for Standardization,
+  2023.
+\newblock First edition, December 2023 (publisher listing found via search;
+  iso.org returned HTTP 403 to automated fetch).
+
+\bibitem{rfc7517}
+M.~Jones.
+\newblock {JSON} web key ({JWK}).
+\newblock Technical Report RFC 7517, IETF, May 2015.
+
+\bibitem{rfc7519}
+M.~Jones, J.~Bradley, and N.~Sakimura.
+\newblock {JSON} web token ({JWT}).
+\newblock Technical Report RFC 7519, IETF, May 2015.
+
+\bibitem{kong_ai_gateway}
+{Kong Inc.}
+\newblock Kong {AI} gateway documentation.
+
+\bibitem{rfc2104}
+H.~Krawczyk, M.~Bellare, and R.~Canetti.
+\newblock {HMAC}: Keyed-hashing for message authentication.
+\newblock Technical Report RFC 2104, IETF, February 1997.
+
+\bibitem{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}, 2023.
+\newblock arXiv:2309.06180; SOSP 2023 per the arXiv comments field.
+
+\bibitem{lewis2020rag}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+  Karpukhin, Naman Goyal, Heinrich K{\"u}ttler, Mike Lewis, Wen-tau Yih, Tim
+  Rockt{\"a}schel, Sebastian Riedel, and Douwe Kiela.
+\newblock Retrieval-augmented generation for knowledge-intensive {NLP} tasks.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  2020.
+\newblock arXiv:2005.11401.
+
+\bibitem{liang2022helm}
+Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu,
+  Michihiro Yasunaga, Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar,
+  et~al.
+\newblock Holistic evaluation of language models.
+\newblock {\em Transactions on Machine Learning Research}, 2023.
+\newblock arXiv:2211.09110; 50 authors, list truncated with ``others''.
+
+\bibitem{liu2023geval}
+Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, Ruochen Xu, and Chenguang Zhu.
+\newblock {G-Eval}: {NLG} evaluation using {GPT-4} with better human alignment,
+  2023.
+\newblock arXiv:2303.16634.
+
+\bibitem{lukas2023pii}
+Nils Lukas, Ahmed Salem, Robert Sim, Shruti Tople, Lukas Wutschitz, and
+  Santiago Zanella-B{\'e}guelin.
+\newblock Analyzing leakage of personally identifiable information in language
+  models, 2023.
+\newblock arXiv:2302.00539; IEEE Symposium on Security and Privacy 2023 per the
+  arXiv page.
+
+\bibitem{azure_apim_ai_gateway}
+{Microsoft}.
+\newblock {AI} gateway capabilities in azure {API} management.
+\newblock Microsoft Learn.
+\newblock Page updated 2026-06-25 per its metadata.
+
+\bibitem{mitre_atlas}
+{MITRE}.
+\newblock {MITRE ATLAS}: Adversarial threat landscape for
+  artificial-intelligence systems.
+\newblock Living knowledge base of adversary tactics and techniques against
+  AI-enabled systems (per MITRE fact sheet via search); a data release 2026.07
+  is published.
+
+\bibitem{mcp_spec_2025_03_26}
+{Model Context Protocol contributors}.
+\newblock Model context protocol specification, revision 2025-03-26.
+\newblock Revision identifier used by the gateway's MCP endpoint (MCP\_PROTOCOL
+  constant).
+
+\bibitem{mcp_spec_2026_07_28}
+{Model Context Protocol contributors}.
+\newblock Model context protocol specification, revision 2026-07-28.
+\newblock Latest revision at access time (``/specification/latest''); stateless
+  requests and per-request capability negotiation per its overview.
+
+\bibitem{rfc6585}
+M.~Nottingham and R.~Fielding.
+\newblock Additional {HTTP} status codes.
+\newblock Technical Report RFC 6585, IETF, April 2012.
+
+\bibitem{nygard2018release}
+Michael~T. Nygard.
+\newblock {\em Release It! Design and Deploy Production-Ready Software}.
+\newblock The Pragmatic Programmers, 2 edition, 2018.
+\newblock Publisher page title: ``Release It! Second Edition''; edition field
+  on the page reads ``1''.
+
+\bibitem{ong2024routellm}
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph~E.
+  Gonzalez, M~Waleed Kadous, and Ion Stoica.
+\newblock {RouteLLM}: Learning to route {LLMs} with preference data, 2024.
+\newblock arXiv:2406.18665.
+
+\bibitem{openai_chat_api}
+{OpenAI}.
+\newblock {API} reference: Chat completions.
+\newblock Documents POST /chat/completions and the stream option (server-sent
+  events).
+
+\bibitem{openrouter_docs}
+{OpenRouter}.
+\newblock {OpenRouter} quickstart.
+
+\bibitem{otlp_spec}
+{OpenTelemetry Authors}.
+\newblock {OTLP} specification 1.12.0.
+\newblock Defines OTLP/gRPC and OTLP/HTTP (binary protobuf and JSON protobuf)
+  transports.
+
+\bibitem{owasp_api_2023}
+{OWASP Foundation}.
+\newblock {OWASP} {API} security top 10 -- 2023, 2023.
+
+\bibitem{owasp_llm_2025}
+{OWASP GenAI Security Project}.
+\newblock {OWASP} top 10 for large language model applications, 2025 edition,
+  2025.
+\newblock Superseded by the 2026 edition; owasp.org project page links
+  ``Version 2025''. Category names confirmed only via a secondary article.
+
+\bibitem{owasp_llm_2026}
+{OWASP GenAI Security Project}.
+\newblock {OWASP} top 10 for large language model applications, 2026 edition,
+  2026.
+\newblock Published 4 August 2026 per the project README; entries
+  LLM01:2026--LLM10:2026. The 2025 edition (LLM01:2025--LLM10:2025) is the
+  previous release.
+
+\bibitem{perez2022ignore}
+F{\'a}bio Perez and Ian Ribeiro.
+\newblock Ignore previous prompt: Attack techniques for language models, 2022.
+\newblock arXiv:2211.09527; ML Safety Workshop, NeurIPS 2022.
+
+\bibitem{portkey_docs}
+{Portkey}.
+\newblock Portkey {AI} gateway documentation.
+
+\bibitem{presidio}
+{Presidio contributors}.
+\newblock Presidio: open-source framework for detecting, redacting, masking and
+  anonymizing {PII}.
+\newblock MIT licence per repository page; software project, not a paper.
+
+\bibitem{oidc_core}
+N.~Sakimura, J.~Bradley, M.~Jones, B.~de~Medeiros, and C.~Mortimore.
+\newblock {OpenID} connect core 1.0 incorporating errata set 2.
+\newblock OpenID Foundation, December 2023.
+
+\bibitem{rfc8725}
+Y.~Sheffer, D.~Hardt, and M.~Jones.
+\newblock {JSON} web token best current practices.
+\newblock Technical Report RFC 8725 (BCP 225), IETF, February 2020.
+
+\bibitem{nist_ai_rmf}
+Elham Tabassi.
+\newblock Artificial intelligence risk management framework ({AI RMF} 1.0).
+\newblock Technical Report NIST AI 100-1, National Institute of Standards and
+  Technology, January 2023.
+
+\bibitem{tarjan2017ratelimiters}
+Paul Tarjan.
+\newblock Scaling your {API} with rate limiters.
+\newblock Stripe Engineering blog, March 2017.
+\newblock Discusses request-rate limiters, concurrent-request limiters and load
+  shedders.
+
+\bibitem{whatwg_sse}
+{WHATWG}.
+\newblock {HTML} standard, section 9.2: Server-sent events.
+\newblock Living Standard; page showed ``last updated 21 December 2026''.
+
+\bibitem{json_schema_2020_12}
+Austin Wright, Henry Andrews, Ben Hutton, and Greg Dennis.
+\newblock {JSON} schema: Core and validation, draft 2020-12.
+\newblock Documents draft-bhutton-json-schema-01 and
+  draft-bhutton-json-schema-validation-01.
+
+\bibitem{yu2022orca}
+Gyeong-In Yu, Joo~Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun.
+\newblock Orca: A distributed serving system for transformer-based generative
+  models.
+\newblock In {\em 16th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI 22)}, pages 521--538, 2022.
+
+\bibitem{zheng2023judge}
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock Judging {LLM}-as-a-judge with {MT-Bench} and chatbot arena.
+\newblock In {\em NeurIPS 2023 Datasets and Benchmarks Track}, 2023.
+\newblock arXiv:2306.05685.
+
+\bibitem{gptcache}
+{Zilliz}.
+\newblock {GPTCache}: Semantic cache for {LLMs}.
+\newblock MIT licence per repository page; software project, not a paper.
+
+\bibitem{zou2024poisonedrag}
+Wei Zou, Runpeng Geng, Binghui Wang, and Jinyuan Jia.
+\newblock {PoisonedRAG}: Knowledge corruption attacks to retrieval-augmented
+  generation of large language models, 2024.
+\newblock arXiv:2402.07867; ``to appear at USENIX Security Symposium 2025'' per
+  the arXiv page.
+
+\end{thebibliography}

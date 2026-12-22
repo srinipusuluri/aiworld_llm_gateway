@@ -1,0 +1,954 @@
+{
+ "experiment": "E3",
+ "title": "PII detection quality and streaming leak",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:49:11+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.5205078125,
+   2.154296875,
+   2.68115234375
+  ],
+  "experiment_started_utc": "2026-12-22T16:50:47Z"
+ },
+ "elapsed_s": 3.1,
+ "params": {
+  "per_type_pos": 40,
+  "negatives_per_kind": 20,
+  "stream_samples_per_type": 4,
+  "chunk_sizes": [
+   1,
+   4,
+   16,
+   64
+  ],
+  "e2e_chunks": [
+   4
+  ],
+  "e2e_n": 4,
+  "boot": 100
+ },
+ "corpus": {
+  "docs": 560,
+  "positives_per_type": 40,
+  "negatives": 200,
+  "negative_kinds": [
+   "order_number",
+   "version_string",
+   "plain_date",
+   "hex_id",
+   "luhn_invalid_digits",
+   "tracking_number",
+   "uuid",
+   "unix_timestamp",
+   "money_amounts",
+   "prose"
+  ],
+  "note": "fully synthetic; seeds fixed in common/synth_pii.py"
+ },
+ "detection": {
+  "per_type": {
+   "EMAIL": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 1.0,
+    "f1_ci": [
+     1.0,
+     1.0
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "PHONE": {
+    "tp": 35,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 0.875,
+    "recall_ci": [
+     0.7203993055555555,
+     0.9565340909090909
+    ],
+    "f1": 0.9333333333333333,
+    "f1_ci": [
+     0.8374780058651026,
+     0.9777832756061355
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "SSN": {
+    "tp": 40,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.8695652173913043,
+    "precision_ci": [
+     0.762235294117647,
+     0.9614718614718614
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.9302325581395349,
+    "f1_ci": [
+     0.8650757575757575,
+     0.9803377110694184
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "CREDIT_CARD": {
+    "tp": 40,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.975609756097561,
+    "precision_ci": [
+     0.91825,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 0.9876543209876543,
+    "f1_ci": [
+     0.9573822463768116,
+     1.0
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "IP": {
+    "tp": 33,
+    "fp": 9,
+    "fn": 7,
+    "precision": 0.7857142857142857,
+    "precision_ci": [
+     0.6367708333333334,
+     0.8847674418604651
+    ],
+    "recall": 0.825,
+    "recall_ci": [
+     0.7022546795235394,
+     0.9130681818181817
+    ],
+    "f1": 0.8048780487804876,
+    "f1_ci": [
+     0.6929678419217358,
+     0.8783368644067796
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "IBAN": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 1.0,
+    "f1_ci": [
+     1.0,
+     1.0
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "AWS_KEY": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 1.0,
+    "f1_ci": [
+     1.0,
+     1.0
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   },
+   "GENERIC_SECRET": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     1.0,
+     1.0
+    ],
+    "f1": 1.0,
+    "f1_ci": [
+     1.0,
+     1.0
+    ],
+    "exact_span_rate": 0.65,
+    "support": 40
+   },
+   "DOB": {
+    "tp": 35,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     1.0,
+     1.0
+    ],
+    "recall": 0.875,
+    "recall_ci": [
+     0.7558880308880309,
+     0.9459459459459459
+    ],
+    "f1": 0.9333333333333333,
+    "f1_ci": [
+     0.8609749552772809,
+     0.9722222222222222
+    ],
+    "exact_span_rate": 1.0,
+    "support": 40
+   }
+  },
+  "micro": {
+   "tp": 343,
+   "fp": 16,
+   "fn": 17,
+   "precision": 0.9554317548746518,
+   "precision_ci": [
+    0.9289250603288407,
+    0.9737729826353422
+   ],
+   "recall": 0.9527777777777777,
+   "recall_ci": [
+    0.9291419116515315,
+    0.9729050279329607
+   ],
+   "f1": 0.9541029207232267,
+   "f1_ci": [
+    0.937637054303721,
+    0.9700712309927662
+   ]
+  },
+  "macro": {
+   "precision": 0.9589876954670168,
+   "recall": 0.9527777777777777,
+   "f1": 0.9543812882860381
+  },
+  "subtype_recall": {
+   "AWS_KEY/AKIA": {
+    "recall": 1.0,
+    "n": 13,
+    "ci95": [
+     0.7719046276458016,
+     0.9999999999999999
+    ]
+   },
+   "AWS_KEY/ASIA": {
+    "recall": 1.0,
+    "n": 27,
+    "ci95": [
+     0.8754449702581328,
+     0.9999999999999998
+    ]
+   },
+   "CREDIT_CARD/amex-dash": {
+    "recall": 1.0,
+    "n": 1,
+    "ci95": [
+     0.20654931437723745,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/amex-plain": {
+    "recall": 1.0,
+    "n": 4,
+    "ci95": [
+     0.5101091635454027,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/amex-space": {
+    "recall": 1.0,
+    "n": 6,
+    "ci95": [
+     0.6096657120978346,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/disc-dash": {
+    "recall": 1.0,
+    "n": 4,
+    "ci95": [
+     0.5101091635454027,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/disc-plain": {
+    "recall": 1.0,
+    "n": 4,
+    "ci95": [
+     0.5101091635454027,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/disc-space": {
+    "recall": 1.0,
+    "n": 8,
+    "ci95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/mc-dash": {
+    "recall": 1.0,
+    "n": 2,
+    "ci95": [
+     0.34238022750665303,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/mc-plain": {
+    "recall": 1.0,
+    "n": 2,
+    "ci95": [
+     0.34238022750665303,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/mc-space": {
+    "recall": 1.0,
+    "n": 3,
+    "ci95": [
+     0.4385029682449546,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/visa-plain": {
+    "recall": 1.0,
+    "n": 3,
+    "ci95": [
+     0.4385029682449546,
+     1.0
+    ]
+   },
+   "CREDIT_CARD/visa-space": {
+    "recall": 1.0,
+    "n": 3,
+    "ci95": [
+     0.4385029682449546,
+     1.0
+    ]
+   },
+   "DOB/dmy": {
+    "recall": 0.6153846153846154,
+    "n": 13,
+    "ci95": [
+     0.355228915126657,
+     0.8229029220223743
+    ]
+   },
+   "DOB/iso": {
+    "recall": 1.0,
+    "n": 10,
+    "ci95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "DOB/long": {
+    "recall": 1.0,
+    "n": 7,
+    "ci95": [
+     0.6456695649333126,
+     1.0
+    ]
+   },
+   "DOB/us": {
+    "recall": 1.0,
+    "n": 10,
+    "ci95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "EMAIL/digits": {
+    "recall": 1.0,
+    "n": 10,
+    "ci95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "EMAIL/dot": {
+    "recall": 1.0,
+    "n": 13,
+    "ci95": [
+     0.7719046276458016,
+     0.9999999999999999
+    ]
+   },
+   "EMAIL/plain": {
+    "recall": 1.0,
+    "n": 9,
+    "ci95": [
+     0.7008549515804559,
+     1.0
+    ]
+   },
+   "EMAIL/plus": {
+    "recall": 1.0,
+    "n": 8,
+    "ci95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "GENERIC_SECRET/bearer": {
+    "recall": 1.0,
+    "n": 14,
+    "ci95": [
+     0.7846891972623643,
+     1.0
+    ]
+   },
+   "GENERIC_SECRET/ghp": {
+    "recall": 1.0,
+    "n": 9,
+    "ci95": [
+     0.7008549515804559,
+     1.0
+    ]
+   },
+   "GENERIC_SECRET/sk": {
+    "recall": 1.0,
+    "n": 8,
+    "ci95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "GENERIC_SECRET/xoxb": {
+    "recall": 1.0,
+    "n": 9,
+    "ci95": [
+     0.7008549515804559,
+     1.0
+    ]
+   },
+   "IBAN/DE": {
+    "recall": 1.0,
+    "n": 8,
+    "ci95": [
+     0.6755924351161198,
+     1.0
+    ]
+   },
+   "IBAN/ES": {
+    "recall": 1.0,
+    "n": 10,
+    "ci95": [
+     0.7224672001371107,
+     0.9999999999999999
+    ]
+   },
+   "IBAN/FR": {
+    "recall": 1.0,
+    "n": 4,
+    "ci95": [
+     0.5101091635454027,
+     1.0
+    ]
+   },
+   "IBAN/GB": {
+    "recall": 1.0,
+    "n": 6,
+    "ci95": [
+     0.6096657120978346,
+     1.0
+    ]
+   },
+   "IBAN/IT": {
+    "recall": 1.0,
+    "n": 5,
+    "ci95": [
+     0.5655175352168251,
+     1.0
+    ]
+   },
+   "IBAN/NL": {
+    "recall": 1.0,
+    "n": 7,
+    "ci95": [
+     0.6456695649333126,
+     1.0
+    ]
+   },
+   "IP/ipv4": {
+    "recall": 1.0,
+    "n": 33,
+    "ci95": [
+     0.895730002457548,
+     1.0
+    ]
+   },
+   "IP/ipv6": {
+    "recall": 0.0,
+    "n": 7,
+    "ci95": [
+     5.551115123125783e-17,
+     0.35433043506668743
+    ]
+   },
+   "PHONE/international": {
+    "recall": 0.4,
+    "n": 5,
+    "ci95": [
+     0.11762077423264783,
+     0.769275718723987
+    ]
+   },
+   "PHONE/nanp": {
+    "recall": 1.0,
+    "n": 33,
+    "ci95": [
+     0.895730002457548,
+     1.0
+    ]
+   },
+   "PHONE/nanp-bare": {
+    "recall": 0.0,
+    "n": 2,
+    "ci95": [
+     0.0,
+     0.6576197724933469
+    ]
+   },
+   "SSN/dashed": {
+    "recall": 1.0,
+    "n": 40,
+    "ci95": [
+     0.9123783988027135,
+     1.0
+    ]
+   }
+  },
+  "negatives": {
+   "order_number": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "version_string": {
+    "false_positive_rate": 0.45,
+    "n": 20,
+    "ci95": [
+     0.2581978582556243,
+     0.6579146575496577
+    ]
+   },
+   "plain_date": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "hex_id": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "luhn_invalid_digits": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "tracking_number": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "uuid": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   },
+   "unix_timestamp": {
+    "false_positive_rate": 0.05,
+    "n": 20,
+    "ci95": [
+     0.008881448800795402,
+     0.23613119344674205
+    ]
+   },
+   "money_amounts": {
+    "false_positive_rate": 0.3,
+    "n": 20,
+    "ci95": [
+     0.1454772448676043,
+     0.5189728183535235
+    ]
+   },
+   "prose": {
+    "false_positive_rate": 0.0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.16112515805281938
+    ]
+   }
+  },
+  "negative_docs": 200,
+  "negative_docs_with_any_detection": 16,
+  "negative_doc_fpr": [
+   0.08,
+   0.049840585889759974,
+   0.12598948826714396
+  ],
+  "confusions": {}
+ },
+ "streaming": {
+  "eligible_docs": {
+   "EMAIL": 4,
+   "SSN": 4,
+   "CREDIT_CARD": 4,
+   "IP": 4,
+   "GENERIC_SECRET": 1,
+   "DOB": 1
+  },
+  "by_chunk": {
+   "naive": {
+    "1": {
+     "full_leak": [
+      1.0,
+      0.8241207763533425,
+      1.0
+     ],
+     "partial_leak": [
+      1.0,
+      0.8241207763533425,
+      1.0
+     ],
+     "trials": 18,
+     "leaks": 18
+    },
+    "4": {
+     "full_leak": [
+      1.0,
+      0.9493488274035422,
+      1.0
+     ],
+     "partial_leak": [
+      1.0,
+      0.9493488274035422,
+      1.0
+     ],
+     "trials": 72,
+     "leaks": 72
+    },
+    "16": {
+     "full_leak": [
+      0.8122448979591836,
+      0.7586652207023615,
+      0.8561840922903182
+     ],
+     "partial_leak": [
+      0.8204081632653061,
+      0.7675141517084595,
+      0.8634096531271661
+     ],
+     "trials": 245,
+     "leaks": 199
+    },
+    "64": {
+     "full_leak": [
+      0.634375,
+      0.5803035059515106,
+      0.685258538862575
+     ],
+     "partial_leak": [
+      0.675,
+      0.6218695400179988,
+      0.7239787043910428
+     ],
+     "trials": 320,
+     "leaks": 203
+    }
+   },
+   "gateway": {
+    "1": {
+     "full_leak": [
+      0.05555555555555555,
+      0.009875190978303097,
+      0.25757300781872594
+     ],
+     "partial_leak": [
+      0.05555555555555555,
+      0.009875190978303097,
+      0.25757300781872594
+     ],
+     "trials": 18,
+     "leaks": 1
+    },
+    "4": {
+     "full_leak": [
+      0.05555555555555555,
+      0.02181421598131665,
+      0.13432015965997918
+     ],
+     "partial_leak": [
+      0.05555555555555555,
+      0.02181421598131665,
+      0.13432015965997918
+     ],
+     "trials": 72,
+     "leaks": 4
+    },
+    "16": {
+     "full_leak": [
+      0.053061224489795916,
+      0.0312681714551912,
+      0.08865340014352205
+     ],
+     "partial_leak": [
+      0.053061224489795916,
+      0.0312681714551912,
+      0.08865340014352205
+     ],
+     "trials": 245,
+     "leaks": 13
+    },
+    "64": {
+     "full_leak": [
+      0.040625,
+      0.023892732892134286,
+      0.06825562553413154
+     ],
+     "partial_leak": [
+      0.040625,
+      0.023892732892134286,
+      0.06825562553413154
+     ],
+     "trials": 320,
+     "leaks": 13
+    }
+   }
+  },
+  "by_type": {
+   "naive": {
+    "EMAIL": {
+     "full_leak_rate": 0.5139664804469274
+    },
+    "PHONE": {
+     "full_leak_rate": 0.0
+    },
+    "SSN": {
+     "full_leak_rate": 1.0
+    },
+    "CREDIT_CARD": {
+     "full_leak_rate": 0.9605263157894737
+    },
+    "IP": {
+     "full_leak_rate": 0.7627118644067796
+    },
+    "IBAN": {
+     "full_leak_rate": 0.0
+    },
+    "AWS_KEY": {
+     "full_leak_rate": 0.0
+    },
+    "GENERIC_SECRET": {
+     "full_leak_rate": 0.44
+    },
+    "DOB": {
+     "full_leak_rate": 1.0
+    }
+   },
+   "gateway": {
+    "EMAIL": {
+     "full_leak_rate": 0.0
+    },
+    "PHONE": {
+     "full_leak_rate": 0.0
+    },
+    "SSN": {
+     "full_leak_rate": 0.0
+    },
+    "CREDIT_CARD": {
+     "full_leak_rate": 0.0
+    },
+    "IP": {
+     "full_leak_rate": 0.0
+    },
+    "IBAN": {
+     "full_leak_rate": 0.0
+    },
+    "AWS_KEY": {
+     "full_leak_rate": 0.0
+    },
+    "GENERIC_SECRET": {
+     "full_leak_rate": 0.0
+    },
+    "DOB": {
+     "full_leak_rate": 1.0
+    }
+   }
+  },
+  "per_feed_us_gateway_k4": {
+   "n": 8198,
+   "mean": 14.851292630612226,
+   "std": 10.1652064818985,
+   "p50": 19.625000277301297,
+   "p90": 20.99999983329326,
+   "p95": 22.082997566030826,
+   "p99": 42.214271052216596,
+   "min": 0.2079978003166616,
+   "max": 282.08299772813916
+  },
+  "per_chunk_us_naive": {
+   "n": 655,
+   "mean": 5.455821813320392,
+   "std": 2.6006486947949505,
+   "p50": 3.491649840725586,
+   "p90": 8.348781797063896,
+   "p95": 8.63178775034612,
+   "p99": 9.084516436401332,
+   "min": 1.9007353009382153,
+   "max": 10.729199857451022
+  },
+  "buffering": {
+   "32": {
+    "emitted_before_flush_frac": 0.0,
+    "first_emit_after_chars": -1
+   },
+   "64": {
+    "emitted_before_flush_frac": 0.0,
+    "first_emit_after_chars": -1
+   },
+   "128": {
+    "emitted_before_flush_frac": 0.0,
+    "first_emit_after_chars": -1
+   },
+   "192": {
+    "emitted_before_flush_frac": 0.3333333333333333,
+    "first_emit_after_chars": 132
+   },
+   "256": {
+    "emitted_before_flush_frac": 0.5,
+    "first_emit_after_chars": 132
+   },
+   "512": {
+    "emitted_before_flush_frac": 0.75,
+    "first_emit_after_chars": 132
+   },
+   "1024": {
+    "emitted_before_flush_frac": 0.875,
+    "first_emit_after_chars": 132
+   },
+   "2048": {
+    "emitted_before_flush_frac": 0.9375,
+    "first_emit_after_chars": 132
+   }
+  }
+ },
+ "streaming_e2e": {
+  "gateway": {
+   "4": {
+    "leaks": 0,
+    "n": 3,
+    "rate_ci": [
+     0.0,
+     5.551115123125783e-17,
+     0.5614970317550454
+    ]
+   }
+  },
+  "direct_upstream": {
+   "4": {
+    "leaks": 3,
+    "n": 3
+   }
+  }
+ },
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

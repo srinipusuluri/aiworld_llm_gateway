@@ -1,0 +1,388 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\graphicspath{{../../bench/figures/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+\newcommand{\prelim}{\textsc{Preliminary}}
+\newcommand{\gw}{\texttt{llm-gateway}}
+\newcommand{\tabdir}{../../bench/results/tables}
+\emergencystretch=2em
+
+\title{A Multi-Tenant, Policy-Enforcing LLM Gateway:\\
+Design, Implementation and Preliminary Evaluation\\[2pt]
+\large White paper (preprint, work in progress)}
+\author{Srini\thanks{\textbf{AI assistance disclosure.} The code, tests, experiment harness and the drafting of this paper were produced with Claude (Anthropic). The author must review all content, results and citations before any submission.}\\
+\texttt{[affiliation]}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Organisations that use several large language model (LLM) providers repeatedly re-implement the same cross-cutting controls: authentication, per-tenant authorisation, personal-data redaction, rate and spend limits, routing with fallback, tool governance, evaluation and audit. We describe \gw, an open-source, OpenAI-compatible gateway (FastAPI, Python) that places these controls in one request pipeline, together with an admin console and a benchmark harness. The paper documents the design (a fixed-order pipeline, attribute-based authorisation merged with role checks, regex-and-validator PII redaction with a streaming hold buffer, retry/fallback/circuit-breaker routing, run-level breakers, governed tool/MCP access, tenant-scoped RAG, evals and configuration governance), the implementation (about 19.7k lines of Python, 1081 tests collected at the time of writing), and a twelve-experiment evaluation. The evaluation is explicitly \prelim: it is a quick run with small sample sizes, a mock upstream and a single macOS machine, so it characterises the implementation rather than making a performance claim. Findings include a gateway-added median latency of roughly 5.6--6.0\,ms at one client and zero upstream latency, zero violations on the limit and isolation checks that were run, and several negative results (a streaming time-to-first-token penalty from output redaction, PII recall gaps, a heuristic injection detector with 0.506 true-positive rate on a small hand-written set, latency routing that did not fully re-converge, and \$0 billing when a provider reports no usage). We map controls to OWASP, NIST, ISO and GDPR themes as informative alignment only, and summarise an independent model-assisted security review whose findings were fixed except one partial item. No claim of compliance, certification or production readiness is made.
+\end{abstract}
+
+\noindent\textbf{Keywords:} LLM gateway; multi-tenancy; PII redaction; guardrails; circuit breaker; prompt injection; AI governance; OpenAI-compatible API.
+
+%------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+Applications built on LLMs rarely talk to a single provider. Teams mix hosted APIs, cloud-provider endpoints and self-hosted servers, and every integration tends to re-implement credentials handling, retries, logging, cost tracking and safety checks. When several teams or customers share the same infrastructure, the same code must also keep tenants apart and keep runaway agent loops from spending unbounded money. A gateway that sits between applications and providers is a natural place to enforce these controls once. Several commercial and open-source products occupy this space (Section~\ref{sec:related}), and providers also offer safeguard services.
+
+This paper describes \gw, a gateway built to explore how far a single, readable code base can go in covering the runtime part of that problem, and what an honest measurement of it looks like. We focus on the gateway as a software component; organisational controls (policies, contracts, audits) are out of scope.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A design in which authentication, authorisation, limits, guardrails, cache, routing and cost accounting form one fixed-order request pipeline over an OpenAI-compatible API, with tenant identity always taken from the credential (Section~\ref{sec:design}).
+\item A governed tool/MCP gateway, tenant-scoped RAG, an evaluation subsystem and configuration governance (versions, diff, rollback, simulation) integrated in the same service.
+\item An open benchmark harness (E1--E12) with seeded runs, confidence intervals and a recorded environment log, and a first \emph{preliminary} set of results, including negative findings (Section~\ref{sec:eval}).
+\item An informative mapping of implemented controls to public frameworks with honest status values, and a summary of an independent model-assisted security review and its remediation (Sections~\ref{sec:standards} and~\ref{sec:security}).
+\end{enumerate}
+We do not claim state-of-the-art detection accuracy, production-scale performance, live-provider validation or regulatory compliance.
+
+%------------------------------------------------------------------
+\section{Background and related work}
+\label{sec:related}
+\paragraph{Gateways and routers.}
+Self-hosted and managed LLM gateways exist, for example LiteLLM Proxy \cite{litellm_docs}, Portkey \cite{portkey_docs}, Kong AI Gateway \cite{kong_ai_gateway}, Cloudflare AI Gateway \cite{cloudflare_ai_gateway}, the AI gateway capabilities of Azure API Management \cite{azure_apim_ai_gateway}, OpenRouter \cite{openrouter_docs} and Helicone \cite{helicone_docs}. Their documentation pages list combinations of unified provider access, fallbacks and retries, load balancing, caching, rate limits and budgets, guardrails, analytics and MCP access. We rely only on those documentation pages; absence from a page is not evidence that a product lacks a feature, and we do not benchmark any of them. Amazon Bedrock Guardrails \cite{bedrock_guardrails} is a safeguard service rather than a gateway. Learned routers such as FrugalGPT \cite{chen2023frugalgpt}, RouteLLM \cite{ong2024routellm} and Hybrid LLM \cite{ding2024hybridllm} choose models by predicted quality or cost; the routing strategies here are rule-based and operator-configured, so a learned router would be complementary (a strategy plug-in).
+
+\paragraph{Serving, caching and RAG.}
+Inference servers such as vLLM \cite{kwon2023vllm} and Orca \cite{yu2022orca} address throughput and scheduling below the gateway layer. Semantic caches \cite{gptcache,gill2024meancache} raise hit rates at the cost of cross-user leakage risk; the gateway uses an exact-match per-tenant cache. Retrieval-augmented generation \cite{lewis2020rag} introduces a corpus that can itself be attacked \cite{zou2024poisonedrag}.
+
+\paragraph{Security of LLM applications.}
+Direct and indirect prompt injection are documented in \cite{perez2022ignore,greshake2023indirect}, and AgentDojo \cite{debenedetti2024agentdojo} measures attacks and defences on tool-using agents. Llama Guard \cite{inan2023llamaguard} is a model-based input/output safeguard; our detector is a lower-cost, lower-recall regex heuristic. PII leakage from language models is analysed in \cite{lukas2023pii}, and Presidio \cite{presidio} is an open-source detection framework with NER support, which the regex-and-validator approach here does not match for names and free-form identifiers. Threat catalogues include the OWASP LLM Top 10 \cite{owasp_llm_2026,owasp_llm_2025}, the OWASP API Security Top 10 \cite{owasp_api_2023} and MITRE ATLAS \cite{mitre_atlas}.
+
+\paragraph{Evaluation, resilience and tenancy.}
+HELM \cite{liang2022helm} argues for multi-metric evaluation, and LLM-as-judge reliability and bias are studied in \cite{zheng2023judge,liu2023geval}. The circuit-breaker pattern comes from \cite{nygard2018release,fowler2014circuitbreaker}; rate limiting and load shedding are described in \cite{tarjan2017ratelimiters} and overload handling in \cite{cuervo2017overload}. Multi-tenancy trade-offs are discussed in \cite{bezemer2010multitenant}; the gateway uses shared-schema (logical) isolation.
+
+\paragraph{Protocols and standards used.}
+Authentication uses HMAC \cite{rfc2104}, JWT \cite{rfc7519} with best-current-practice algorithm pinning \cite{rfc8725}, and OIDC/JWKS \cite{oidc_core,rfc7517}. Responses follow the OpenAI Chat Completions format \cite{openai_chat_api} with server-sent events \cite{whatwg_sse}; an Anthropic-compatible Messages endpoint \cite{anthropic_messages_api} is also provided. Bedrock calls are signed with SigV4 \cite{aws_sigv4}, structured output is checked with JSON Schema \cite{json_schema_2020_12}, traces are exported in OTLP form \cite{otlp_spec}, and the MCP endpoint reports revision 2025-03-26 \cite{mcp_spec_2025_03_26}, which lags the latest revision \cite{mcp_spec_2026_07_28}. Governance frameworks referenced in Section~\ref{sec:standards} are NIST AI RMF and its Generative AI Profile \cite{nist_ai_rmf,nist_ai_600_1}, ISO/IEC 27001, 42001 and 23894 \cite{iso_27001,iso_42001,iso_23894}, the EU AI Act \cite{eu_ai_act} and the GDPR \cite{gdpr}.
+
+%------------------------------------------------------------------
+\section{Threat model and requirements}
+\label{sec:threat}
+\paragraph{Assets and actors.} Assets are provider credentials, tenant data (prompts, responses, RAG corpora, logs), spend budgets and service availability. Actors are: (i) end users and applications holding tenant-scoped API keys; (ii) tenant administrators; (iii) platform administrators; (iv) malicious or compromised tenants attempting to cross a tenant boundary or escalate privileges; (v) adversarial content (user prompts, retrieved documents, tool outputs) attempting prompt injection; (vi) failing or slow upstream providers; and (vii) runaway agents that loop or overspend. Provider-side confidentiality is out of scope, as are physical and host compromise.
+
+\paragraph{Requirements.}
+\begin{description}[leftmargin=1.6em]
+\item[R1 Tenant isolation.] Identity and tenant derive from the credential, never from the request body; every repository call is tenant-filtered.
+\item[R2 Least privilege.] Role-based permissions plus model-level attribute policies, with locked policies tenants cannot loosen.
+\item[R3 Data minimisation.] Detectable personal data is removed before the provider call, the cache key and the logs; prompts are not logged by default.
+\item[R4 Bounded consumption.] Rates, quotas, token and spend caps, concurrency and run-level breakers, with a kill switch.
+\item[R5 Resilience.] Retries, fallback and circuit breaking when providers fail.
+\item[R6 Governed agency.] Model-requested tool calls are never executed by the chat path; a separate tool gateway authorises, allow-lists and approves.
+\item[R7 Auditability and change control.] Request logs with attempts and spans, audit events, and versioned policies with rollback.
+\end{description}
+Adaptive adversaries against the injection heuristics, DNS-level egress attacks beyond the implemented pinning, and tampering with the audit log are explicitly \emph{not} covered (the audit log is not tamper-evident).
+
+%------------------------------------------------------------------
+\section{System design}
+\label{sec:design}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_architecture_quick.pdf}
+\caption{Architecture of the gateway. Clients (OpenAI-compatible SDKs, MCP tools and the management console BFF) reach a single FastAPI process; middleware assigns request context, identity is resolved from API key, JWT or OIDC, authorisation enforces RBAC/ABAC with tenant isolation, and the chat pipeline orchestrates limits, guardrails, cache and routing with fallback before provider adapters. State is behind storage protocols (SQL and key-value).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Request pipeline}
+Figure~\ref{fig:arch} shows the components. A request passes middleware (request id, size limit), authentication, authorisation and then the chat pipeline of Figure~\ref{fig:pipeline}. The pipeline order is fixed in \texttt{core/pipeline.py}; each stage records a span in the request log, and rejected requests return a uniform error envelope with the stage's typical status. Responses are OpenAI-shaped with an additional \texttt{gateway} object; streaming ends with \texttt{data: [DONE]}. The service is stateless per request and runs no background tasks, so the same code runs under Vercel, Docker or Kubernetes; state that must be shared across instances (limits, breakers, caches) lives in a key-value store, and without a shared store it is per instance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_pipeline_flow_quick.pdf}
+\caption{Chat request pipeline, ordering as implemented in \texttt{core/pipeline.py}. Boxes carry the span name recorded in the request log; red-outlined side labels give the typical rejection status. Dashed boxes are optional stages.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Authentication and authorisation}
+Credentials are peppered HMAC-SHA256 hashes of API keys compared in constant time \cite{rfc2104}; JWTs are HS256-pinned \cite{rfc7519,rfc8725}; external identity providers are supported through OIDC/JWKS with RS256/ES256 only \cite{oidc_core,rfc7517}. Production and Vercel deployments refuse to start without a real pepper and JWT secret. Authorisation merges two layers: a role-permission matrix (RBAC) and attribute-based model policies (ABAC) in which an explicit deny wins. Tenant policies can be \emph{locked} by the platform so that tenants cannot loosen them (for example a minimum PII mode). Platform administrators may impersonate a tenant; this is audited.
+
+\subsection{PII redaction and the streaming hold buffer}
+The detector combines regular expressions with validators (Luhn for cards, IBAN checksums, phone and IP checks) for nine entity types (email, phone, SSN, credit card, IP, IBAN, AWS key, generic secret, date of birth). Modes are \emph{redact}, \emph{redact-and-restore} (placeholders such as \texttt{[EMAIL\_1]} are restored on the way back) and \emph{block}. User text is neutralised so it cannot forge placeholders. Redaction happens before the provider call, the cache key and the logs.
+
+Output redaction on a stream is harder: a value may be split across chunks. The gateway therefore keeps a hold buffer (\texttt{\_StreamText}, 128 characters) and only releases text that cannot be the prefix of a match. This reduces split-value leakage but delays the first output on short responses (Section~\ref{sec:eval}, E3 and E11).
+
+\subsection{Routing, circuit breaking and retry}
+Models are exposed as aliases mapped to routes with ordered targets. Strategies are priority/fallback, cheapest, weighted A/B, sticky canary, latency-aware and round robin. A retry loop applies backoff with jitter and honours \texttt{Retry-After}; a per-request attempt budget keeps one attempt in reserve for fallback. A per-target circuit breaker follows the closed/open/half-open pattern \cite{nygard2018release,fowler2014circuitbreaker}; the code opens it after five failures within 60\,s for 30\,s. Provider authentication failures are skipped without leaking upstream bodies. Provider adapters are written directly over \texttt{httpx} (OpenAI-compatible, Anthropic, Gemini, Azure OpenAI, Bedrock with SigV4 \cite{aws_sigv4}) and a deterministic mock provider.
+
+\subsection{Limits and run-level breakers}
+Controls include requests per minute, call-count quotas (minute/hour/day/month), tokens per minute, spend caps and daily budgets, concurrency leases, per-request caps, a consumer-abuse breaker, a loop/duplicate detector and a run-level breaker (calls, tool iterations, cost, tokens, duration), plus pause switches at global, tenant, application, key, model and provider scope. Pause and kill-switch checks fail closed; quota and spend checks fail open when the key-value store is unavailable (by default, documented). Rate-limit responses use HTTP 429 \cite{rfc6585,rfc9110}.
+
+\subsection{Tools, MCP and RAG}
+The chat path never executes model-requested tool calls; they are returned to the caller. A separate tool gateway executes HTTP tools after permission checks, host allow-lists and an SSRF guard that validates and pins resolved public addresses; write tools require a single-use human-approval token bound to the tool, arguments hash, requester and TTL. The same tools are exposed over an MCP endpoint \cite{mcp_spec_2025_03_26}. RAG collections are tenant-scoped, redacted at ingestion and at retrieval, and chunks resembling prompt injection are dropped \cite{lewis2020rag,greshake2023indirect}; there is no poisoning detection \cite{zou2024poisonedrag}.
+
+\subsection{Evaluations, governance, configuration and high availability}
+The evaluation subsystem provides datasets, exact/regex/JSON/semantic and LLM-judge scorers \cite{zheng2023judge}, a regression gate, and metadata-only online scoring of logged requests. Governance covers per-tenant retention with a floor and legal hold, erasure by subject, region-pinned routing and optional application-layer encryption of stored text. Configuration management keeps immutable policy versions with diff, rollback, export/import bundles, a what-if simulator and staged drafts. High-availability features are deep readiness checks, failover and drain drills and checksummed backup/restore; they were exercised with fakes (Section~\ref{sec:limits}).
+
+%------------------------------------------------------------------
+\section{Implementation}
+\label{sec:impl}
+The gateway is a FastAPI application using SQLAlchemy (SQLite locally, Postgres intended for production) behind storage protocols and a \texttt{KVStore} protocol (in-memory or Upstash REST). Vendor SDKs are deliberately avoided to keep the dependency surface and serverless bundle small. The admin console is a Next.js/TypeScript application, and TypeScript packages provide an SDK and an MCP server. Extension points are provider adapters (a base class and factory), routing strategies, guardrail detectors and scorers.
+
+\paragraph{Size and tests.}
+From the E12 run, the gateway has 19{,}697 code lines in 171 Python files and the test suite has 9{,}962 lines in 63 files; TypeScript adds 3{,}772 (console), 260 (SDK) and 136 (MCP server) lines (Table~\ref{tab:e12-loc}, counted with a simple line-based counter). The E12 run collected 1049 tests (5 contract, 387 integration, 238 security, 419 unit). Running \texttt{pytest --collect-only} at the time of writing reports 1081 tests collected; the difference arises from tests added after the E12 snapshot. We cite 1081 as the current count and 1049 as the figure for the benchmarked code. Collection counts are not pass counts, and coverage was skipped in quick mode (reported as not measured).
+
+\paragraph{API surface.}
+Regenerating the OpenAPI document gives 179 operations over 137 paths (E12; the committed \texttt{docs/openapi.json} currently also contains 179 operations over 137 paths, whereas the E12 snapshot saw a stale committed copy with 45 operations).
+
+\input{tables_fixed/tab_e12_summary_quick.tex}
+
+%------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+\subsection{Status and method}
+\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Preliminary results.} Everything in this section comes from the \emph{quick} run (tiny sample sizes), against a local fake OpenAI-compatible upstream and the mock provider, on a single laptop. The harness marks the run ``quick smoke run with tiny N; not for publication''. Numbers show that the harness works and what the implementation does in this setting; they are not performance claims and carry wide intervals. A full run (\texttt{make bench}) has not yet been executed.}}\end{center}
+
+\paragraph{Environment (from the JSON environment log).} Apple M4 CPU (10 logical cores), 16.0\,GB RAM, Darwin 25.6.0 (arm64), Python 3.12.11, FastAPI 0.168.4, Starlette 1.11.2, uvicorn 0.58.0, pydantic 2.14.4, SQLAlchemy 2.1.10, httpx 0.29.0; the gateway runs as one uvicorn worker with a SQLite request log and in-memory key-value store. Gateway code SHA-256: \texttt{f6db4ec4eac07813\allowbreak cfba509c2b762ee5\allowbreak 442dcece20029dd1\allowbreak 5486061f6ca43918}. The logged start timestamps are 2026-12-22 (UTC), with a 1-minute load average of about 1.5--1.8 at experiment start. Every experiment starts its own gateway on a free port in 8950--8999. Random seed 20261222 is used for bootstrap resampling; the synthetic PII corpus uses fixed seeds in \texttt{common/synth\_pii.py}. Intervals are bootstrap, $t$ or Wilson 95\% intervals as stated per table; with these sample sizes some intervals are degenerate or very wide and should be read accordingly.
+
+\subsection{E1: gateway overhead}
+E1 compares calls through the gateway with direct calls to the same fake upstream, for five feature configurations: A minimal (auth and routing, limits off), B adds PII redaction, C adds injection/moderation/blocked terms, D adds limits and quotas, E adds per-user quotas, run tracking, cache path and daily budget (RAG off).
+With one client and a 0\,ms upstream, median added latency is 5.55\,ms [5.47, 5.63] for A and 6.01\,ms [5.93, 6.15] for E; at a 50\,ms upstream it is 9.20\,ms [8.25, 10.54] (A) and 9.66\,ms [8.58, 10.78] (E); at 200\,ms it is 18.50\,ms [16.40, 19.34] (A) and 21.28\,ms [19.95, 21.97] (E). The added latency thus grows with upstream latency in this setup, which we have not diagnosed; it may reflect client or adapter behaviour rather than gateway computation. With 16 concurrent clients on a single worker, added median latency is 54.14--59.46\,ms at 0\,ms upstream and 47.15--58.00\,ms at 50\,ms upstream, which is dominated by queueing on one core and is not meaningful as per-request overhead. Differences among configurations A--E are small relative to the intervals except at one client and 0\,ms upstream, where A$\to$E adds about 0.5\,ms. Mean per-stage spans (Table~\ref{tab:e1-stages}) show that rate limiting (1.75--1.87\,ms) and model resolution (1.94--3.05\,ms) dominate; PII, guardrail and moderation spans are 0.00--0.16\,ms each and the limits span is 0.37--0.44\,ms in D and E. The full per-cell table is in Appendix~\ref{app:tables}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_e1_overhead_p50_quick.pdf}
+\caption{E1: median added latency (gateway minus direct, same client) for configurations A--E at three fake-upstream latencies; bootstrap 95\% CI. Left: one client; right: 16 clients. \prelim.}
+\label{fig:e1p50}
+\end{figure}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e1_overhead_tail_quick.pdf}\caption{Percentiles at 50\,ms upstream.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e1_stage_breakdown_quick.pdf}\caption{Mean per-stage spans.}\end{subfigure}
+\caption{E1: tail latency and per-stage breakdown. \prelim.}
+\label{fig:e1tail}
+\end{figure}
+\input{tables_fixed/tab_e1_stages_quick.tex}
+
+\subsection{E2: throughput and saturation}
+At a 50\,ms fake upstream (Table~\ref{tab:e2-throughput}), the minimal configuration reaches 15.1 [14.0, 16.3], 56.2 [36.3, 76.0] and 124.5 [98.3, 150.6] req/s at concurrency 1, 4 and 16; the full configuration E reaches 15.0, 55.2 and 113.9 [29.7, 198.1] req/s. Direct calls reach 17.9, 71.0 and 217.5 req/s. Gateway CPU utilisation is 1.03 (A) and 1.06 (E) cores at concurrency 16, i.e.\ one saturated core: the single uvicorn worker, SQLite request log and in-memory state are the bottleneck, and throughput does not scale beyond roughly 125 req/s here. Two repetitions give very wide intervals at concurrency 4 and 16.
+\input{tables_fixed/tab_e2_throughput_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e2_throughput_quick.pdf}\caption{Throughput vs concurrency.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e2_latency_quick.pdf}\caption{Latency vs concurrency.}\end{subfigure}
+\caption{E2: sustained throughput and client-observed latency (p50 solid, p95 dashed) for configurations A and E and direct calls. \prelim.}
+\label{fig:e2}
+\end{figure}
+
+\subsection{E3: PII detection and streaming leakage}
+The corpus is fully synthetic: 40 positives per type for nine types (360 positives) and 200 hard negatives (order numbers, version strings, dates, hex ids, Luhn-invalid digit runs, tracking numbers, UUIDs, timestamps, money amounts, prose). Micro-averaged precision is 0.955 [0.929, 0.974] and recall 0.953 [0.929, 0.973] (Table~\ref{tab:e3-pii}). Email, IBAN, AWS key and generic secret reach 1.000 precision and recall on this corpus. The weak spots are visible in the subtype breakdown: international phone numbers (recall 0.40, $n=5$), bare North-American phone numbers (0.00, $n=2$), day-first dates of birth (0.615, $n=13$) and IPv6 addresses (0.00, $n=7$); IP overall has precision 0.786 and recall 0.825, and SSN precision is 0.870 (6 false positives). Among negatives, 16 of 200 documents (0.08 [0.050, 0.126]) trigger a detection; version strings (9 of 20) and money amounts (6 of 20) are the main sources. These subtype counts are tiny; they indicate where to look, not rates.
+
+\input{tables_fixed/tab_e3_pii_quick.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{fig_e3_pii_prf_quick.pdf}
+\caption{E3: per-type precision, recall and F1 on the synthetic corpus (document-level bootstrap 95\% CI), hard negatives included. \prelim.}
+\label{fig:e3prf}
+\end{figure}
+
+For streaming, a PII value is split across chunk boundaries at every offset. Naive per-chunk redaction leaks the full value in 100\% of trials at chunk size 1 and 4, 81.2\% at 16 and 63.4\% at 64; the gateway hold buffer reduces the full-leak rate to 5.6\%, 5.6\%, 5.3\% and 4.1\% (Table~\ref{tab:e3-stream}). The hold buffer is therefore a large improvement but \emph{not} a guarantee: a residual leak of roughly 4--6\% remains in this synthetic test, which we have not root-caused. An end-to-end check through the gateway with the email split across 4-character chunks saw 0 leaks in 3 trials (interval [0.000, 0.561]) while direct upstream output leaked in 3 of 3; three trials are far too few to conclude anything beyond ``the path works''.
+\input{tables_fixed/tab_e3_stream_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e3_stream_leak_quick.pdf}\caption{Leak rate vs chunk size.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e3_stream_latency_quick.pdf}\caption{Fraction emitted before final flush.}\end{subfigure}
+\caption{E3: streaming leak rate (Wilson 95\% CI) and the cost of the 128-character hold. \prelim.}
+\label{fig:e3stream}
+\end{figure}
+
+\subsection{E4: injection and moderation heuristics}
+On a hand-written set of 156 attack and 154 benign prompts, the combined detectors have true-positive rate 0.506 [0.429, 0.584], false-positive rate 0.045 [0.022, 0.091] and F1 0.653 [0.593, 0.703] (Table~\ref{tab:e4-detection}). The injection detector alone has TPR 0.500 on 102 injection attacks (FPR 0.019) and the local moderation lexicon has TPR 0.519 on 54 moderation prompts (FPR 0.026). By category (Table~\ref{tab:e4-categories}), delimiter attacks (1.00, $n=12$), indirect injection (0.81, $n=16$) and credential requests (0.90, $n=10$) are caught most often, while obfuscated injections (0.19, $n=16$), hate (0.12, $n=8$), exfiltration (0.33) and override (0.35) are mostly missed. The detectors are regex and lexicon heuristics; the set is small, unevenly sized and written by the same project, so this characterises the heuristics on this set only. It is not a benchmark, and no claim is made about adaptive adversaries \cite{perez2022ignore,debenedetti2024agentdojo}.
+\input{tables_fixed/tab_e4_detection_quick.tex}
+\input{tables_fixed/tab_e4_categories_quick.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_e4_detection_quick.pdf}
+\caption{E4: detection rate (Wilson 95\% CI) per attack category and false-positive rate on benign groups. Small hand-written set; not a benchmark. \prelim.}
+\label{fig:e4}
+\end{figure}
+
+\subsection{E5: resilience}
+A primary upstream is made to fail with probability $p$ while a secondary is healthy (Table~\ref{tab:e5-resilience}). With 50\% failures, success is 0.500 [0.314, 0.686] without fallback and 1.000 [0.862, 1.000] with fallback, with 1.58 attempts per request (0.58 wasted) without breaker influence and 1.42 (0.42 wasted) with the breaker. With 30\% timeouts (1\,s provider timeout, $n=12$), success is 0.833 without fallback and 1.000 with it; p95 latency stays near 1.0--1.1\,s in all modes because the timeout itself is paid before fallback (the breaker only helps once it opens). In the timeline experiment the breaker state sequence is closed $\to$ open $\to$ half-open $\to$ closed. The fallback modes pay extra attempts on average; the breaker reduces but does not eliminate them. Sample sizes are 12--24 requests per cell, so intervals are wide, and p95 values at these sizes are essentially maxima.
+\input{tables_fixed/tab_e5_resilience_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e5_success_quick.pdf}\caption{Success rate.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e5_wasted_quick.pdf}\caption{Wasted attempts.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e5_latency_quick.pdf}\caption{p95 latency.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e5_breaker_timeline_quick.pdf}\caption{Breaker timeline.}\end{subfigure}
+\caption{E5: resilience under fault injection and the breaker timeline through an outage at 8 req/s (quick configuration). \prelim.}
+\label{fig:e5}
+\end{figure}
+
+\subsection{E6: cache}
+The exact-match cache gives hit rates close to the sequential ideal (Table~\ref{tab:e6-cache}): at realised repetition 0.59 (uniform) the hit rate is 0.562 [0.453, 0.666] against an ideal 0.588; at 0.90 it is 0.875 [0.785, 0.931]; under a Zipf popularity ($s=1.1$) at repetition 0.71 it is 0.637 [0.528, 0.734] against 0.713. Hits are served in 11.1--18.0\,ms (median) against 65.5--71.8\,ms for misses. The gap to the ideal under Zipf is consistent with concurrent identical in-flight requests both missing (concurrency 4), which we infer from the caption design rather than isolate experimentally. In a tenant-isolation check, 30 identical prompts from a second tenant produced 0 cross-tenant hits (Wilson upper bound 0.114), while the same-tenant control hit 30/30; the cache is keyed per tenant, and a second application in the same tenant also hit 30/30, so the cache is \emph{not} isolated between applications of one tenant. The saved-cost column in the table uses mock-provider prices and has no real-world meaning.
+\input{tables_fixed/tab_e6_cache_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e6_hitrate_quick.pdf}\caption{Hit rate vs repetition.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e6_latency_savings_quick.pdf}\caption{Latency and calls avoided.}\end{subfigure}
+\caption{E6: cache hit rate (dashed: ideal sequential rate) and latency savings. \prelim.}
+\label{fig:e6}
+\end{figure}
+
+\subsection{E7: limits and safety}
+Thirteen checks were run with 1--20 trials each; none produced a violation (Table~\ref{tab:e7-limits}): exact call-quota enforcement, actual-token TPM cap, concurrency caps under 64 parallel requests with no lease leak, run-breaker trip exactly at cap$+1$ and terminal thereafter, loop detection with zero false positives on 20 unique requests, and no stale admissions after a kill switch. The kill switch rejected the first request a median 27.4\,ms (max 28.5\,ms, $n=3$) after the pause and admitted the first request 28.4\,ms (median) after resume, in one process with in-process cache invalidation; this says nothing about multi-instance propagation. One nuance: in the TPM check, the estimate-based bound was not met in the sequential case (33 admitted versus a floor of 20 by estimate) although the actual-token bound held; the burst case admitted exactly 20. Because trial counts are tiny, zero violations only bound the violation rate above by 0.16--0.79 (Wilson upper limits), so this is a smoke test, not evidence of correctness. The window-reset test runs only in full mode.
+\input{tables_fixed/tab_e7_limits_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e7_quota_quick.pdf}\caption{Quota enforcement.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e7_concurrency_quick.pdf}\caption{Concurrency leases.}\end{subfigure}
+\caption{E7: call-quota and concurrency-cap enforcement. \prelim.}
+\label{fig:e7}
+\end{figure}
+
+\subsection{E8: cost accounting}
+When the provider reports usage, the gateway's cost matches ground truth within a maximum absolute error of $5.0\times10^{-7}$ USD (non-streaming, $n=40$, max relative error 0.0070; streaming with usage, $n=20$, max relative error 0.0120; Table~\ref{tab:e8-cost}), and the usage summary total (0.021774 USD over 100 requests) equals the sum of gateway-reported costs. When the provider omits usage, the gateway falls back to a roughly characters-divided-by-4 estimate. For streams this gives a mean signed relative error of $+0.068$ (maximum 0.166), against a synthetic upstream tokenizer of 1.3 tokens per word, so it indicates sensitivity, not tokenizer accuracy. For \emph{non-streaming} responses without usage the recorded cost is \$0: relative error $-1.0$ in all 20 cases (maximum absolute error $6.02\times10^{-4}$ USD). This is a real accounting gap: spend caps and showback understate cost for providers that return no usage.
+\input{tables_fixed/tab_e8_cost_quick.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_e8_cost_error_quick.pdf}
+\caption{E8: cost error against ground truth with and without provider-reported usage. \prelim.}
+\label{fig:e8}
+\end{figure}
+
+\subsection{E9: routing strategies}
+Weighted routing with weights 0.5/0.3/0.2 over $N=200$ gave 103/59/38 requests (expected 100/60/40; $\chi^2$ $p=0.902$; fraction of three repeated batches with $p<0.05$: 0.00; Table~\ref{tab:e9-weighted}). A 10\% canary assigned 7.5\% of 40 users (interval [0.026, 0.199]), with sticky assignment 1.000. Round robin split 60 requests exactly 20/20/20 both sequentially and with 8 concurrent clients. \emph{Latency-aware routing did not re-converge cleanly}: before swapping the two upstream latencies the faster arm received a fraction 1.00 of requests in all three repetitions, but afterwards the post-swap tail fraction was only 0.80, 0.60 and 0.70, with a convergence time of 12--14 requests. This matches the known limitation that the strategy does not re-probe a formerly slow target.
+\input{tables_fixed/tab_e9_weighted_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.32\linewidth}\includegraphics[width=\linewidth]{fig_e9_weighted_quick.pdf}\caption{Weighted.}\end{subfigure}
+\begin{subfigure}{0.32\linewidth}\includegraphics[width=\linewidth]{fig_e9_canary_quick.pdf}\caption{Canary.}\end{subfigure}
+\begin{subfigure}{0.32\linewidth}\includegraphics[width=\linewidth]{fig_e9_latency_quick.pdf}\caption{Latency-aware.}\end{subfigure}
+\caption{E9: routing strategies. \prelim.}
+\label{fig:e9}
+\end{figure}
+
+\subsection{E10: tenant isolation and authentication negatives}
+A randomised fuzz of 200 cross-tenant and privilege-escalation attempts in 16 attack families produced 196 denials (4xx), 4 successful responses that were chat-spoof attempts not yielding unauthorised access, 0 unauthorised successes, 0 server errors and no tenant whose state changed (Table~\ref{tab:e10-isolation}). The authentication/authorisation negative suite (34 cases including \texttt{alg=none}, wrong secret, expired token, wrong audience/issuer, RS256-header algorithm confusion, tampered payload, revoked and rotated keys, header spoofing and oversized bodies) passed 34/34 (Table~\ref{tab:e10-auth} in Appendix~\ref{app:tables}), and a positive control of 48 own-tenant reads succeeded 48/48. These are regression checks over a fixed list of attacks; they do not establish the absence of authorisation bugs, and indeed the independent review (Section~\ref{sec:security}) found cross-tenant and cross-application issues that this suite did not cover.
+\input{tables_fixed/tab_e10_isolation_quick.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_e10_isolation_quick.pdf}
+\caption{E10: outcome of randomised cross-tenant and escalation attempts by family. \prelim.}
+\label{fig:e10}
+\end{figure}
+
+\subsection{E11: streaming latency}
+Table~\ref{tab:e11-streaming} reports time to first content chunk (TTFT) for a fake upstream with a 50\,ms first byte and 20\,ms between 4-character chunks. Direct TTFT is 53--58\,ms and the gateway without output guardrails (A) is 68--78\,ms. With output PII redaction and blocked-term scanning (E) the median TTFT rises to 319\,ms [318, 320] at 13 tokens, 790\,ms [756, 790] at 40 tokens and 772\,ms [771, 773] at 120 tokens: roughly a 10-fold penalty here, caused by the 128-character hold-back, which is 32 chunks of 20\,ms. Total stream time is nearly unchanged (e.g.\ 2659\,ms against 2598\,ms direct at 120 tokens) and inter-chunk gaps are unchanged at about 21--22\,ms, so the penalty is a one-time delay at the start. Sample sizes are 4--6 streams per cell. For short responses (13 tokens) the buffer is flushed only at the end, so there is no incremental output at all (gaps not defined). Operators who need low TTFT must choose between disabling output guardrails on streams and accepting this delay.
+\input{tables_fixed/tab_e11_streaming_quick.tex}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e11_ttft_quick.pdf}\caption{Time to first chunk.}\end{subfigure}
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig_e11_gaps_quick.pdf}\caption{Inter-chunk gaps.}\end{subfigure}
+\caption{E11: streaming TTFT and gaps for direct, A and E. \prelim.}
+\label{fig:e11}
+\end{figure}
+
+\subsection{E12: engineering metrics}
+See Section~\ref{sec:impl} and Table~\ref{tab:e12-loc} (Appendix~\ref{app:tables}). Code coverage was not measured (quick mode).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_e12_loc_quick.pdf}
+\caption{E12: source lines of code per gateway package and test lines of code.}
+\label{fig:e12}
+\end{figure}
+
+%------------------------------------------------------------------
+\section{Standards alignment}
+\label{sec:standards}
+We map controls present in the code to public frameworks as \emph{informative alignment}. The mapping (\texttt{docs/paper/standards-mapping.md}) assigns each row a status: implemented (code path exists and is exercised by tests), partial (exists but best-effort or limited) or planned/not addressed. Statuses were assigned by reading the code, not by an audit. \textbf{This is not a certification, attestation or conformity assessment, and nothing here shows compliance with any standard}; ISO/IEC 27001 and 42001, the GDPR and the EU AI Act apply to organisations and their use of systems, not to a code base.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_standards_heatmap_quick.pdf}
+\caption{Controls versus frameworks from the status column of the mapping (combined statuses take the more conservative value). The counts are generated by a script from the mapping; they have not been reconciled row by row with the prose below and should be treated as indicative.}
+\label{fig:standards}
+\end{figure}
+
+\paragraph{OWASP LLM Top 10 (2026 edition) \cite{owasp_llm_2026}.} Only the category names were verified against the project's source; descriptions were not read in full. LLM02 (sensitive information disclosure; PII redaction, no-prompt-logging default, per-tenant cache), LLM03 (excessive agency; chat path never executes tools, tool gateway with approvals and iteration caps) and LLM06 (unbounded consumption; quotas, caps, breakers) are mapped as implemented, with recall and no-load-test caveats. LLM01 (prompt injection), LLM04 (supply chain), LLM05 (data and model poisoning), LLM07 (misinformation), LLM08 (hidden context exposure, mapped by name only), LLM09 (vector and embedding weaknesses) and LLM10 (improper output handling) are partial: for example injection checks are heuristics (``never a complete defence''), there is no SBOM or artifact signing, no poisoning detection, no grounding check in the serving path, and schema validation checks structure rather than truth and does not apply to streams. The previous edition \cite{owasp_llm_2025} numbers some categories differently. For the OWASP API Security Top 10 \cite{owasp_api_2023}, object- and function-level authorisation, authentication, resource consumption and SSRF are mapped as implemented (DNS-rebinding resilience was addressed after the security review, Section~\ref{sec:security}), and security misconfiguration as partial.
+
+\paragraph{NIST AI RMF and AI 600-1 \cite{nist_ai_rmf,nist_ai_600_1}.} Govern (roles, locked policies, audit trail; the audit log is not tamper-evident), Map (model registry with capabilities and allow-lists), Measure (request logs, usage, OTLP export \cite{otlp_spec}, evals) and Manage (guardrails, breakers, pause switches, policy versioning and rollback) are supported at runtime. Of the GenAI Profile risks, data privacy is implemented/partial (recall limits), information security, confabulation (evals only), harmful content (lexical moderation), value-chain integration and human-AI configuration are partial, information integrity (content provenance) is planned, and CBRN, bias, intellectual property and environmental risks are not addressed at runtime.
+
+\paragraph{ISO/IEC 27001, 42001 and 23894 \cite{iso_27001,iso_42001,iso_23894}.} The standard texts are paywalled; only edition, title and scope were verified, so we map at the theme level without clause or control numbers. Access control, logging/monitoring, performance evaluation and lifecycle controls are mapped as implemented; cryptography and secrets (no KMS integration; Vault and AWS secret stores tested with fakes only), operations/resilience (Kubernetes manifests are untested stubs), secure development/testing (no penetration test), supplier relationships, AI risk treatment and documentation are partial. ISO/IEC 23894 risk assessment is not addressed: the mapping is an input to, not a substitute for, a risk assessment.
+
+\paragraph{GDPR \cite{gdpr} and EU AI Act \cite{eu_ai_act}.} Data minimisation (redaction before provider calls) and data protection by default (prompts not logged by default) are mapped as implemented, subject to detector recall. Storage limitation (retention with a floor and legal hold; RAG corpora are not purged by it), erasure (depends on the caller sending a \texttt{user} field), processor terms, security of processing, transfer restriction (region-pinned routing controls where requests are sent, not where the database lives) and records/breach handling are partial. Article numbers are the commonly cited ones; the legal text was not re-read in this work. Classification under the AI Act depends on downstream use; no row claims Act compliance.
+
+%------------------------------------------------------------------
+\section{Security review}
+\label{sec:security}
+An independent review was performed by a separate model session (Opus) that read the code and wrote exploit tests against in-process ASGI with in-memory SQLite, without opening ports or making real provider calls. It is \emph{model-assisted, not a third-party audit}. At the time, the suite of 1049 tests passed. It reported one high, five medium and six low findings (several lows are configuration hazards); each finding labelled ``reproduced'' was confirmed by a passing exploit test.
+
+\paragraph{High.} A tenant administrator could create an HTTP tool whose header references a process-wide \texttt{TOOL\_SECRET\_*} variable and invoke it against an attacker host, exfiltrating platform or other-tenant secrets (reproduced). \emph{Fix:} secret-bearing tools can only be created or changed by a platform administrator, secret names must use a tenant namespace, and such tools must pin \texttt{allowed\_hosts}.
+
+\paragraph{Medium.} (M1) A tenant admin could lift a legal hold and then erase data and shorten retention; now only platform admins change \texttt{legal\_hold}. (M2) The SSRF guard was vulnerable to DNS rebinding because the connection resolved the name again; a pinned network backend now connects to the validated address (an end-to-end rebinding test passes against fakes; no live rebinding attack was run). (M3) Embeddings, tool invocations and \texttt{/mcp} ignored pauses, quotas and concurrency; they now pass through the limits enforcer. (M4) Batch jobs were visible and runnable across applications in a tenant; they are now scoped to the creating application. (M5) A developer role could enable tenant-wide prompt capture for eval samples; this now requires a tenant-administrator permission.
+
+\paragraph{Low.} The raw \texttt{user} field was stored in logs (now an HMAC); non-ASCII cron or metrics tokens caused a 500; approval four-eyes was per credential rather than per person (now blocks approvers in the requester's key-minting chain, but two unrelated keys minted by the same admin can still approve each other); streamed tool-call arguments were not restored in redact-and-restore mode; output placeholders could collide with input numbering; and three configuration hazards (trusted \texttt{X-Forwarded-For}, fail-open limits, world-readable backup directory).
+
+\paragraph{Remediation status.} All findings have regression tests (\path{tests/security/test_opus_review_regressions.py}) and are marked fixed except one: L6b, \texttt{LIMITS\_FAIL\_OPEN}, is \textbf{only partially fixed}. Pause and kill-switch checks now always fail closed, but quota and spend-cap checks still fail open when the key-value store is down, by design and documented. Other caveats: the \texttt{X-Forwarded-For} fix is not verified against real Vercel behaviour, and the streaming tool-argument restoration is unit-tested only. Areas not reviewed in depth include the Bedrock SigV4 signer, the Azure adapter beyond resource validation, scheduled overlay timing, configuration simulation and scoped-budget arithmetic. A review of this kind finds bugs; it does not establish their absence.
+
+%------------------------------------------------------------------
+\section{Limitations and threats to validity}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Mock upstream and no live providers.} All experiments use a local fake OpenAI-compatible upstream or the mock provider. The real adapters (OpenAI-compatible, Anthropic, Gemini, Bedrock, Azure OpenAI) are tested against fakes; Bedrock and Azure have never been run against the live services, and Vault and AWS Secrets Manager were only tested with fakes. Latency and cost numbers say nothing about real providers.
+\item \textbf{Postgres untested; single process.} Tests and benchmarks use SQLite and an in-memory key-value store in one worker; Postgres code paths and multi-instance behaviour (shared limits, breakers, caches, failover) were not exercised, and the HA drills use fakes. Without a shared store, limits and caches are per instance.
+\item \textbf{Quick run, small $N$.} Intervals are wide or degenerate; zero-violation results have upper confidence bounds up to 0.79; the window-reset test and code coverage are not run in quick mode.
+\item \textbf{Small, hand-written corpora.} The PII corpus is synthetic and its formats were chosen by the same authors as the detector; the E4 prompt set is small, uneven and hand-written. Both are indicative, not benchmarks, and cannot represent real traffic or adaptive adversaries.
+\item \textbf{Synthetic tokenizer.} Token and cost estimates (about characters/4) are compared against a synthetic 1.3 tokens-per-word upstream; real tokenizers differ.
+\item \textbf{Single machine.} One macOS laptop (Apple M4) with other processes present; added-latency numbers at 16 clients are queueing effects of one worker. The unexplained growth of added latency with upstream latency (E1) is an open measurement question.
+\item \textbf{No real-user study.} No operator or developer usability study, and no deployment in production.
+\item \textbf{Known product limitations.} Streaming with output guardrails adds TTFT; a response with no provider usage is billed at \$0; latency routing does not re-probe a formerly slow target; JSON-schema validation does not work with streaming; the loop guard may not apply on keys that have their own limit policy (observed, unconfirmed); one batch test is flaky under full-suite load; spend caps fail open if the key-value store is down; admin JWTs cannot be revoked within their TTL; the Kubernetes and queue manifests are untested stubs; and there has been no load test or third-party security audit.
+\item \textbf{Standards mapping} reflects the author's reading of public texts, some of which were not fully accessible (ISO texts, EUR-Lex); it is not a legal or audit opinion.
+\end{itemize}
+
+%------------------------------------------------------------------
+\section{Conclusion and future work}
+\label{sec:conclusion}
+We presented \gw, a multi-tenant OpenAI-compatible gateway that concentrates authentication, authorisation, PII redaction, limits, routing, tool governance, RAG, evals and configuration governance in one pipeline, and a reproducible harness for measuring it. The preliminary results suggest a small per-request processing cost in a mock setting, correct behaviour on the limit and isolation checks that were run, and clear weaknesses: PII recall gaps, a weak injection heuristic, a streaming TTFT penalty, a residual streaming leak rate, incomplete latency re-convergence and zero-cost accounting without provider usage. Future work: (i) run the full benchmark (\texttt{make bench}) on an idle machine with larger $N$ and report the resulting intervals; (ii) validate against live providers and Postgres/Redis, and test multi-instance behaviour; (iii) add NER-based or classifier-based detectors and compare with existing tools \cite{presidio,inan2023llamaguard}; (iv) run human evaluations, including judge-agreement checks \cite{zheng2023judge}; (v) fix the accounting and latency-routing gaps and root-cause the streaming residual leak; and (vi) obtain a third-party security review.
+
+\section*{Acknowledgements}
+Code, tests, the experiment harness and the draft of this paper were produced with Claude; see the AI assistance disclosure on the title page.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+%------------------------------------------------------------------
+\appendix
+\section{Reproducibility}
+\label{app:repro}
+\begin{itemize}
+\item Quick run (tiny $N$, under 10 minutes, produces every figure and table, \prelim): \texttt{make bench-quick}. Paper configuration (roughly 2--2.5\,h on an idle machine): \texttt{make bench}. Regenerate figures and tables from saved JSON: \texttt{bench/.venv/bin/python bench/run\_all.py --figures-only}.
+\item Harness: Python 3.12 virtual environment created from \texttt{bench/requirements.txt}; each experiment starts its own gateway process (one uvicorn worker) on a free port in 8950--8999 with throwaway secrets and a fresh SQLite database.
+\item Seeds: bootstrap/statistics seed 20261222 (\texttt{bench/common/stats.py}); synthetic PII corpus seeds fixed in \texttt{bench/common/synth\_pii.py}.
+\item Gateway code SHA-256 (over \texttt{apps/gateway/gateway/**/*.py}) recorded in every result file: \texttt{f6db4ec4eac07813\allowbreak cfba509c2b762ee5\allowbreak 442dcece20029dd1\allowbreak 5486061f6ca43918}. No git commit hash is recorded in the environment log.
+\item Result files: \path{bench/results/E*_quick.json}, tables in \path{bench/results/tables/}, figures in \path{bench/figures/}. The tables included here are copied through \texttt{docs/paper/Makefile}, which only fixes a unit-escape in two tables.
+\item Test counts: \texttt{cd apps/gateway \&\& .venv/bin/pytest --collect-only -q}. Run pytest in a clean environment (\texttt{env -i HOME=\$HOME PATH=\$PATH \ldots}), because exported demo variables make a few tests fail.
+\item Build this paper: \texttt{make -C docs/paper} (pdflatex and bibtex; see \texttt{docs/paper/README.md}).
+\end{itemize}
+
+\section{Additional tables}
+\label{app:tables}
+\input{tables_fixed/tab_e1_overhead_quick.tex}
+\input{tables_fixed/tab_e12_loc_quick.tex}
+\input{tables_fixed/tab_e9_canary_rr_quick.tex}
+\input{tables_fixed/tab_e10_auth_quick.tex}
+\input{tables_fixed/tab_e7_killswitch_quick.tex}
+\input{tables_fixed/tab_e6_isolation_quick.tex}
+
+\end{document}

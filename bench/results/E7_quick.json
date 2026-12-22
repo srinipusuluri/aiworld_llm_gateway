@@ -1,0 +1,301 @@
+{
+ "experiment": "E7",
+ "title": "Limits and safety controls: accuracy",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:49:11+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.5205078125,
+   2.154296875,
+   2.68115234375
+  ],
+  "experiment_started_utc": "2026-12-22T16:52:20Z"
+ },
+ "elapsed_s": 13.3,
+ "params": {
+  "call_quotas": [
+   10
+  ],
+  "quota_trials": 1,
+  "tpm_trials": 1,
+  "conc_cap": [
+   4
+  ],
+  "conc_trials": 3,
+  "conc_parallel": 32,
+  "runs": 8,
+  "run_caps": [
+   3,
+   5
+  ],
+  "loop_repeats": [
+   3
+  ],
+  "loop_unique": 20,
+  "kill_trials": 3,
+  "rl_limits": [
+   10
+  ],
+  "window_reset": false
+ },
+ "call_quota": [
+  {
+   "Q": 10,
+   "burst": false,
+   "admitted": 10,
+   "denied": 10,
+   "other": 0,
+   "sent": 20,
+   "exact": true,
+   "straddled_window": false,
+   "remaining_header_exact": true
+  },
+  {
+   "Q": 10,
+   "burst": true,
+   "admitted": 10,
+   "denied": 10,
+   "other": 0,
+   "sent": 20,
+   "exact": true,
+   "straddled_window": false,
+   "remaining_header_exact": true
+  }
+ ],
+ "tpm": [
+  {
+   "burst": false,
+   "T": 3833,
+   "E_est_per_request": 187,
+   "admitted": 33,
+   "denied": 7,
+   "sent": 40,
+   "floor_T_over_E": 20,
+   "admitted_est_tokens": 6171,
+   "within_cap_by_estimate": false,
+   "within_cap_by_actual": true,
+   "actual_provider_tokens_of_admitted": 3696,
+   "straddled_window": false
+  },
+  {
+   "burst": true,
+   "T": 3833,
+   "E_est_per_request": 187,
+   "admitted": 20,
+   "denied": 20,
+   "sent": 40,
+   "floor_T_over_E": 20,
+   "admitted_est_tokens": 3740,
+   "within_cap_by_estimate": true,
+   "within_cap_by_actual": true,
+   "actual_provider_tokens_of_admitted": 2240,
+   "straddled_window": false
+  }
+ ],
+ "concurrency": [
+  {
+   "cap": 4,
+   "parallel": 32,
+   "max_upstream_inflight": 4,
+   "admitted": 4,
+   "rejected": 28,
+   "other": 0,
+   "violation": false,
+   "lease_leak": false
+  },
+  {
+   "cap": 4,
+   "parallel": 32,
+   "max_upstream_inflight": 4,
+   "admitted": 4,
+   "rejected": 28,
+   "other": 0,
+   "violation": false,
+   "lease_leak": false
+  },
+  {
+   "cap": 4,
+   "parallel": 32,
+   "max_upstream_inflight": 4,
+   "admitted": 4,
+   "rejected": 28,
+   "other": 0,
+   "violation": false,
+   "lease_leak": false
+  }
+ ],
+ "run_breaker": [
+  {
+   "cap": 3,
+   "trip_at": 4,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 3
+  },
+  {
+   "cap": 3,
+   "trip_at": 4,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 3
+  },
+  {
+   "cap": 3,
+   "trip_at": 4,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 3
+  },
+  {
+   "cap": 3,
+   "trip_at": 4,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 3
+  },
+  {
+   "cap": 5,
+   "trip_at": 6,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 5
+  },
+  {
+   "cap": 5,
+   "trip_at": 6,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 5
+  },
+  {
+   "cap": 5,
+   "trip_at": 6,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 5
+  },
+  {
+   "cap": 5,
+   "trip_at": 6,
+   "exact": true,
+   "terminal": true,
+   "admitted_before_trip": 5
+  }
+ ],
+ "loop_guard": {
+  "duplicate": [
+   {
+    "R": 3,
+    "detected_at": 4,
+    "exact": true
+   },
+   {
+    "R": 3,
+    "detected_at": 4,
+    "exact": true
+   },
+   {
+    "R": 3,
+    "detected_at": 4,
+    "exact": true
+   }
+  ],
+  "unique_false_positives": 0,
+  "unique_n": 20,
+  "tool_repeat": [
+   {
+    "k": 1,
+    "detected": false,
+    "status": 200
+   },
+   {
+    "k": 2,
+    "detected": false,
+    "status": 200
+   },
+   {
+    "k": 3,
+    "detected": false,
+    "status": 200
+   },
+   {
+    "k": 4,
+    "detected": true,
+    "status": 429
+   },
+   {
+    "k": 5,
+    "detected": true,
+    "status": 429
+   },
+   {
+    "k": 6,
+    "detected": true,
+    "status": 429
+   }
+  ]
+ },
+ "kill_switch": [
+  {
+   "pause_http": 201,
+   "resume_http": 200,
+   "pause_ack_ms": 8.761500001128297,
+   "first_reject_after_pause_start_ms": 13.90745800017612,
+   "requests_sent_after_pause_ack_but_admitted": 0,
+   "first_admit_after_resume_start_ms": 28.650500000367174,
+   "n_requests": 96
+  },
+  {
+   "pause_http": 201,
+   "resume_http": 200,
+   "pause_ack_ms": 5.482374999701278,
+   "first_reject_after_pause_start_ms": 27.437417000328423,
+   "requests_sent_after_pause_ack_but_admitted": 0,
+   "first_admit_after_resume_start_ms": 24.467167000693735,
+   "n_requests": 96
+  },
+  {
+   "pause_http": 201,
+   "resume_http": 200,
+   "pause_ack_ms": 6.605082999158185,
+   "first_reject_after_pause_start_ms": 28.463041999202687,
+   "requests_sent_after_pause_ack_but_admitted": 0,
+   "first_admit_after_resume_start_ms": 28.393084001436364,
+   "n_requests": 93
+  }
+ ],
+ "rate_limit_headers": [
+  {
+   "L": 10,
+   "sent": 15,
+   "violations": []
+  }
+ ],
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

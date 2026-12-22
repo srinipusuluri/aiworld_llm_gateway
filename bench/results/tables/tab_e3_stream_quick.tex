@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{rrllll}
+\toprule
+Chunk & Trials & Naive full leak & Gateway full leak & Naive partial & Gateway partial \\
+\midrule
+1 & 18 & 1.000 [0.824, 1.000] & 0.056 [0.010, 0.258] & 1.000 [0.824, 1.000] & 0.056 [0.010, 0.258] \\
+4 & 72 & 1.000 [0.949, 1.000] & 0.056 [0.022, 0.134] & 1.000 [0.949, 1.000] & 0.056 [0.022, 0.134] \\
+16 & 245 & 0.812 [0.759, 0.856] & 0.053 [0.031, 0.089] & 0.820 [0.768, 0.863] & 0.053 [0.031, 0.089] \\
+64 & 320 & 0.634 [0.580, 0.685] & 0.041 [0.024, 0.068] & 0.675 [0.622, 0.724] & 0.041 [0.024, 0.068] \\
+\bottomrule
+\end{tabular}
+\caption{Streaming leak rate vs chunk size (Wilson 95\% CI).}
+\label{tab:e3-stream}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Span & A & B & C & D & E \\
+\midrule
+budget & 0.02 & 0.02 & 0.02 & 0.02 & 0.02 \\
+cache\_lookup & -- & -- & -- & -- & 0.00 \\
+guardrails\_input & 0.01 & 0.01 & 0.06 & 0.06 & 0.08 \\
+guardrails\_output & 0.01 & 0.08 & 0.14 & 0.15 & 0.16 \\
+limits & 0.01 & 0.01 & 0.00 & 0.37 & 0.44 \\
+moderation\_input & -- & -- & 0.14 & 0.13 & 0.16 \\
+pii & 0.00 & 0.12 & 0.11 & 0.10 & 0.12 \\
+rate\_limit & 1.75 & 1.87 & 1.75 & 1.79 & 1.84 \\
+rbac & 0.00 & 0.01 & 0.00 & 0.00 & 0.01 \\
+resolve & 1.96 & 2.03 & 2.05 & 1.94 & 3.05 \\
+validate & 0.00 & 0.00 & 0.00 & 0.00 & 0.01 \\
+\bottomrule
+\end{tabular}
+\caption{Mean per-stage span duration (ms) from request-log spans, upstream 50 ms, concurrency 1.}
+\label{tab:e1-stages}
+\end{table}

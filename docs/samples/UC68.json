@@ -1,0 +1,184 @@
+{
+  "use_case": "UC68",
+  "name": "Threshold alert rules evaluated by cron",
+  "generated_by": "demo/run_usecases.py against a local gateway (mock provider, temp SQLite)",
+  "scenario_passed": true,
+  "scenario_checks": [
+    {
+      "label": "SSRF guard: https://localhost sink rejected at create",
+      "ok": true,
+      "actual": "403 ssrf_blocked"
+    },
+    {
+      "label": "SSRF guard: plain http sink rejected",
+      "ok": true,
+      "actual": "403 ssrf_blocked"
+    },
+    {
+      "label": "rule created",
+      "ok": true,
+      "actual": "201"
+    },
+    {
+      "label": "rule fires (error rate above 20%)",
+      "ok": true,
+      "actual": "{'rule_id': 'alr_01maf9xpbn2avfx1m9tdd2a5rw', 'name': 'uc68 error rate 9b4811', 'action': 'firing', 'value': 75.0, 'threshold': 20.0, 'breached': True, 'sink': {'status': 'none'}}"
+    },
+    {
+      "label": "second sweep suppressed by cooldown (no duplicate)",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "history records one firing event",
+      "ok": true,
+      "actual": "[{'id': 'ale_01maf9xpdw0cqxm2054n5ga8ds', 'rule_id': 'alr_01maf9xpbn2avfx1m9tdd2a5rw', 'tenant_id': 'uc68-sandbox', 'ts': '2026-12-22T16:39:00.281431+00:00', 'state': 'firing', 'value': 75.0, 'threshold': 20.0, 'message'..."
+    },
+    {
+      "label": "cron endpoint refuses unauthenticated calls",
+      "ok": true,
+      "actual": "401"
+    },
+    {
+      "label": "cron sweep with CRON_SECRET",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "rule updated",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "condition cleared -> resolved event",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "viewer cannot create rules",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "scenario_evidence": {
+    "value_pct": 75.0
+  },
+  "rules": [
+    {
+      "id": "alr_seed_breaker",
+      "tenant_id": null,
+      "name": "Any provider circuit breaker open",
+      "enabled": true,
+      "type": "breaker_open",
+      "threshold": 0.0,
+      "comparator": "gt",
+      "window_minutes": 60,
+      "severity": "critical",
+      "cooldown_minutes": 15,
+      "budget_usd": null,
+      "period": "day",
+      "min_requests": 5,
+      "sink": null,
+      "unit": "targets",
+      "created_at": "2026-12-22T16:37:32.847769+00:00",
+      "updated_at": "2026-12-22T16:37:32.847769+00:00"
+    },
+    {
+      "id": "alr_seed_acme_errors",
+      "tenant_id": "acme",
+      "name": "acme error rate above 10% (15 min)",
+      "enabled": true,
+      "type": "error_rate",
+      "threshold": 10.0,
+      "comparator": "gt",
+      "window_minutes": 15,
+      "severity": "warning",
+      "cooldown_minutes": 60,
+      "budget_usd": null,
+      "period": "day",
+      "min_requests": 5,
+      "sink": null,
+      "unit": "%",
+      "created_at": "2026-12-22T16:37:32.849507+00:00",
+      "updated_at": "2026-12-22T16:37:32.849507+00:00"
+    },
+    {
+      "id": "alr_seed_acme_denials",
+      "tenant_id": "acme",
+      "name": "acme limit denials above 50 (15 min)",
+      "enabled": true,
+      "type": "denials",
+      "threshold": 50.0,
+      "comparator": "gt",
+      "window_minutes": 15,
+      "severity": "info",
+      "cooldown_minutes": 60,
+      "budget_usd": null,
+      "period": "day",
+      "min_requests": 5,
+      "sink": null,
+      "unit": "requests",
+      "created_at": "2026-12-22T16:37:32.851040+00:00",
+      "updated_at": "2026-12-22T16:37:32.851040+00:00"
+    }
+  ],
+  "history": [
+    {
+      "id": "ale_01maf9xpet7dw2es9fr0r836m9",
+      "rule_id": "alr_01maf9xpbn2avfx1m9tdd2a5rw",
+      "tenant_id": "uc68-sandbox",
+      "ts": "2026-12-22T16:39:00.312668+00:00",
+      "state": "resolved",
+      "value": 75.0,
+      "threshold": 99.0,
+      "message": "Alert 'uc68 relaxed' resolved: error rate = 75% (rule: > 99, severity warning)",
+      "sink": {
+        "status": "none"
+      }
+    },
+    {
+      "id": "ale_01maf9xpdw0cqxm2054n5ga8ds",
+      "rule_id": "alr_01maf9xpbn2avfx1m9tdd2a5rw",
+      "tenant_id": "uc68-sandbox",
+      "ts": "2026-12-22T16:39:00.281431+00:00",
+      "state": "firing",
+      "value": 75.0,
+      "threshold": 20.0,
+      "message": "Alert 'uc68 error rate 9b4811' firing: error rate = 75% (rule: > 20, severity critical)",
+      "sink": {
+        "status": "none"
+      }
+    }
+  ],
+  "cron_sweep": {
+    "evaluated": 3,
+    "fired": 0,
+    "resolved": 0,
+    "results": [
+      {
+        "rule_id": "alr_seed_breaker",
+        "name": "Any provider circuit breaker open",
+        "action": "none",
+        "value": 0.0,
+        "threshold": 0.0,
+        "breached": false
+      },
+      {
+        "rule_id": "alr_seed_acme_errors",
+        "name": "acme error rate above 10% (15 min)",
+        "action": "none",
+        "value": 0.0,
+        "threshold": 10.0,
+        "breached": false
+      },
+      {
+        "rule_id": "alr_seed_acme_denials",
+        "name": "acme limit denials above 50 (15 min)",
+        "action": "none",
+        "value": 0.0,
+        "threshold": 50.0,
+        "breached": false
+      }
+    ]
+  }
+}

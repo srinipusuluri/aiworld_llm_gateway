@@ -1,0 +1,61 @@
+{
+  "use_case": "UC67",
+  "name": "Prometheus-format metrics endpoint",
+  "generated_by": "demo/run_usecases.py against a local gateway (mock provider, temp SQLite)",
+  "scenario_passed": true,
+  "scenario_checks": [
+    {
+      "label": "anonymous scrape refused",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "tenant app key refused",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "METRICS_TOKEN bearer accepted",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "platform admin scrape OK in text exposition format",
+      "ok": true,
+      "actual": "text/plain; version=0.0.4; charset=utf-8"
+    },
+    {
+      "label": "requests_total grew by >= 4",
+      "ok": true,
+      "actual": "4.0"
+    },
+    {
+      "label": "errors counted",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "cost counter grew",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "histogram has buckets, +Inf, sum, count",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "breaker state and kill-switch gauges exposed",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "low-cardinality labels (no tenant/user/key/app label)",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "scenario_evidence": {},
+  "unauthenticated_status": 401,
+  "exposition_excerpt": "# HELP gateway_requests_total Chat requests by outcome and provider.\n# TYPE gateway_requests_total counter\ngateway_requests_total{status=\"blocked\",provider=\"none\"} 138\ngateway_requests_total{status=\"error\",provider=\"none\"} 336\ngateway_requests_total{status=\"error\",provider=\"anthropic\"} 1\ngateway_requests_total{status=\"error\",provider=\"gemini\"} 6\ngateway_requests_total{status=\"error\",provider=\"mock\"} 2\ngateway_requests_total{status=\"error\",provider=\"ollama\"} 3\ngateway_requests_total{status=\"success\",provider=\"anthropic\"} 1172\ngateway_requests_total{status=\"success\",provider=\"gemini\"} 1112\ngateway_requests_total{status=\"success\",provider=\"groq\"} 133\ngateway_requests_total{status=\"success\",provider=\"mistral\"} 178\ngateway_requests_total{status=\"success\",provider=\"mock\"} 1001\ngateway_requests_total{status=\"success\",provider=\"ollama\"} 533\ngateway_requests_total{status=\"success\",provider=\"openai\"} 1407\n# HELP gateway_errors_total Failed requests by gateway error code.\n# TYPE gateway_errors_total counter\ngateway_errors_total{code=\"all_providers_unavailable\"} 6\ngateway_errors_total{code=\"capability_not_supported\"} 12\ngateway_errors_total{code=\"content_policy_violation\"} 29\ngateway_errors_total{code=\"context_length_exceeded\"} 29\ngateway_errors_total{code=\"invalid_request\"} 35\ngateway_errors_total{code=\"model_not_allowed\"} 64\ngateway_errors_total{code=\"pii_blocked\"} 109\ngateway_errors_total{code=\"provider_error\"} 5\ngateway_errors_total{code=\"quota_exceeded\"} 13\ngateway_errors_total{code=\"rate_limit_exceeded\"} 179\ngateway_errors_total{code=\"upstream_timeout\"} 5\n# HELP gateway_denials_total Requests denied by rate limits, quotas, spend caps or kill switches.\n# TYPE gateway_denials_total counter\ngateway_denials_total 192\n# HELP gateway_validation_failures_total Requests rejected by request validation (size, capability, content, PII).\n# TYPE gateway_validation_failures_total counter\ngateway_validation_failures_total 214\n# HELP gateway_tokens_total Tokens processed.\n# TYPE gateway_tokens_total counter\ngateway_tokens_total{type=\"input\"} 6645893\ngateway_tokens_total{type=\"output\"} 2711544\n# HELP gateway_cost_usd_total Recorded cost in USD.\n# TYPE gateway_cost_usd_total counter\ngateway_cost_usd_total 13.444256\n# HELP gateway_cache_hits_total Responses served from the response cache.\n# TYPE gateway_cache_hits_total counter\ngateway_cache_hits_total 794\n# HELP gateway_fallbacks_total Requests answered by a fallback target.\n# TYPE gateway_fallbacks_total counter\ngateway_fallbacks_total 180\n# HELP gateway_request_duration_ms Request latency in milliseconds.\n# TYPE gateway_request_duration_ms histogram\ngateway_request_duration_ms_bucket{le=\"50\"} 2026\ngateway_request_duration_ms_bucket{le=\"100\"} 2075\ngateway_request_duration_ms_bucket{le=\"250\"} 2268\ngateway_request_duration_ms_bucket{le=\"500\"} 2761\ngateway_request_duration_ms_bucket{le=\"1000\"} 3858\ngateway_request_duration_ms_bucket{le=\"2500\"} 5292\ngateway_request_duration_ms_bucket{le=\"5000\"} 5820\ngateway_request_duration_ms_bucket{le=\"10000\"} 5978\ngateway_request_duration_ms_bucket{le=\"30000\"} 6021\ngateway_request_duration_ms_bucket{le=\"+Inf\"} 6022\ngateway_request_duration_ms_sum 6980721"
+}

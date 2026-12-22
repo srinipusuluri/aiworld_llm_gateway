@@ -1,0 +1,79 @@
+# HA starting point (G6). Not production-hardened and NOT validated against a live cluster
+# (YAML parse check only). Image: apps/gateway/Dockerfile.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-gateway
+  labels: { app: llm-gateway }
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }   # never drop below desired ready pods
+  selector:
+    matchLabels: { app: llm-gateway }
+  template:
+    metadata:
+      labels: { app: llm-gateway }
+    spec:
+      # preStop (10s) + uvicorn graceful shutdown (25s) must fit inside this.
+      terminationGracePeriodSeconds: 45
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway      # use DoNotSchedule if you have >= 3 zones
+          labelSelector: { matchLabels: { app: llm-gateway } }
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app: llm-gateway } }
+      containers:
+        - name: gateway
+          image: REGISTRY/llm-gateway:latest   # TODO: set your registry/tag (pin a digest)
+          ports: [{ name: http, containerPort: 8000 }]
+          env:
+            - { name: ENVIRONMENT, value: production }
+            - { name: PORT, value: "8000" }
+            - { name: GRACEFUL_SHUTDOWN_S, value: "25" }
+            - { name: BACKUP_DIR, value: /tmp/backups }
+          envFrom:
+            # Secret must provide: DATABASE_URL (Postgres primary), optional
+            # DATABASE_REPLICA_URL (read replica for admin/analytics reads), API_KEY_PEPPER,
+            # JWT_SECRET, ADMIN_PASSWORD, UPSTASH_REDIS_REST_URL/TOKEN (shared KV), provider keys.
+            - secretRef: { name: llm-gateway-secrets }
+          # Startup: allow schema create/seed on first boot before liveness applies.
+          startupProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 3
+            failureThreshold: 20
+          # Readiness = dependency aware. 503 (DB down, schema behind, draining) removes the pod
+          # from the Service; 200 "degraded" (KV fallback, replica down) stays in rotation.
+          readinessProbe:
+            httpGet: { path: /ready, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 4        # server-side per-check timeout is READY_CHECK_TIMEOUT_S=2
+            failureThreshold: 3
+            successThreshold: 1
+          # Liveness stays dependency-free so a DB/KV outage never restarts healthy pods.
+          livenessProbe:
+            httpGet: { path: /health, port: http }
+            periodSeconds: 15
+            timeoutSeconds: 2
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              exec: { command: ["sh", "-c", "sleep 10"] }   # let endpoints/LB deregister first
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: { sizeLimit: 256Mi }

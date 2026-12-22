@@ -1,0 +1,300 @@
+{
+  "use_case": "UC65",
+  "name": "Showback / chargeback reports and CSV export",
+  "generated_by": "demo/run_usecases.py against a local gateway (mock provider, temp SQLite)",
+  "scenario_passed": true,
+  "scenario_checks": [
+    {
+      "label": "cost tag stored",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "cost allocated to the app",
+      "ok": true,
+      "actual": "{'key': 'uc65-sandbox/uc65-app-9b4811', 'requests': 4, 'input_tokens': 52, 'output_tokens': 60, 'cost_usd': 3.6e-05, 'markup_pct': 15.0, 'charge_usd': 4.1e-05, 'share_pct': 100.0}"
+    },
+    {
+      "label": "charge = cost x 1.15",
+      "ok": true,
+      "actual": "{'requests': 4, 'input_tokens': 52, 'output_tokens': 60, 'cost_usd': 3.6e-05, 'charge_usd': 4.1e-05}"
+    },
+    {
+      "label": "grouped by use case via tag mapping",
+      "ok": true,
+      "actual": "{'key': 'invoice-qa', 'requests': 4, 'input_tokens': 52, 'output_tokens': 60, 'cost_usd': 3.6e-05, 'markup_pct': 0.0, 'charge_usd': 3.6e-05, 'share_pct': 100.0}"
+    },
+    {
+      "label": "CSV export with attachment header",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "CSV has header, data row and TOTAL",
+      "ok": true,
+      "actual": "['finance-ops', '4', '52', '60', '3.6e-05', '15.0', '4.1e-05', '100.0']"
+    },
+    {
+      "label": "JSON export",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "invalid period rejected",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "scenario_evidence": {},
+  "showback_by_application_acme_markup_20": {
+    "period": "2026-12",
+    "tenant_id": "acme",
+    "range": {
+      "from": "2026-12-01T00:00:00+00:00",
+      "to": "2027-01-01T00:00:00+00:00"
+    },
+    "group_by": "application",
+    "markup_pct": 20.0,
+    "totals": {
+      "requests": 1846,
+      "input_tokens": 1208158,
+      "output_tokens": 573303,
+      "cost_usd": 2.612534,
+      "charge_usd": 3.135041
+    },
+    "rows": [
+      {
+        "key": "acme/demo-sales-copilot",
+        "requests": 606,
+        "input_tokens": 656955,
+        "output_tokens": 292586,
+        "cost_usd": 1.305124,
+        "markup_pct": 20.0,
+        "charge_usd": 1.566149,
+        "share_pct": 49.96
+      },
+      {
+        "key": "acme/salesforce-crm",
+        "requests": 981,
+        "input_tokens": 457211,
+        "output_tokens": 197661,
+        "cost_usd": 0.987806,
+        "markup_pct": 20.0,
+        "charge_usd": 1.185367,
+        "share_pct": 37.81
+      },
+      {
+        "key": "acme/demo-hr-assistant",
+        "requests": 259,
+        "input_tokens": 93992,
+        "output_tokens": 83056,
+        "cost_usd": 0.319604,
+        "markup_pct": 20.0,
+        "charge_usd": 0.383525,
+        "share_pct": 12.23
+      }
+    ],
+    "note": "cost_usd is gateway-recorded cost; charge_usd = cost_usd * (1 + markup_pct/100). tag/use_case come from /admin/billing/cost-tags (application mapping); unmapped applications show as 'untagged'."
+  },
+  "showback_by_model_all_tenants": {
+    "period": "2026-12",
+    "tenant_id": null,
+    "range": {
+      "from": "2026-12-01T00:00:00+00:00",
+      "to": "2027-01-01T00:00:00+00:00"
+    },
+    "group_by": "model",
+    "markup_pct": 0.0,
+    "totals": {
+      "requests": 6022,
+      "input_tokens": 6645893,
+      "output_tokens": 2711544,
+      "cost_usd": 13.444256,
+      "charge_usd": 13.444256
+    },
+    "rows": [
+      {
+        "key": "sonnet",
+        "requests": 552,
+        "input_tokens": 439069,
+        "output_tokens": 194278,
+        "cost_usd": 3.652771,
+        "markup_pct": 0.0,
+        "charge_usd": 3.652771,
+        "share_pct": 27.17
+      },
+      {
+        "key": "reasoning",
+        "requests": 376,
+        "input_tokens": 506404,
+        "output_tokens": 165613,
+        "cost_usd": 2.98042,
+        "markup_pct": 0.0,
+        "charge_usd": 2.98042,
+        "share_pct": 22.17
+      },
+      {
+        "key": "gpt-4o",
+        "requests": 417,
+        "input_tokens": 532971,
+        "output_tokens": 194522,
+        "cost_usd": 2.935604,
+        "markup_pct": 0.0,
+        "charge_usd": 2.935604,
+        "share_pct": 21.84
+      },
+      {
+        "key": "premium",
+        "requests": 193,
+        "input_tokens": 191903,
+        "output_tokens": 73619,
+        "cost_usd": 1.063335,
+        "markup_pct": 0.0,
+        "charge_usd": 1.063335,
+        "share_pct": 7.91
+      },
+      {
+        "key": "multimodal",
+        "requests": 168,
+        "input_tokens": 198832,
+        "output_tokens": 80858,
+        "cost_usd": 0.986954,
+        "markup_pct": 0.0,
+        "charge_usd": 0.986954,
+        "share_pct": 7.34
+      },
+      {
+        "key": "haiku",
+        "requests": 244,
+        "input_tokens": 381588,
+        "output_tokens": 127016,
+        "cost_usd": 0.770754,
+        "markup_pct": 0.0,
+        "charge_usd": 0.770754,
+        "share_pct": 5.73
+      },
+      {
+        "key": "fast",
+        "requests": 1115,
+        "input_tokens": 951814,
+        "output_tokens": 418476,
+        "cost_usd": 0.397026,
+        "markup_pct": 0.0,
+        "charge_usd": 0.397026,
+        "share_pct": 2.95
+      },
+      {
+        "key": "gpt-4o-mini",
+        "requests": 595,
+        "input_tokens": 838078,
+        "output_tokens": 280663,
+        "cost_usd": 0.335845,
+        "markup_pct": 0.0,
+        "charge_usd": 0.335845,
+        "share_pct": 2.5
+      },
+      {
+        "key": "llama-70b",
+        "requests": 137,
+        "input_tokens": 186444,
+        "output_tokens": 63337,
+        "cost_usd": 0.138262,
+        "markup_pct": 0.0,
+        "charge_usd": 0.138262,
+        "share_pct": 1.03
+      },
+      {
+        "key": "mistral-small",
+        "requests": 202,
+        "input_tokens": 283748,
+        "output_tokens": 92624,
+        "cost_usd": 0.093726,
+        "markup_pct": 0.0,
+        "charge_usd": 0.093726,
+        "share_pct": 0.7
+      },
+      {
+        "key": "gemini-flash",
+        "requests": 179,
+        "input_tokens": 195592,
+        "output_tokens": 83948,
+        "cost_usd": 0.045055,
+        "markup_pct": 0.0,
+        "charge_usd": 0.045055,
+        "share_pct": 0.34
+      },
+      {
+        "key": "economical",
+        "requests": 717,
+        "input_tokens": 684106,
+        "output_tokens": 274530,
+        "cost_usd": 0.044357,
+        "markup_pct": 0.0,
+        "charge_usd": 0.044357,
+        "share_pct": 0.33
+      },
+      {
+        "key": "mock-echo-b",
+        "requests": 19,
+        "input_tokens": 211,
+        "output_tokens": 248,
+        "cost_usd": 0.000147,
+        "markup_pct": 0.0,
+        "charge_usd": 0.000147,
+        "share_pct": 0.0
+      },
+      {
+        "key": "demo-fallback",
+        "requests": 106,
+        "input_tokens": 79423,
+        "output_tokens": 34851,
+        "cost_usd": 0.0,
+        "markup_pct": 0.0,
+        "charge_usd": 0.0,
+        "share_pct": 0.0
+      },
+      {
+        "key": "llama-local",
+        "requests": 263,
+        "input_tokens": 307444,
+        "output_tokens": 157188,
+        "cost_usd": 0.0,
+        "markup_pct": 0.0,
+        "charge_usd": 0.0,
+        "share_pct": 0.0
+      },
+      {
+        "key": "mock-echo",
+        "requests": 256,
+        "input_tokens": 276008,
+        "output_tokens": 154564,
+        "cost_usd": 0.0,
+        "markup_pct": 0.0,
+        "charge_usd": 0.0,
+        "share_pct": 0.0
+      },
+      {
+        "key": "mock-fail",
+        "requests": 4,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0.0,
+        "markup_pct": 0.0,
+        "charge_usd": 0.0,
+        "share_pct": 0.0
+      },
+      {
+        "key": "private",
+        "requests": 479,
+        "input_tokens": 592258,
+        "output_tokens": 315209,
+        "cost_usd": 0.0,
+        "markup_pct": 0.0,
+        "charge_usd": 0.0,
+        "share_pct": 0.0
+      }
+    ],
+    "note": "cost_usd is gateway-recorded cost; charge_usd = cost_usd * (1 + markup_pct/100). tag/use_case come from /admin/billing/cost-tags (application mapping); unmapped applications show as 'untagged'."
+  },
+  "csv_export": "period,2026-12,group_by,tenant,markup_pct,10.0\ntenant,requests,input_tokens,output_tokens,cost_usd,markup_pct,charge_usd,share_pct\nglobex,1677,2068092,802135,6.20809,10.0,6.828899,46.18\ninitech,1553,2250775,738250,4.623485,10.0,5.085833,34.39\nacme,1846,1208158,573303,2.612534,10.0,2.873787,19.43\nuc66-sandbox,6,78,90,5.4e-05,10.0,5.9e-05,0.0\nuc64-sandbox,5,65,75,4.5e-05,10.0,5e-05,0.0\nuc65-sandbox,4,52,60,3.6e-05,10.0,4e-05,0.0\nuc67-sandbox,4,12,18,9e-06,10.0,1e-05,0.0\nuc68-sandbox,4,4,5,3e-06,10.0,3e-06,0.0\numbrella,923,1118657,597608,0.0,10.0,0.0,0.0\nTOTAL,6022,6645893,2711544,13.444256,10.0,14.788682,100.0\n"
+}

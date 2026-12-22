@@ -1,0 +1,90 @@
+{
+  "use_case": "UC53",
+  "name": "JSON Schema response validation with auto-repair",
+  "captured_from": "demo/usecases/scenarios_validation.py against the mock provider",
+  "request": {
+    "model": "uc53-json-0ab6dc",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Give me a person record [0ab6dc-a] [bad=1]"
+      }
+    ],
+    "gateway": {
+      "response_schema": {
+        "type": "object",
+        "required": [
+          "name",
+          "age"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "max_repairs": 2
+    }
+  },
+  "response": {
+    "id": "chatcmpl-gw-01maf9z233x06gdyhhhrp905sp",
+    "object": "chat.completion",
+    "created": 1797957584,
+    "model": "uc53-json-0ab6dc",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"name\": \"Ada\", \"age\": 36}",
+          "name": null,
+          "tool_calls": null,
+          "tool_call_id": null
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 148,
+      "completion_tokens": 23,
+      "total_tokens": 171
+    },
+    "gateway": {
+      "request_id": "req_01maf9z22wph72n8yx41kwehn1",
+      "alias": "uc53-json-0ab6dc",
+      "provider": "mock",
+      "provider_model": "mock-json",
+      "cost_usd": 0.0,
+      "cache_hit": false,
+      "fallback_used": false,
+      "attempts": 2,
+      "latency_ms": 5,
+      "pii_redactions": {},
+      "guardrail_flags": [
+        "validation:repaired"
+      ],
+      "rag_sources": null,
+      "validation": {
+        "outcome": "repaired",
+        "repairs": 1,
+        "source": "request",
+        "errors": []
+      }
+    }
+  },
+  "failure_envelope": {
+    "error": {
+      "message": "Model output failed schema validation after 1 repair attempt(s): $.age: expected integer, got string",
+      "type": "api_error",
+      "code": "response_validation_failed",
+      "param": null,
+      "request_id": "req_01maf9z23gp9qvj53sv3fsdgyd"
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "use_case": "UC66",
+  "name": "Cost trends and forecast",
+  "generated_by": "demo/run_usecases.py against a local gateway (mock provider, temp SQLite)",
+  "scenario_passed": true,
+  "scenario_checks": [
+    {
+      "label": "daily series is zero-filled for 14 days",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "sandbox forecast refused on thin data",
+      "ok": true,
+      "actual": "need at least 5 complete days of spend; have 0. No forecast produced."
+    },
+    {
+      "label": "forecast labelled as an estimate",
+      "ok": true,
+      "actual": "simple linear projection (OLS on trailing daily spend; estimate, not a guarantee)"
+    },
+    {
+      "label": "band brackets the projection",
+      "ok": true,
+      "actual": "4.016516 <= 4.63302 <= 5.249523"
+    },
+    {
+      "label": "budget burn present",
+      "ok": true,
+      "actual": "{'budget_usd': 1000.0, 'spent_usd': 2.612534, 'pct_used': 0.26, 'run_rate_usd_per_day_7d': 0.211706, 'projected_month_end_usd': 4.63302, 'projected_pct_of_budget': 0.46, 'will_exceed_budget': False, 'exhaustion_date': No..."
+    },
+    {
+      "label": "top movers returned",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "EWMA + weekly granularity",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "scenario_evidence": {
+    "acme_forecast": {
+      "status": "ok",
+      "method": "linear",
+      "projected_month_end_usd": 4.63302,
+      "low_usd": 4.016516,
+      "high_usd": 5.249523,
+      "fit_days": 14
+    }
+  },
+  "trends_acme_linear": {
+    "as_of": "2026-12-22",
+    "tenant_id": "acme",
+    "granularity": "day",
+    "series": [
+      {
+        "key": "2026-12-09",
+        "cost_usd": 0.198468,
+        "requests": 139
+      },
+      {
+        "key": "2026-12-10",
+        "cost_usd": 0.230965,
+        "requests": 131
+      },
+      {
+        "key": "2026-12-11",
+        "cost_usd": 0.203108,
+        "requests": 166
+      },
+      {
+        "key": "2026-12-12",
+        "cost_usd": 0.095921,
+        "requests": 52
+      },
+      {
+        "key": "2026-12-13",
+        "cost_usd": 0.03095,
+        "requests": 48
+      },
+      {
+        "key": "2026-12-14",
+        "cost_usd": 0.163472,
+        "requests": 158
+      },
+      {
+        "key": "2026-12-15",
+        "cost_usd": 0.322854,
+        "requests": 158
+      },
+      {
+        "key": "2026-12-16",
+        "cost_usd": 0.224606,
+        "requests": 155
+      },
+      {
+        "key": "2026-12-17",
+        "cost_usd": 0.193482,
+        "requests": 177
+      },
+      {
+        "key": "2026-12-18",
+        "cost_usd": 0.340395,
+        "requests": 202
+      },
+      {
+        "key": "2026-12-19",
+        "cost_usd": 0.053899,
+        "requests": 63
+      },
+      {
+        "key": "2026-12-20",
+        "cost_usd": 0.073035,
+        "requests": 64
+      },
+      {
+        "key": "2026-12-21",
+        "cost_usd": 0.273674,
+        "requests": 171
+      },
+      {
+        "key": "2026-12-22",
+        "cost_usd": 0.078768,
+        "requests": 77
+      }
+    ],
+    "total_usd": 2.483597,
+    "movers": {
+      "window_days": 7,
+      "current": {
+        "from": "2026-12-15",
+        "to": "2026-12-21"
+      },
+      "previous": {
+        "from": "2026-12-08",
+        "to": "2026-12-14"
+      },
+      "by_application": [
+        {
+          "key": "salesforce-crm",
+          "current_usd": 0.604679,
+          "previous_usd": 0.358577,
+          "delta_usd": 0.246102,
+          "delta_pct": 68.63,
+          "note": ""
+        },
+        {
+          "key": "demo-sales-copilot",
+          "current_usd": 0.689113,
+          "previous_usd": 0.569285,
+          "delta_usd": 0.119828,
+          "delta_pct": 21.05,
+          "note": ""
+        },
+        {
+          "key": "demo-hr-assistant",
+          "current_usd": 0.188153,
+          "previous_usd": 0.123959,
+          "delta_usd": 0.064194,
+          "delta_pct": 51.79,
+          "note": ""
+        }
+      ],
+      "by_model": [
+        {
+          "key": "sonnet",
+          "current_usd": 1.36232,
+          "previous_usd": 0.947322,
+          "delta_usd": 0.414998,
+          "delta_pct": 43.81,
+          "note": ""
+        },
+        {
+          "key": "fast",
+          "current_usd": 0.110717,
+          "previous_usd": 0.096282,
+          "delta_usd": 0.014435,
+          "delta_pct": 14.99,
+          "note": ""
+        },
+        {
+          "key": "economical",
+          "current_usd": 0.008908,
+          "previous_usd": 0.008217,
+          "delta_usd": 0.000691,
+          "delta_pct": 8.41,
+          "note": ""
+        },
+        {
+          "key": "premium",
+          "current_usd": 0.0,
+          "previous_usd": 0.0,
+          "delta_usd": 0.0,
+          "delta_pct": null,
+          "note": ""
+        },
+        {
+          "key": "mock-echo",
+          "current_usd": 0.0,
+          "previous_usd": 0.0,
+          "delta_usd": 0.0,
+          "delta_pct": null,
+          "note": ""
+        }
+      ]
+    },
+    "forecast": {
+      "as_of": "2026-12-22",
+      "month": "2026-12",
+      "spent_month_to_date_usd": 2.612534,
+      "days_in_month": 31,
+      "days_remaining_incl_today": 10,
+      "fit_days": 14,
+      "estimate": true,
+      "status": "ok",
+      "method": "linear",
+      "label": "simple linear projection (OLS on trailing daily spend; estimate, not a guarantee)",
+      "projected_month_end_usd": 4.63302,
+      "low_usd": 4.016516,
+      "high_usd": 5.249523,
+      "band": "approx. 95% interval from residual std dev (independence assumed)",
+      "daily_avg_trailing_usd": 0.180983
+    },
+    "budget_burn": {
+      "budget_usd": 50.0,
+      "spent_usd": 2.612534,
+      "pct_used": 5.23,
+      "run_rate_usd_per_day_7d": 0.211706,
+      "projected_month_end_usd": 4.63302,
+      "projected_pct_of_budget": 9.27,
+      "will_exceed_budget": false,
+      "exhaustion_date": null,
+      "label": "burn projection from the trailing 7-day average (estimate)",
+      "days_until_exhausted": 223.8,
+      "budget_source": "query parameter"
+    }
+  },
+  "forecast_acme_ewma": {
+    "as_of": "2026-12-22",
+    "month": "2026-12",
+    "spent_month_to_date_usd": 2.612534,
+    "days_in_month": 31,
+    "days_remaining_incl_today": 10,
+    "fit_days": 14,
+    "estimate": true,
+    "status": "ok",
+    "method": "ewma",
+    "label": "simple EWMA flat projection (alpha=0.3 level held constant; estimate)",
+    "projected_month_end_usd": 4.413223,
+    "low_usd": 3.730286,
+    "high_usd": 5.09616,
+    "band": "approx. 95% interval from residual std dev (independence assumed)",
+    "daily_avg_trailing_usd": 0.180983
+  },
+  "forecast_sandbox_thin_data": {
+    "as_of": "2026-12-22",
+    "month": "2026-12",
+    "spent_month_to_date_usd": 5.4e-05,
+    "days_in_month": 31,
+    "days_remaining_incl_today": 10,
+    "fit_days": 0,
+    "estimate": true,
+    "status": "insufficient_data",
+    "label": "need at least 5 complete days of spend; have 0. No forecast produced.",
+    "projected_month_end_usd": null,
+    "low_usd": null,
+    "high_usd": null
+  }
+}

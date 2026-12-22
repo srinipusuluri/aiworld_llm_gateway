@@ -1,0 +1,134 @@
+{
+  "id": "UC62",
+  "type": "Configuration & Change Management",
+  "subtype": "Promotion",
+  "name": "Export/import bundles and what-if simulator",
+  "title": "UC62 \u00b7 Configuration & Change Management \u203a Promotion \u203a Export/import bundles and what-if simulator",
+  "passed": true,
+  "skipped": null,
+  "seconds": 0.1,
+  "error": null,
+  "evidence": {
+    "bundle_meta": {
+      "schema": "llm-gateway-config",
+      "schema_version": 1,
+      "secrets_included": false,
+      "content_hash": "5ca512e1f160f8beeec19b7c5e6814e39eaa1bbdebbb2023bbb2e82f57429876",
+      "notes": [
+        "models omitted: platform_admin only",
+        "routes omitted: platform_admin only"
+      ]
+    },
+    "dry_run": {
+      "dry_run": true,
+      "valid": true,
+      "summary": {
+        "create": 1,
+        "update": 0,
+        "unchanged": 1,
+        "conflict": 0
+      },
+      "applied": 0
+    },
+    "simulation": {
+      "summary": {
+        "allowed_both": 3,
+        "denied_both": 0,
+        "newly_denied": 0,
+        "newly_allowed": 0,
+        "limits_changed": 3,
+        "pii_changed": 3,
+        "unchanged": 0
+      },
+      "first": {
+        "index": 0,
+        "ref": null,
+        "model": "mock-echo",
+        "application_id": "uc62-app-0d3740",
+        "verdict": "allowed_both",
+        "changes": [
+          "max_tokens",
+          "pii"
+        ],
+        "current": {
+          "allowed": true,
+          "max_tokens": 2000,
+          "rpm_limit": 60,
+          "daily_token_budget": null,
+          "daily_cost_budget_usd": null
+        },
+        "draft": {
+          "allowed": true,
+          "max_tokens": 50,
+          "rpm_limit": 60,
+          "daily_token_budget": null,
+          "daily_cost_budget_usd": null
+        },
+        "pii": {
+          "current": {
+            "mode": "redact",
+            "findings": 1,
+            "outcome": "redacted"
+          },
+          "draft": {
+            "mode": "block",
+            "findings": 1,
+            "outcome": "blocked"
+          }
+        },
+        "clamp": {
+          "requested": 300,
+          "would_be_clamped_to": 50
+        },
+        "reasons_draft": []
+      }
+    }
+  },
+  "checks": [
+    {
+      "label": "bundle has versioned schema and no secrets",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "dry run writes nothing and plans creates",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "tampered bundle rejected (content_hash)",
+      "ok": true,
+      "actual": "400 invalid_request"
+    },
+    {
+      "label": "apply imports policies into target tenant",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "re-import is idempotent (no creates)",
+      "ok": true,
+      "actual": "{'create': 0, 'update': 0, 'unchanged': 2, 'conflict': 0}"
+    },
+    {
+      "label": "platform sections (models/routes) conflict for a tenant admin",
+      "ok": true,
+      "actual": "['model', 'model', 'model', 'model']"
+    },
+    {
+      "label": "simulator reports clamp + PII block change with zero upstream calls",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "recent logged requests are included",
+      "ok": true,
+      "actual": "3"
+    },
+    {
+      "label": "simulation changed nothing",
+      "ok": true,
+      "actual": ""
+    }
+  ]
+}

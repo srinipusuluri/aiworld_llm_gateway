@@ -1,0 +1,198 @@
+{
+  "scenario": {
+    "id": "UC59",
+    "type": "Data Governance",
+    "subtype": "Privacy rights",
+    "name": "Erasure by subject and tenant offboarding export",
+    "title": "UC59 \u00b7 Data Governance \u203a Privacy rights \u203a Erasure by subject and tenant offboarding export",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.11,
+    "error": null,
+    "evidence": {
+      "receipt": {
+        "receipt_id": "rcpt_a24dbb0ef04a40ec",
+        "counts": {
+          "request_logs": 2,
+          "eval_results": 0,
+          "eval_samples": 0,
+          "request_feedback": 0,
+          "online_eval_scores": 0,
+          "batch_job_items": 0,
+          "rag_documents": 0,
+          "rag_chunks": 0
+        },
+        "receipt_hash": "dd3e496f22d850444909b1cbb4a75fb01a0e69c3fab8b3bf61c893e31e2ab59b",
+        "timestamp": "2026-12-22T16:32:46.606009+00:00"
+      },
+      "offboard_counts": {
+        "request_logs": 2,
+        "guardrail_policies": 1,
+        "config_versions": 1,
+        "applications": 1,
+        "api_keys_revoked": 1
+      }
+    },
+    "checks": [
+      {
+        "label": "dry run counts 2 request logs",
+        "ok": true,
+        "actual": "{'request_logs': 2, 'eval_results': 0, 'eval_samples': 0, 'request_feedback': 0, 'online_eval_scores': 0, 'batch_job_items': 0, 'rag_documents': 0, 'rag_chunks': 0}"
+      },
+      {
+        "label": "anonymize erased 2 rows; receipt has hash+timestamp",
+        "ok": true,
+        "actual": "{'request_logs': 2, 'eval_results': 0, 'eval_samples': 0, 'request_feedback': 0, 'online_eval_scores': 0, 'batch_job_items': 0, 'rag_documents': 0, 'rag_chunks': 0}"
+      },
+      {
+        "label": "receipt never contains the raw subject id",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "alice's log is anonymized, bob's untouched",
+        "ok": true,
+        "actual": "('erased-e0de6c6bcc31', 'bob-uc59')"
+      },
+      {
+        "label": "delete mode by request id removes bob's row",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "export bundle has manifest, counts and sha256",
+        "ok": true,
+        "actual": "{'tenants': 1, 'applications': 1, 'audit_logs': 42, 'config_versions': 1, 'governance_policies': 1, 'guardrail_policies': 1, 'request_logs': 2}"
+      },
+      {
+        "label": "export excludes credentials",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "NDJSON export streams a manifest line first",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "erasure + export audited",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "offboard erase needs matching confirm",
+        "ok": true,
+        "actual": "400 invalid_request"
+      },
+      {
+        "label": "offboarding exports then erases; receipt references export hash",
+        "ok": true,
+        "actual": "200"
+      }
+    ]
+  },
+  "http_samples": [
+    {
+      "step": "POST erasure",
+      "request": {
+        "tenant_id": "uc59p-sandbox",
+        "user_id": "alice-sample",
+        "mode": "anonymize"
+      },
+      "status": 200,
+      "response": {
+        "receipt": {
+          "receipt_id": "rcpt_4d2fa5caece2490e",
+          "kind": "subject_erasure",
+          "tenant_id": "uc59p-sandbox",
+          "subject_hash": "2ec32ebd8bd358baef24d4a2c5bf6db0",
+          "mode": "anonymize",
+          "counts": {
+            "request_logs": 1,
+            "eval_results": 0,
+            "eval_samples": 0,
+            "request_feedback": 0,
+            "online_eval_scores": 0,
+            "batch_job_items": 0,
+            "rag_documents": 0,
+            "rag_chunks": 0
+          },
+          "timestamp": "2026-12-22T16:33:03.936699+00:00",
+          "dry_run": false,
+          "receipt_hash": "49e47f9e7b22603b280eea27c2a4706ad2321ec31de48d2cb4d40fce830d5490"
+        },
+        "total": 1
+      }
+    },
+    {
+      "step": "GET export (manifest only)",
+      "request": null,
+      "status": 200,
+      "response": {
+        "manifest": {
+          "tenant_id": "uc59p-sandbox",
+          "exported_at": "2026-12-22T16:33:03.947317+00:00",
+          "counts": {
+            "tenants": 1,
+            "applications": 1,
+            "audit_logs": 19,
+            "config_versions": 1,
+            "guardrail_policies": 1,
+            "request_logs": 2
+          },
+          "sha256": "63a7bf82a8519e75e69b4e5f9b649798a927201b1390a5115032686d76ec9935",
+          "excluded": [
+            "api_keys (credential hashes)"
+          ],
+          "format": "json"
+        }
+      }
+    },
+    {
+      "step": "POST offboard erase",
+      "request": {
+        "tenant_id": "uc59p-sandbox",
+        "erase": true,
+        "confirm": "uc59p-sandbox"
+      },
+      "status": 200,
+      "response": {
+        "tenant_id": "uc59p-sandbox",
+        "manifest": {
+          "tenant_id": "uc59p-sandbox",
+          "exported_at": "2026-12-22T16:33:03.957647+00:00",
+          "counts": {
+            "tenants": 1,
+            "applications": 1,
+            "audit_logs": 22,
+            "config_versions": 1,
+            "guardrail_policies": 1,
+            "request_logs": 2
+          },
+          "sha256": "4a410dc91a11f348d61e5fb35df447df474f95c460b34cdbd58c6a7fee5bebf8",
+          "excluded": [
+            "api_keys (credential hashes)"
+          ],
+          "format": "json"
+        },
+        "receipt": {
+          "receipt_id": "rcpt_36392ac07ece45ac",
+          "kind": "tenant_offboarding",
+          "tenant_id": "uc59p-sandbox",
+          "subject_hash": null,
+          "mode": "delete",
+          "counts": {
+            "request_logs": 2,
+            "guardrail_policies": 1,
+            "config_versions": 1,
+            "applications": 1,
+            "api_keys_revoked": 1
+          },
+          "timestamp": "2026-12-22T16:33:03.962654+00:00",
+          "export_sha256": "4a410dc91a11f348d61e5fb35df447df474f95c460b34cdbd58c6a7fee5bebf8",
+          "receipt_hash": "27a21931146120cf082bc8a58d954b35b56e6f06a39af952221e43da04b3d23b"
+        }
+      }
+    }
+  ]
+}

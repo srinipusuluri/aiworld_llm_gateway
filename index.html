@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLM Gateway — one governed endpoint for every model</title>
+<meta name="description" content="An enterprise LLM gateway: OpenAI- and Anthropic-compatible API, auth, PII redaction, guardrails, routing, limits, caching, evals, billing and governance. FastAPI + Next.js.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5efc'/%3E%3Cpath d='M8 22V10l8 6 8-6v12' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0d17;--bg2:#11142a;--card:#151935;--line:#262b52;--tx:#e8eaff;--mut:#9aa1cf;--a:#6d5efc;--b:#22d3ee;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+a{color:var(--b);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav b{font-size:17px;letter-spacing:.2px}nav .sp{flex:1}
+nav a.l{color:var(--mut);font-size:14px}nav a.l:hover{color:var(--tx);text-decoration:none}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);color:var(--tx)}
+.btn.p{background:linear-gradient(135deg,var(--a),#8b5cf6);border:0;color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+.hero{padding:84px 0 56px;background:radial-gradient(900px 400px at 75% -10%,rgba(109,94,252,.35),transparent),radial-gradient(700px 360px at 5% 10%,rgba(34,211,238,.15),transparent)}
+.pill{display:inline-block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--b);border:1px solid var(--line);padding:5px 12px;border-radius:99px;background:rgba(34,211,238,.06)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.08;margin:18px 0 16px;letter-spacing:-1.2px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--b),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:19px;max-width:700px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{font-size:30px;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:13px}
+section{padding:64px 0}section.alt{background:var(--bg2);border-block:1px solid var(--line)}
+h2{font-size:32px;margin:0 0 8px;letter-spacing:-.6px}.sub{color:var(--mut);margin:0 0 32px;max-width:720px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}
+.node.k{border-color:var(--a);background:rgba(109,94,252,.14)}.arr{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--a)}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:11.5px;padding:3px 9px;border-radius:99px;background:rgba(109,94,252,.16);color:#c9c3ff}
+.ic{font-size:22px;margin-bottom:6px;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+pre{margin:0;background:#080a14;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6dbff}
+.cap{font-size:12px;color:var(--mut);margin:0 0 6px;text-transform:uppercase;letter-spacing:.7px}
+.k{color:#c4b5fd}.s{color:#86efac}.c{color:#6b7299}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.ok{color:var(--ok)}.wn{color:var(--warn)}
+.honest{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:18px 20px;color:#f5e6b8;font-size:14.5px}
+.honest ul{margin:8px 0 0;padding-left:20px}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>◆ LLM Gateway</b><span class="sp"></span>
+<a class="l" href="#features">Features</a><a class="l" href="#pipeline">Pipeline</a><a class="l" href="#plugin">Plug in</a><a class="l" href="#start">Quick start</a><a class="l" href="#status">Status</a>
+<a class="btn p" href="arch.html">Architecture</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="pill">Enterprise LLM control plane</span>
+<h1>One governed endpoint for <em>every</em> model.</h1>
+<p class="lead">An OpenAI- and Anthropic-compatible gateway that authenticates callers, redacts PII, enforces guardrails and limits, routes with fallback and circuit breakers, caches, meters cost and records everything — with an admin console, evals and an MCP tool gateway.</p>
+<div class="cta"><a class="btn p" href="#start">Get started</a><a class="btn" href="arch.html">View architecture</a><a class="btn" href="docs/use-cases.md">70 use cases</a><a class="btn" href="README.md">README</a></div>
+<div class="stats">
+<div class="stat"><b>70</b><span>use cases, each with a runnable demo</span></div>
+<div class="stat"><b>10</b><span>capability categories</span></div>
+<div class="stat"><b>1,000+</b><span>automated tests</span></div>
+<div class="stat"><b>130+</b><span>API paths (OpenAPI)</span></div>
+<div class="stat"><b>6</b><span>adapter families: OpenAI-compatible, Anthropic, Gemini, Bedrock, Azure, mock</span></div>
+</div></div></header>
+
+<section id="pipeline"><div class="wrap">
+<h2>Every request takes the same safe road</h2>
+<p class="sub">A single pipeline applies identity, policy and protection before a token leaves your network — and records the outcome afterwards.</p>
+<div class="flow">
+<span class="node">Request ID</span><span class="arr">→</span><span class="node k">AuthN</span><span class="arr">→</span><span class="node k">RBAC</span><span class="arr">→</span>
+<span class="node k">Limits &amp; kill switch</span><span class="arr">→</span><span class="node">Rate limit</span><span class="arr">→</span><span class="node">Template</span><span class="arr">→</span>
+<span class="node">Alias → ABAC</span><span class="arr">→</span><span class="node">Budget</span><span class="arr">→</span><span class="node k">Input guardrails</span><span class="arr">→</span>
+<span class="node k">PII redaction</span><span class="arr">→</span><span class="node">RAG</span><span class="arr">→</span><span class="node">Cache</span><span class="arr">→</span>
+<span class="node k">Router · retry · breaker · fallback</span><span class="arr">→</span><span class="node k">Output guardrails · validation</span><span class="arr">→</span>
+<span class="node">PII restore</span><span class="arr">→</span><span class="node">Cost · log · audit · metrics</span>
+</div></div></section>
+
+<section id="features" class="alt"><div class="wrap">
+<h2>Everything an LLM platform needs</h2>
+<p class="sub">Grouped by the same Type › Subtype taxonomy used across the docs, demo runner and console.</p>
+<div class="grid">
+<div class="card"><span class="ic">🔌</span><h3>Core LLM access</h3><p>Chat, streaming, Anthropic Messages, embeddings, batch, templates and model aliases.</p><div class="tags"><span class="tag">/v1/chat</span><span class="tag">/v1/messages</span><span class="tag">embeddings</span><span class="tag">batch jobs</span><span class="tag">SSE</span></div></div>
+<div class="card"><span class="ic">🛡️</span><h3>Data protection &amp; safety</h3><p>PII redaction with streaming-safe hold buffer, injection and content guardrails, moderation, JSON-Schema output validation with auto-repair.</p><div class="tags"><span class="tag">PII</span><span class="tag">guardrails</span><span class="tag">moderation</span><span class="tag">validation</span></div></div>
+<div class="card"><span class="ic">🔐</span><h3>Access &amp; governance</h3><p>API keys, JWT and OIDC, RBAC + ABAC policies, locked platform policies, secret references, per-tenant encrypted provider keys (BYOK).</p><div class="tags"><span class="tag">RBAC/ABAC</span><span class="tag">OIDC</span><span class="tag">Vault / AWS SM</span><span class="tag">BYOK</span></div></div>
+<div class="card"><span class="ic">🔀</span><h3>Reliability &amp; resilience</h3><p>Priority, cheapest, weighted, canary, latency and round-robin routing; circuit breakers; backoff retries; failover; replica reads.</p><div class="tags"><span class="tag">fallback</span><span class="tag">canary</span><span class="tag">retry</span><span class="tag">HA / DR</span></div></div>
+<div class="card"><span class="ic">💸</span><h3>Cost &amp; capacity control</h3><p>Call quotas, TPM, spend caps with 80% warning, concurrency, run-level breakers, loop guard, kill switches, showback, reconciliation and forecasts.</p><div class="tags"><span class="tag">quotas</span><span class="tag">kill switch</span><span class="tag">showback</span><span class="tag">reconcile</span></div></div>
+<div class="card"><span class="ic">🧰</span><h3>Agents &amp; tools</h3><p>Governed Tool Gateway with allow-lists and human approvals, SSRF-guarded HTTP tools, MCP over HTTP, and RAG with tenant collections.</p><div class="tags"><span class="tag">/mcp</span><span class="tag">approvals</span><span class="tag">RAG</span></div></div>
+<div class="card"><span class="ic">🧪</span><h3>Quality &amp; evaluation</h3><p>Datasets, eval runs with 17 scorers and CI gates, run comparison with bootstrap CIs, online scoring and user feedback.</p><div class="tags"><span class="tag">evals</span><span class="tag">LLM judge</span><span class="tag">feedback</span></div></div>
+<div class="card"><span class="ic">📊</span><h3>Observability &amp; operations</h3><p>Request logs, audit trail, OTLP traces, Prometheus <code>/metrics</code>, alert rules, deep <code>/ready</code>, backup/restore and failover drill.</p><div class="tags"><span class="tag">OTLP</span><span class="tag">Prometheus</span><span class="tag">alerts</span></div></div>
+<div class="card"><span class="ic">🗂️</span><h3>Data governance</h3><p>Retention and scheduled purge, erasure by subject, tenant offboarding export, region-pinned routing, encrypted stored text, legal hold.</p><div class="tags"><span class="tag">retention</span><span class="tag">erasure</span><span class="tag">residency</span></div></div>
+<div class="card"><span class="ic">🧭</span><h3>Config &amp; change management</h3><p>Versioned policies with diff and rollback, export/import bundles, what-if simulator, draft → publish with staged or scheduled rollout.</p><div class="tags"><span class="tag">versions</span><span class="tag">simulate</span><span class="tag">staged rollout</span></div></div>
+</div></div></section>
+
+<section id="plugin"><div class="wrap">
+<h2>Use it like a plugin</h2>
+<p class="sub">Point any existing SDK at the gateway. Your applications only ever hold gateway keys — provider keys stay server-side.</p>
+<div class="two">
+<div><p class="cap">OpenAI-compatible</p><pre><span class="k">from</span> openai <span class="k">import</span> OpenAI
+client = OpenAI(base_url=<span class="s">"https://YOUR-GATEWAY/v1"</span>, api_key=<span class="s">"sk-gw-…"</span>)
+r = client.chat.completions.create(
+    model=<span class="s">"fast"</span>,   <span class="c"># a gateway alias</span>
+    messages=[{<span class="s">"role"</span>:<span class="s">"user"</span>,<span class="s">"content"</span>:<span class="s">"Hello"</span>}],
+    extra_body={<span class="s">"gateway"</span>:{<span class="s">"cache"</span>:<span class="k">True</span>,<span class="s">"pii_mode"</span>:<span class="s">"redact_restore"</span>}})</pre></div>
+<div><p class="cap">Anthropic Messages</p><pre><span class="k">import</span> anthropic
+client = anthropic.Anthropic(base_url=<span class="s">"https://YOUR-GATEWAY"</span>, api_key=<span class="s">"sk-gw-…"</span>)
+m = client.messages.create(model=<span class="s">"sonnet"</span>, max_tokens=256,
+    messages=[{<span class="s">"role"</span>:<span class="s">"user"</span>,<span class="s">"content"</span>:<span class="s">"Hello"</span>}])</pre></div>
+<div><p class="cap">MCP over HTTP (governed tools)</p><pre>curl -X POST https://YOUR-GATEWAY/mcp \
+  -H <span class="s">"Authorization: Bearer sk-gw-…"</span> \
+  -d <span class="s">'{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</span></pre></div>
+<div><p class="cap">Stop a runaway agent</p><pre>curl https://YOUR-GATEWAY/v1/chat/completions \
+  -H <span class="s">"X-Gateway-Run-Id: run-42"</span> …
+<span class="c"># run breaker trips after N calls → 429 run_limit_exceeded</span></pre></div>
+</div></div></section>
+
+<section id="start" class="alt"><div class="wrap">
+<h2>Quick start</h2>
+<p class="sub">Runs locally with SQLite and a built-in mock provider — no API keys needed.</p>
+<div class="two">
+<div><p class="cap">Gateway</p><pre>cp .env.example .env     <span class="c"># placeholders only</span>
+make install
+make run                 <span class="c"># http://localhost:8000/health</span></pre></div>
+<div><p class="cap">Console &amp; demo runner</p><pre>make console
+apps/gateway/.venv/bin/python demo/run_usecases.py --list
+apps/gateway/.venv/bin/python demo/run_usecases.py --only UC03 UC07</pre></div>
+</div>
+<p class="sub" style="margin-top:22px">See <a href="README.md">README</a> for environment variables, Docker/Compose and Vercel notes, and <a href="docs/deployment-vercel.md">deployment</a>, <a href="docs/runbooks/ha-dr.md">HA/DR runbook</a>, <a href="docs/plugin-usage.md">plugin usage</a>.</p>
+</div></section>
+
+<section id="docs"><div class="wrap">
+<h2>Documentation</h2>
+<table>
+<tr><th>Doc</th><th>What it is</th></tr>
+<tr><td><a href="arch.html">arch.html</a></td><td>Architecture diagrams of every module and request flow</td></tr>
+<tr><td><a href="docs/use-cases.md">docs/use-cases.md</a></td><td>All 70 use cases by Type › Subtype</td></tr>
+<tr><td><a href="docs/use-case-code-walkthrough.md">Code walkthrough</a></td><td>How each use case is handled, with verified source snippets</td></tr>
+<tr><td><a href="docs/openapi.json">docs/openapi.json</a></td><td>Generated OpenAPI spec</td></tr>
+<tr><td><a href="docs/review/opus-review.md">Security review</a></td><td>Independent review findings and remediation</td></tr>
+<tr><td><a href="docs/paper/standards-mapping.md">Standards mapping</a></td><td>OWASP LLM, NIST AI RMF, ISO themes — mapped, not certified</td></tr>
+<tr><td><a href="bench/README.md">Benchmarks</a></td><td>Reproducible harness (mock upstream, single machine)</td></tr>
+</table></div></section>
+
+<section id="status" class="alt"><div class="wrap">
+<h2>Honest status</h2>
+<p class="sub">What is verified, and what is not.</p>
+<div class="honest"><b>Verified:</b> unit, integration, security and contract tests, plus 70 end-to-end use-case scenarios against the built-in mock provider and local fakes.
+<ul>
+<li>Real provider adapters (OpenAI, Anthropic, Gemini, Bedrock, Azure…) are tested against fakes and mocks, not live accounts.</li>
+<li>Postgres, Vault, AWS Secrets Manager, Kubernetes and Compose HA paths have not been run live.</li>
+<li>Benchmarks use a mock upstream on one machine — they measure gateway overhead, not provider performance.</li>
+<li>Standards references describe alignment of controls; this is not a compliance certification.</li>
+<li>Not deployed anywhere by default. No license has been chosen yet.</li>
+</ul></div></div></section>
+
+<footer><div class="wrap"><span>© 2026 LLM Gateway · Built by Srini · developed with AI assistance</span>
+<span><a href="arch.html">Architecture</a> · <a href="README.md">README</a> · <a href="docs/use-cases.md">Use cases</a></span></div></footer>
+</body>
+</html>

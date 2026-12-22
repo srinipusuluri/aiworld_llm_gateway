@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrrlrrrr}
+\toprule
+Target & Tokens & N & TTFT median [CI] (ms) & TTFT p95 & Gap p50 & Gap p95 & Total p50 \\
+\midrule
+A & 13 & 4 & 68 [68, 68] & 68.43 & 20.54 & 22.10 & 320.55 \\
+E & 13 & 4 & 319 [318, 320] & 319.50 & -- & -- & 319.40 \\
+direct & 13 & 4 & 53 [52, 53] & 52.66 & 20.78 & 22.47 & 305.53 \\
+A & 40 & 6 & 77 [76, 87] & 88.28 & 21.88 & 22.69 & 929.66 \\
+E & 40 & 6 & 790 [756, 790] & 790.47 & 20.63 & 22.20 & 936.97 \\
+direct & 40 & 6 & 55 [55, 56] & 56.80 & 21.64 & 22.47 & 896.17 \\
+A & 120 & 4 & 78 [78, 79] & 78.88 & 21.84 & 22.87 & 2659.21 \\
+E & 120 & 4 & 772 [771, 773] & 772.74 & 21.66 & 22.98 & 2658.63 \\
+direct & 120 & 4 & 58 [57, 58] & 57.76 & 21.43 & 22.41 & 2598.22 \\
+\bottomrule
+\end{tabular}
+\caption{End-to-end streaming (fake upstream: 50 ms first-byte, 20 ms between 4-character chunks).}
+\label{tab:e11-streaming}
+\end{table}

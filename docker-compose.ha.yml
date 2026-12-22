@@ -1,0 +1,84 @@
+# HA example: nginx -> 2 gateway replicas -> Postgres (+ optional Redis behind an Upstash-REST proxy).
+#   cp .env.example .env     # set API_KEY_PEPPER, JWT_SECRET, ADMIN_PASSWORD, POSTGRES_PASSWORD
+#   docker compose -f docker-compose.ha.yml up --build
+#   curl localhost:8080/ready
+#
+# KV NOTE: the gateway speaks the Upstash REST protocol (UPSTASH_REDIS_REST_URL/TOKEN), not the
+# Redis wire protocol. The `kv-rest` service below puts a Redis-compatible store behind an
+# Upstash-compatible REST proxy (serverless-redis-http). It has NOT been run as part of this
+# repo's tests; if you skip it, set no UPSTASH_* and rate limits/budgets/cache become per
+# replica. If kv-rest goes down, the gateway degrades to per-process memory KV (see /ready).
+#
+# This file is a `docker compose config`-checked example (never started),
+# not a validated production topology: Postgres here is a single instance (no failover).
+x-gateway: &gateway
+  build: ./apps/gateway
+  env_file:
+    - path: .env
+      required: false
+  environment: &gateway-env
+    ENVIRONMENT: ${ENVIRONMENT:-production}
+    DATABASE_URL: postgresql+psycopg://gateway:${POSTGRES_PASSWORD:-gateway}@postgres:5432/gateway
+    # DATABASE_REPLICA_URL: postgresql+psycopg://gateway:...@postgres-replica:5432/gateway
+    UPSTASH_REDIS_REST_URL: http://kv-rest:80
+    UPSTASH_REDIS_REST_TOKEN: ${KV_REST_TOKEN:-dev-kv-token}
+    GRACEFUL_SHUTDOWN_S: "25"
+    BACKUP_DIR: /backups
+  volumes: ["gateway-backups:/backups"]
+  depends_on:
+    postgres: { condition: service_healthy }
+    kv-rest: { condition: service_started }
+  restart: unless-stopped
+  stop_grace_period: 40s
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+    interval: 10s
+    timeout: 4s
+    retries: 3
+    start_period: 20s
+
+services:
+  lb:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: ["./infra/compose/nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [gateway-a, gateway-b]
+    restart: unless-stopped
+
+  gateway-a:
+    <<: *gateway
+  gateway-b:
+    <<: *gateway
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gateway}
+      POSTGRES_DB: gateway
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis-data:/data"]
+    restart: unless-stopped
+
+  kv-rest:
+    image: hiett/serverless-redis-http:latest
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: ${KV_REST_TOKEN:-dev-kv-token}
+      SRH_CONNECTION_STRING: redis://redis:6379
+    depends_on: [redis]
+    restart: unless-stopped
+
+volumes:
+  pg-data:
+  redis-data:
+  gateway-backups:

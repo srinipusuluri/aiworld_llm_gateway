@@ -1,0 +1,467 @@
+{
+  "scenario": {
+    "id": "UC60",
+    "type": "Data Governance",
+    "subtype": "Residency",
+    "name": "Region-pinned routing and encrypted stored text",
+    "title": "UC60 \u00b7 Data Governance \u203a Residency \u203a Region-pinned routing and encrypted stored text",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.09,
+    "error": null,
+    "evidence": {
+      "regions": {
+        "mock-echo": null,
+        "mock-echo-b": null,
+        "mock-eu": "eu-west-1",
+        "mock-fail": null,
+        "mock-us": "us-east-1"
+      },
+      "ciphertext_prefix": "gwe1.k1.u9aD1M2sioJMUvI3"
+    },
+    "checks": [
+      {
+        "label": "unrestricted tenant is served by mock-us (priority)",
+        "ok": true,
+        "actual": "mock-us"
+      },
+      {
+        "label": "pinned tenant is served by mock-eu via the fallback",
+        "ok": true,
+        "actual": "mock-eu"
+      },
+      {
+        "label": "direct call to a US model is denied",
+        "ok": true,
+        "actual": "403 model_not_allowed"
+      },
+      {
+        "label": "model without region metadata denied (fail closed)",
+        "ok": true,
+        "actual": "403 model_not_allowed"
+      },
+      {
+        "label": "stored prompt text is ciphertext",
+        "ok": true,
+        "actual": "gwe1.k1.u9aD1M2sioJMUvI36pzi7w"
+      },
+      {
+        "label": "admin decrypt returns plaintext",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "decrypt is audited",
+        "ok": true,
+        "actual": ""
+      }
+    ]
+  },
+  "http_samples": [
+    {
+      "step": "GET regions",
+      "request": null,
+      "status": 200,
+      "response": {
+        "models": [
+          {
+            "alias": "azure-embed",
+            "provider": "azure_openai",
+            "region": null
+          },
+          {
+            "alias": "azure-gpt-4o",
+            "provider": "azure_openai",
+            "region": null
+          },
+          {
+            "alias": "bedrock-claude",
+            "provider": "bedrock",
+            "region": null
+          },
+          {
+            "alias": "bedrock-llama",
+            "provider": "bedrock",
+            "region": null
+          },
+          {
+            "alias": "embed-mock",
+            "provider": "mock",
+            "region": null
+          },
+          {
+            "alias": "embed-small",
+            "provider": "openai",
+            "region": null
+          },
+          {
+            "alias": "gemini-flash",
+            "provider": "gemini",
+            "region": null
+          },
+          {
+            "alias": "gpt-4o",
+            "provider": "openai",
+            "region": null
+          },
+          {
+            "alias": "gpt-4o-mini",
+            "provider": "openai",
+            "region": null
+          },
+          {
+            "alias": "haiku",
+            "provider": "anthropic",
+            "region": null
+          },
+          {
+            "alias": "llama-70b",
+            "provider": "groq",
+            "region": null
+          },
+          {
+            "alias": "llama-local",
+            "provider": "ollama",
+            "region": null
+          },
+          {
+            "alias": "mistral-small",
+            "provider": "mistral",
+            "region": null
+          },
+          {
+            "alias": "mock-echo",
+            "provider": "mock",
+            "region": null
+          },
+          {
+            "alias": "mock-echo-b",
+            "provider": "mock",
+            "region": null
+          },
+          {
+            "alias": "mock-eu",
+            "provider": "mock",
+            "region": "eu-west-1"
+          },
+          {
+            "alias": "mock-fail",
+            "provider": "mock",
+            "region": null
+          },
+          {
+            "alias": "mock-us",
+            "provider": "mock",
+            "region": "us-east-1"
+          },
+          {
+            "alias": "sonnet",
+            "provider": "anthropic",
+            "region": null
+          }
+        ]
+      }
+    },
+    {
+      "step": "PUT policy",
+      "request": {
+        "allowed_regions": [
+          "eu-west-1"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "tenant_id": "uc60p-sandbox",
+        "retention_days": {},
+        "legal_hold": false,
+        "allowed_regions": [
+          "eu-west-1"
+        ],
+        "allow_unknown_region": false,
+        "encrypt_logs": false
+      }
+    },
+    {
+      "step": "chat regional (pinned EU)",
+      "request": {
+        "model": "regional"
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-gw-01maf9jtfmtmc1gtcktdkypay1",
+        "object": "chat.completion",
+        "created": 1797957183,
+        "model": "regional",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Echo: residency sample",
+              "name": null,
+              "tool_calls": null,
+              "tool_call_id": null
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 4,
+          "completion_tokens": 6,
+          "total_tokens": 10
+        },
+        "gateway": {
+          "request_id": "req_01maf9jtfen4byrp69kjtxfb6z",
+          "alias": "mock-eu",
+          "provider": "mock",
+          "provider_model": "mock-eu",
+          "cost_usd": 0.0,
+          "cache_hit": false,
+          "fallback_used": false,
+          "attempts": 1,
+          "latency_ms": 5,
+          "pii_redactions": {},
+          "guardrail_flags": [],
+          "rag_sources": null,
+          "validation": null
+        }
+      }
+    },
+    {
+      "step": "log of that call",
+      "request": null,
+      "status": 200,
+      "response": {
+        "model_alias": "regional",
+        "provider": "mock",
+        "provider_model": "mock-eu",
+        "status": "success"
+      }
+    },
+    {
+      "step": "chat mock-us (denied)",
+      "request": {
+        "model": "mock-us"
+      },
+      "status": 403,
+      "response": {
+        "error": {
+          "message": "Model 'mock-us' is not allowed for this caller",
+          "type": "permission_error",
+          "code": "model_not_allowed",
+          "param": null,
+          "request_id": "req_01maf9jtfq2d3b4d3yb5bmwgmw"
+        }
+      }
+    },
+    {
+      "step": "admin log (ciphertext)",
+      "request": null,
+      "status": 200,
+      "response": {
+        "request_id": "req_01maf9jtg1yt2b13wzdgd7pzfk",
+        "client_request_id": null,
+        "created_at": "2026-12-22T16:33:04.005656Z",
+        "tenant_id": "uc60p-sandbox",
+        "application_id": "uc60p-app",
+        "api_key_id": "key_01maf9jtf6n007hamzsh02cvdr",
+        "user_id": null,
+        "model_alias": "mock-echo",
+        "provider": "mock",
+        "provider_model": "mock-echo",
+        "status": "success",
+        "http_status": 200,
+        "error_code": null,
+        "input_tokens": 6,
+        "output_tokens": 8,
+        "cost_usd": 0.0,
+        "latency_ms": 3,
+        "cache_hit": false,
+        "fallback_used": false,
+        "stream": false,
+        "attempts": [
+          {
+            "provider": "mock",
+            "model_id": "mock-echo",
+            "alias": "mock-echo",
+            "status": "success",
+            "error_code": null,
+            "latency_ms": 0,
+            "arm": null,
+            "retry": 0,
+            "backoff_ms": null
+          }
+        ],
+        "spans": [
+          {
+            "name": "rbac",
+            "start_ms": 0.008250000973930582,
+            "duration_ms": 0.0029999973776284605,
+            "attrs": {}
+          },
+          {
+            "name": "limits",
+            "start_ms": 0.013124998076818883,
+            "duration_ms": 0.05937500100117177,
+            "attrs": {}
+          },
+          {
+            "name": "rate_limit",
+            "start_ms": 0.07416600055876188,
+            "duration_ms": 1.355291999061592,
+            "attrs": {}
+          },
+          {
+            "name": "resolve",
+            "start_ms": 1.4331249985843897,
+            "duration_ms": 1.4420830011658836,
+            "attrs": {
+              "alias": "mock-echo"
+            }
+          },
+          {
+            "name": "validate",
+            "start_ms": 2.8831249983340967,
+            "duration_ms": 0.0038329999370034784,
+            "attrs": {}
+          },
+          {
+            "name": "budget",
+            "start_ms": 2.888332997827092,
+            "duration_ms": 0.0106250008684583,
+            "attrs": {}
+          },
+          {
+            "name": "guardrails_input",
+            "start_ms": 3.1620830013707746,
+            "duration_ms": 0.011124997399747372,
+            "attrs": {}
+          },
+          {
+            "name": "pii",
+            "start_ms": 3.1760409983689897,
+            "duration_ms": 0.017459002265240997,
+            "attrs": {
+              "mode": "redact"
+            }
+          },
+          {
+            "name": "guardrails_output",
+            "start_ms": 3.266249997977866,
+            "duration_ms": 0.018500002624932677,
+            "attrs": {}
+          }
+        ],
+        "pii_counts": {},
+        "guardrail_flags": [],
+        "prompt_preview": "gwe1.k1.3tTwPy_DJpInDe7QjBfnNWUHstdavfvFmfcOWGanJpl8JVHTUmBZxZBpVdErxFUUdkWv",
+        "response_preview": "gwe1.k1.R6eTJn_03A0FVPUMG3AQR5_G3aGYR0dldCKSIcxbPgetVOmDXX0Mv4fuxTzC6u-wbWPEFiL8Xj-0"
+      }
+    },
+    {
+      "step": "governance log decrypt=true",
+      "request": null,
+      "status": 200,
+      "response": {
+        "request_id": "req_01maf9jtg1yt2b13wzdgd7pzfk",
+        "client_request_id": null,
+        "created_at": "2026-12-22T16:33:04.005656Z",
+        "tenant_id": "uc60p-sandbox",
+        "application_id": "uc60p-app",
+        "api_key_id": "key_01maf9jtf6n007hamzsh02cvdr",
+        "user_id": null,
+        "model_alias": "mock-echo",
+        "provider": "mock",
+        "provider_model": "mock-echo",
+        "status": "success",
+        "http_status": 200,
+        "error_code": null,
+        "input_tokens": 6,
+        "output_tokens": 8,
+        "cost_usd": 0.0,
+        "latency_ms": 3,
+        "cache_hit": false,
+        "fallback_used": false,
+        "stream": false,
+        "attempts": [
+          {
+            "provider": "mock",
+            "model_id": "mock-echo",
+            "alias": "mock-echo",
+            "status": "success",
+            "error_code": null,
+            "latency_ms": 0,
+            "arm": null,
+            "retry": 0,
+            "backoff_ms": null
+          }
+        ],
+        "spans": [
+          {
+            "name": "rbac",
+            "start_ms": 0.008250000973930582,
+            "duration_ms": 0.0029999973776284605,
+            "attrs": {}
+          },
+          {
+            "name": "limits",
+            "start_ms": 0.013124998076818883,
+            "duration_ms": 0.05937500100117177,
+            "attrs": {}
+          },
+          {
+            "name": "rate_limit",
+            "start_ms": 0.07416600055876188,
+            "duration_ms": 1.355291999061592,
+            "attrs": {}
+          },
+          {
+            "name": "resolve",
+            "start_ms": 1.4331249985843897,
+            "duration_ms": 1.4420830011658836,
+            "attrs": {
+              "alias": "mock-echo"
+            }
+          },
+          {
+            "name": "validate",
+            "start_ms": 2.8831249983340967,
+            "duration_ms": 0.0038329999370034784,
+            "attrs": {}
+          },
+          {
+            "name": "budget",
+            "start_ms": 2.888332997827092,
+            "duration_ms": 0.0106250008684583,
+            "attrs": {}
+          },
+          {
+            "name": "guardrails_input",
+            "start_ms": 3.1620830013707746,
+            "duration_ms": 0.011124997399747372,
+            "attrs": {}
+          },
+          {
+            "name": "pii",
+            "start_ms": 3.1760409983689897,
+            "duration_ms": 0.017459002265240997,
+            "attrs": {
+              "mode": "redact"
+            }
+          },
+          {
+            "name": "guardrails_output",
+            "start_ms": 3.266249997977866,
+            "duration_ms": 0.018500002624932677,
+            "attrs": {}
+          }
+        ],
+        "pii_counts": {},
+        "guardrail_flags": [],
+        "prompt_preview": "highly sensitive sample",
+        "response_preview": "Echo: highly sensitive sample",
+        "encrypted": true
+      }
+    }
+  ]
+}

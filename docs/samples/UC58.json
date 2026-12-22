@@ -1,0 +1,310 @@
+{
+  "scenario": {
+    "id": "UC58",
+    "type": "Data Governance",
+    "subtype": "Retention",
+    "name": "Retention policies and scheduled purge",
+    "title": "UC58 \u00b7 Data Governance \u203a Retention \u203a Retention policies and scheduled purge",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.13,
+    "error": null,
+    "evidence": {
+      "purge": {
+        "dry_run_count": 5,
+        "real": {
+          "request_logs": 5,
+          "audit_events": 0,
+          "batch_jobs": 0,
+          "eval_runs": 0,
+          "rag_docs": 0
+        },
+        "legal_hold": "legal_hold"
+      }
+    },
+    "checks": [
+      {
+        "label": "retention policy stored",
+        "ok": true,
+        "actual": "200"
+      },
+      {
+        "label": "audit retention below the 30-day floor rejected",
+        "ok": true,
+        "actual": "400 invalid_request"
+      },
+      {
+        "label": "real purge today removes nothing (rows are fresh)",
+        "ok": true,
+        "actual": "200"
+      },
+      {
+        "label": "dry run reports >= 5 rows that would be purged",
+        "ok": true,
+        "actual": "5"
+      },
+      {
+        "label": "dry run deleted nothing (same count)",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "legal hold blocks the purge",
+        "ok": true,
+        "actual": "legal_hold"
+      },
+      {
+        "label": "real purge deletes the rows",
+        "ok": true,
+        "actual": "{'request_logs': 5, 'audit_events': 0, 'batch_jobs': 0, 'eval_runs': 0, 'rag_docs': 0}"
+      },
+      {
+        "label": "idempotent: second purge deletes 0",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "cache retention reported as TTL-bound, not silently ignored",
+        "ok": true,
+        "actual": ""
+      },
+      {
+        "label": "/cron/purge without secret refused",
+        "ok": true,
+        "actual": "401"
+      },
+      {
+        "label": "purges recorded in audit (allow and legal-hold deny)",
+        "ok": true,
+        "actual": "12"
+      }
+    ]
+  },
+  "http_samples": [
+    {
+      "step": "PUT policy",
+      "request": {
+        "retention_days": {
+          "request_logs": 30,
+          "cache": 1
+        }
+      },
+      "status": 200,
+      "response": {
+        "tenant_id": "uc58p-sandbox",
+        "retention_days": {
+          "request_logs": 30,
+          "cache": 1
+        },
+        "legal_hold": false,
+        "allowed_regions": [],
+        "allow_unknown_region": false,
+        "encrypt_logs": false
+      }
+    },
+    {
+      "step": "POST purge dry_run",
+      "request": {
+        "tenant_id": "uc58p-sandbox",
+        "dry_run": true,
+        "as_of": "2027-02-05T16:33:03.881443+00:00"
+      },
+      "status": 200,
+      "response": {
+        "dry_run": true,
+        "tenants": 1,
+        "results": [
+          {
+            "tenant_id": "uc58p-sandbox",
+            "dry_run": true,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 3,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {
+              "request_logs": "2027-01-06T16:33:03.881443+00:00"
+            },
+            "skipped": {
+              "cache": "response cache is a TTL-bound KV store keyed by content hash (not enumerable per tenant); entries expire on their own (default 300s)"
+            },
+            "ran_at": "2027-02-05T16:33:03.881443+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "POST purge",
+      "request": {
+        "tenant_id": "uc58p-sandbox",
+        "as_of": "2027-02-05T16:33:03.881443+00:00"
+      },
+      "status": 200,
+      "response": {
+        "dry_run": false,
+        "tenants": 1,
+        "results": [
+          {
+            "tenant_id": "uc58p-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 3,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {
+              "request_logs": "2027-01-06T16:33:03.881443+00:00"
+            },
+            "skipped": {
+              "cache": "response cache is a TTL-bound KV store keyed by content hash (not enumerable per tenant); entries expire on their own (default 300s)"
+            },
+            "ran_at": "2027-02-05T16:33:03.881443+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "POST purge again (idempotent)",
+      "request": {
+        "tenant_id": "uc58p-sandbox",
+        "as_of": "2027-02-05T16:33:03.881443+00:00"
+      },
+      "status": 200,
+      "response": {
+        "dry_run": false,
+        "tenants": 1,
+        "results": [
+          {
+            "tenant_id": "uc58p-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {
+              "request_logs": "2027-01-06T16:33:03.881443+00:00"
+            },
+            "skipped": {
+              "cache": "response cache is a TTL-bound KV store keyed by content hash (not enumerable per tenant); entries expire on their own (default 300s)"
+            },
+            "ran_at": "2027-02-05T16:33:03.881443+00:00"
+          }
+        ]
+      }
+    },
+    {
+      "step": "GET /cron/purge no secret",
+      "request": null,
+      "status": 401,
+      "response": {
+        "error": {
+          "message": "invalid cron credentials",
+          "type": "authentication_error",
+          "code": "invalid_token",
+          "param": null,
+          "request_id": "req_01maf9jtcsqwkc362e7tyje1r4"
+        }
+      }
+    },
+    {
+      "step": "GET /cron/purge Bearer",
+      "request": null,
+      "status": 200,
+      "response": {
+        "dry_run": false,
+        "tenants": 5,
+        "results": [
+          {
+            "tenant_id": "uc58-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {},
+            "skipped": {},
+            "ran_at": "2026-12-22T16:33:03.898698+00:00"
+          },
+          {
+            "tenant_id": "uc58p-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {
+              "request_logs": "2026-11-22T16:33:03.899656+00:00"
+            },
+            "skipped": {
+              "cache": "response cache is a TTL-bound KV store keyed by content hash (not enumerable per tenant); entries expire on their own (default 300s)"
+            },
+            "ran_at": "2026-12-22T16:33:03.899656+00:00"
+          },
+          {
+            "tenant_id": "uc59-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {},
+            "skipped": {},
+            "ran_at": "2026-12-22T16:33:03.900809+00:00"
+          },
+          {
+            "tenant_id": "uc60-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {},
+            "skipped": {},
+            "ran_at": "2026-12-22T16:33:03.901678+00:00"
+          },
+          {
+            "tenant_id": "uc60p-sandbox",
+            "dry_run": false,
+            "legal_hold": false,
+            "counts": {
+              "request_logs": 0,
+              "audit_events": 0,
+              "batch_jobs": 0,
+              "eval_runs": 0,
+              "rag_docs": 0
+            },
+            "cutoffs": {},
+            "skipped": {},
+            "ran_at": "2026-12-22T16:33:03.902693+00:00"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrll}
+\toprule
+Case & Status & Expected & Pass \\
+\midrule
+no credentials & 401 & 401 & yes \\
+garbage api key & 401 & 401 & yes \\
+random bearer & 401 & 401 & yes \\
+key with extra char & 401 & 401 & yes \\
+key truncated & 401 & 401 & yes \\
+key lower-cased & 401 & 401 & yes \\
+key without Bearer in Authorization & 401 & 401 & yes \\
+ambiguous credentials & 401 & 401 & yes \\
+sql-ish api key & 401 & 401 & yes \\
+revoked key & 401 & 401 & yes \\
+old secret after rotation & 401 & 401 & yes \\
+control: valid admin JWT accepted & 200 & 200 & yes \\
+jwt alg=none & 401 & 401 & yes \\
+jwt wrong secret & 401 & 401 & yes \\
+jwt expired & 401 & 401 & yes \\
+jwt wrong audience & 401 & 401 & yes \\
+jwt wrong issuer & 401 & 401 & yes \\
+jwt missing tenant\_id & 401 & 401 & yes \\
+jwt RS256 header, HS key (alg confusion) & 401 & 401 & yes \\
+jwt payload tampered (signature stale) & 401 & 401 & yes \\
+jwt truncated signature & 401 & 401 & yes \\
+login wrong password & 401 & 401 & yes \\
+login unknown user & 401 & 401 & yes \\
+login sql-ish user & 401 & 401 & yes \\
+tenant key calls admin route & 403 & 401/403 & yes \\
+viewer key invokes chat & 403 & 403 & yes \\
+model outside application allow-list & 403 & 403 & yes \\
+disabled application key & 403 & 401/403 & yes \\
+tenant key with X-Gateway-Tenant spoof lists foreign keys & 403 & 400/403/404 & yes \\
+invalid JSON body & 400 & 400/422 & yes \\
+missing messages & 400 & 400/422 & yes \\
+oversized body & 413 & 400/413/422 & yes \\
+suspended tenant & 403 & 401/403 & yes \\
+control: valid key works after reactivation & 200 & 200 & yes \\
+\bottomrule
+\end{tabular}
+\caption{Authentication/authorization negative suite: 34/34 passed.}
+\label{tab:e10-auth}
+\end{table}

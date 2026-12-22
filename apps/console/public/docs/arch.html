@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Gateway – Architecture</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 50V30a15 15 0 0 1 30 0v20'/%3E%3Cpath d='M9 40h38M39 32l8 8-8 8' stroke-width='4.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  .site-footer{max-width:1180px;margin:32px auto 0;padding:16px 24px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+  .site-footer a{color:var(--muted);text-decoration:none;margin-right:14px}.site-footer a:hover{text-decoration:underline}
+</style>
+<style>
+  :root{
+    --bg:#0f172a; --panel:#111c33; --line:#2b3a5c; --text:#e6edf8; --muted:#93a4c3;
+    --blue:#3b82f6; --green:#22c55e; --amber:#f59e0b; --violet:#8b5cf6; --rose:#f43f5e; --cyan:#06b6d4; --slate:#64748b;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f4f6fb; --panel:#ffffff; --line:#cdd6e8; --text:#0f172a; --muted:#52627f;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:28px 32px 8px}
+  h1{margin:0 0 4px;font-size:26px}
+  .sub{color:var(--muted);max-width:980px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 32px 0;color:var(--muted);font-size:12px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  main{padding:18px 32px 48px;max-width:1280px;margin:0 auto}
+  .layer{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;position:relative}
+  .layer>h2{margin:0 0 10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .layer>h2 .tag{margin-left:auto;font-weight:500;letter-spacing:0;text-transform:none}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .box{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-left:4px solid var(--c,var(--blue));border-radius:10px;padding:9px 11px;background:color-mix(in srgb,var(--c,var(--blue)) 7%,var(--panel))}
+  .box b{display:block;font-size:13px}
+  .box small{color:var(--muted);display:block;margin-top:2px;font-size:11.5px}
+  .box code{font-size:11px;color:var(--muted)}
+  .new{--c:var(--amber);border-style:dashed;border-left-style:solid}
+  .badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:999px;background:var(--amber);color:#1a1200;margin-left:6px;vertical-align:1px;font-weight:700}
+  .arrow{text-align:center;color:var(--muted);font-size:20px;line-height:1.1;margin:5px 0}
+  .arrow small{display:block;font-size:11px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  ol.pipe{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  ol.pipe li{counter-increment:s;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 40px;position:relative;background:var(--panel)}
+  ol.pipe li::before{content:counter(s);position:absolute;left:10px;top:8px;width:21px;height:21px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.pipe li.n::before{background:var(--amber);color:#1a1200}
+  ol.pipe li b{display:block;font-size:13px}
+  ol.pipe li small{color:var(--muted);font-size:11.5px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  td,th{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;border-top:0}
+  .note{color:var(--muted);font-size:12px;margin-top:10px}
+  h3{margin:26px 0 8px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>LLM Gateway – Architecture</h1>
+  <div class="sub">One policy-driven, OpenAI-compatible API between your apps and many LLM providers: authentication, authorization, guardrails and PII redaction, routing with fallback, caching, limits, billing and observability. Python/FastAPI backend, TypeScript admin console, deployable to Vercel or Docker.</div>
+</header>
+<div class="legend">
+  <span><i class="dot" style="background:var(--blue)"></i>Built and tested (first wave, UC01–UC21)</span>
+  <span><i class="dot" style="background:var(--amber)"></i>Added in the second build wave (UC22–UC70); now built, scenario-tested against the mock provider</span>
+  <span><i class="dot" style="background:var(--green)"></i>Storage / state</span>
+  <span><i class="dot" style="background:var(--violet)"></i>Providers</span>
+</div>
+
+<main>
+
+<section class="layer">
+  <h2>1 · Clients</h2>
+  <div class="row">
+    <div class="box"><b>Web / mobile / enterprise apps</b><small>OpenAI-style HTTP, API key</small></div>
+    <div class="box"><b>OpenAI SDK / LangChain</b><small>swap <code>base_url</code> only</small></div>
+    <div class="box new"><b>Anthropic SDK / Claude agents</b><span class="badge">ADDED</span><small><code>/v1/messages</code></small></div>
+    <div class="box new"><b>MCP clients</b><span class="badge">ADDED</span><small><code>/mcp</code> JSON-RPC over HTTP</small></div>
+    <div class="box"><b>Admin console (Next.js)</b><small>BFF proxy, JWT in httpOnly cookie</small></div>
+  </div>
+</section>
+<div class="arrow">▼<small>HTTPS · X-API-Key or Bearer (sk-gw-… API key, gateway JWT, OIDC token)</small></div>
+
+<section class="layer">
+  <h2>2 · Hosting <span class="tag">two Vercel projects, or Docker / Kubernetes</span></h2>
+  <div class="row">
+    <div class="box" style="--c:var(--slate)"><b>llm-gateway-api</b><small>Vercel Python function (ASGI), <code>maxDuration</code> 60s, stateless</small></div>
+    <div class="box" style="--c:var(--slate)"><b>llm-gateway-console</b><small>Vercel Next.js app, server-side proxy to the API</small></div>
+    <div class="box" style="--c:var(--slate)"><b>Docker / K8s</b><small>non-root image, compose with Postgres + Redis profiles; K8s manifests are stubs</small></div>
+  </div>
+</section>
+<div class="arrow">▼</div>
+
+<section class="layer">
+  <h2>3 · Gateway edge (FastAPI app)</h2>
+  <div class="row">
+    <div class="box"><b>Request-ID middleware</b><small>server-side ids, client id kept separately</small></div>
+    <div class="box"><b>Body-size limit</b><small>413 in the error envelope</small></div>
+    <div class="box"><b>CORS · error envelope</b><small>uniform <code>{error:{message,type,code}}</code></small></div>
+    <div class="box"><b>Authentication</b><small>API key (HMAC-SHA256 hash + pepper), HS256 JWT, OIDC/JWKS; tenant comes from the credential</small></div>
+    <div class="box"><b>Lazy app state</b><small>no import-time DB; shared httpx client</small></div>
+  </div>
+</section>
+<div class="arrow">▼</div>
+
+<section class="layer">
+  <h2>4 · API surface</h2>
+  <div class="row">
+    <div class="box"><b>Data plane</b><small><code>/v1/chat/completions</code> · <code>/v1/models</code> · <code>/v1/gateway/chat</code> · <code>/chat</code></small></div>
+    <div class="box"><b>Auth</b><small><code>/auth/token</code> (rate-limited) · <code>/auth/me</code></small></div>
+    <div class="box"><b>Admin</b><small><code>/admin/*</code>: tenants, apps, keys, models, routes, providers, policies, guardrails, templates, logs, usage, audit</small></div>
+    <div class="box new"><b>Compat + bulk</b><span class="badge">ADDED</span><small><code>/v1/messages</code> · <code>/v1/embeddings</code> · <code>/v1/batch/*</code></small></div>
+    <div class="box new"><b>Tool gateway</b><span class="badge">ADDED</span><small><code>/v1/tools</code> · invoke · approvals · <code>/mcp</code></small></div>
+    <div class="box new"><b>RAG</b><span class="badge">ADDED</span><small><code>/v1/rag/collections</code> · documents · search</small></div>
+    <div class="box new"><b>Limits &amp; safety</b><span class="badge">ADDED</span><small><code>/admin/limits/*</code> · <code>/v1/runs/{id}</code></small></div>
+    <div class="box new"><b>Governance &amp; config</b><span class="badge">ADDED</span><small><code>/admin/governance/*</code> · <code>/admin/config/*</code> (versions, bundles, drafts)</small></div>
+    <div class="box new"><b>Secrets &amp; BYOK</b><span class="badge">ADDED</span><small><code>/admin/secrets/*</code> · <code>/admin/byok/keys</code></small></div>
+    <div class="box new"><b>Billing &amp; analytics</b><span class="badge">ADDED</span><small><code>/admin/billing/*</code> · <code>/admin/alerts/*</code> · <code>/metrics</code></small></div>
+    <div class="box new"><b>Evals</b><span class="badge">ADDED</span><small><code>/admin/evals/*</code> · <code>/v1/feedback</code></small></div>
+    <div class="box new"><b>HA &amp; DR</b><span class="badge">ADDED</span><small><code>/ready</code> · <code>/admin/ha/*</code> · backup / restore</small></div>
+    <div class="box"><b>Health</b><small><code>/health</code> · <code>/ready</code> · <code>/version</code> · <code>/cron/purge</code> · <code>/cron/alerts</code></small></div>
+  </div>
+  <div class="note">New routers load through <code>routers/extras.py</code> and run on the same pipeline, so guardrails, PII redaction, budgets and logging apply to them too.</div>
+</section>
+<div class="arrow">▼</div>
+
+<section class="layer">
+  <h2>5 · Chat pipeline <span class="tag">order of checks for every model call</span></h2>
+  <ol class="pipe">
+    <li class="n"><b>Limits &amp; safety gate</b><small>kill switch → consumer breaker → run breaker → loop guard → call quotas → TPM → concurrency</small></li>
+    <li><b>RBAC</b><small><code>chat:invoke</code> permission</small></li>
+    <li><b>Rate limits</b><small>key, tenant and policy RPM; <code>X-RateLimit-*</code></small></li>
+    <li><b>Prompt template</b><small>versioned, <code>{{variables}}</code></small></li>
+    <li><b>Resolve alias</b><small>route or model plus fallbacks; 404 if unknown</small></li>
+    <li><b>Policy (ABAC)</b><small>deny wins, limits take the minimum, locked rows, app allow-list, private-only tenants</small></li>
+    <li><b>Capability &amp; context</b><small>tools, vision, JSON mode, token estimate</small></li>
+    <li><b>Budgets</b><small>tenant / app / alias daily tokens and cost</small></li>
+    <li class="n"><b>Residency filter</b><small>drops models outside the tenant's allowed regions (fail closed)</small></li>
+    <li><b>Input guardrails</b><small>size, blocked terms, prompt-injection heuristics</small></li>
+    <li class="n"><b>Moderation</b><small>local categories or external hook</small></li>
+    <li><b>PII redaction</b><small>before cache key, provider call and every log write</small></li>
+    <li class="n"><b>RAG context</b><small>retrieve, redact, inject with citations</small></li>
+    <li><b>Cache lookup</b><small>per tenant, on the redacted request</small></li>
+    <li><b>Router invoke</b><small>circuit breaker, same-provider retry with backoff, fallback, deadline</small></li>
+    <li class="n"><b>Output validation</b><small>JSON Schema check with auto-repair re-asks</small></li>
+    <li><b>Output guardrails</b><small>blocked terms, output PII redaction, restore mode</small></li>
+    <li><b>Account &amp; log</b><small>cost, budgets, request log (optionally encrypted), audit; headers returned</small></li>
+  </ol>
+  <div class="note">Streaming runs the same checks first, then relays chunks through a hold buffer so PII split across chunks never leaks. Tool calls from the model pass through; the chat path never executes them.</div>
+</section>
+<div class="arrow">▼</div>
+
+<div class="cols">
+  <section class="layer">
+    <h2>6 · Routing &amp; resilience</h2>
+    <div class="row">
+      <div class="box"><b>Model registry</b><small>aliases, capabilities, pricing, 30s cache</small></div>
+      <div class="box"><b>Strategies</b><small>priority · cheapest</small></div>
+      <div class="box new"><b>More strategies</b><span class="badge">ADDED</span><small>weighted A/B · canary · latency · round-robin</small></div>
+      <div class="box"><b>Provider circuit breaker</b><small>5 failures/60s opens for 30s, one half-open probe</small></div>
+      <div class="box new"><b>Retry</b><span class="badge">ADDED</span><small>same provider, exponential backoff + jitter, honours Retry-After</small></div>
+      <div class="box"><b>Fallback</b><small>only before the first byte; 401/403 skips to next</small></div>
+      <div class="box"><b>Mock substitution</b><small>demo works with no keys</small></div>
+    </div>
+  </section>
+  <section class="layer">
+    <h2>7 · LLM providers <span class="tag">raw httpx adapters, no vendor SDKs</span></h2>
+    <div class="row">
+      <div class="box" style="--c:var(--violet)"><b>OpenAI</b></div>
+      <div class="box" style="--c:var(--violet)"><b>Anthropic</b></div>
+      <div class="box" style="--c:var(--violet)"><b>Gemini</b></div>
+      <div class="box" style="--c:var(--violet)"><b>Mistral · Groq · Together · Ollama</b><small>OpenAI-compatible</small></div>
+      <div class="box new" style="--c:var(--amber)"><b>AWS Bedrock</b><span class="badge">ADDED</span><small>SigV4, Converse</small></div>
+      <div class="box new" style="--c:var(--amber)"><b>Azure OpenAI</b><span class="badge">ADDED</span><small>deployment URLs, chat + embeddings</small></div>
+      <div class="box" style="--c:var(--violet)"><b>Mock</b><small>echo, fail, slow, tool call</small></div>
+    </div>
+  </section>
+</div>
+
+<div class="arrow">▼ ▲</div>
+
+<div class="cols">
+  <section class="layer">
+    <h2>8 · State</h2>
+    <div class="row">
+      <div class="box" style="--c:var(--green)"><b>SQL store</b><small>SQLite locally and in tests; Neon Postgres in production (pooled, NullPool)</small></div>
+      <div class="box" style="--c:var(--green)"><b>KV store</b><small>in-memory, or Upstash REST on Vercel: rate windows, breakers, cache, budgets, run state</small></div>
+    </div>
+    <table style="margin-top:10px">
+      <tr><th>Data</th><th>Where</th></tr>
+      <tr><td>Tenants, apps, API-key hashes, roles</td><td>SQL</td></tr>
+      <tr><td>Models, routes, model policies (with locks), guardrail policies, prompt templates</td><td>SQL</td></tr>
+      <tr><td>Request logs, audit events, usage aggregates</td><td>SQL</td></tr>
+      <tr><td>RAG collections and chunks, tool registry, batch jobs, limit policies <span class="badge">ADDED</span></td><td>SQL</td></tr>
+      <tr><td>Config versions, drafts, governance policies, alert rules and history, eval datasets/runs, cost tags, reconciliations, BYOK keys (sealed) <span class="badge">ADDED</span></td><td>SQL</td></tr>
+      <tr><td>Counters, windows, breaker state, response cache, run and loop state</td><td>KV</td></tr>
+    </table>
+  </section>
+  <section class="layer">
+    <h2>9 · Observability &amp; governance</h2>
+    <div class="row">
+      <div class="box"><b>Structured JSON logs</b><small>method, path, status, duration; never headers or bodies</small></div>
+      <div class="box"><b>Request logs + trace</b><small>spans, provider attempts, PII counts, flags</small></div>
+      <div class="box"><b>Audit trail</b><small>every admin change and every denial</small></div>
+      <div class="box"><b>Usage &amp; cost</b><small>by day, model, provider, app, key</small></div>
+      <div class="box new"><b>Prometheus metrics</b><span class="badge">ADDED</span><small><code>/metrics</code>, token or platform admin</small></div>
+      <div class="box new"><b>Alert rules</b><span class="badge">ADDED</span><small>threshold rules, cooldown, cron sweep</small></div>
+      <div class="box new"><b>Cost analytics</b><span class="badge">ADDED</span><small>showback, reconciliation, trends and forecast</small></div>
+      <div class="box new"><b>Data governance</b><span class="badge">ADDED</span><small>retention purge, erasure, offboarding export, log encryption</small></div>
+      <div class="box new"><b>Backup / DR &amp; failover</b><span class="badge">ADDED</span><small>checksummed backups, restore, deep readiness, failover drill</small></div>
+      <div class="box new"><b>OTLP export</b><span class="badge">ADDED</span><small>OpenTelemetry-compatible traces</small></div>
+    </div>
+  </section>
+</div>
+
+<h3>Security properties</h3>
+<table>
+  <tr><th>Property</th><th>How</th></tr>
+  <tr><td>Tenant comes from the credential</td><td>Never from the request body; platform admins may impersonate with <code>X-Gateway-Tenant</code>, audited</td></tr>
+  <tr><td>Keys stored as hashes</td><td>HMAC-SHA256 with a pepper; the secret is shown once, on create or rotate</td></tr>
+  <tr><td>PII never reaches providers, cache or logs</td><td>Redaction runs before the cache key, provider call and every log write</td></tr>
+  <tr><td>Production refuses weak secrets</td><td>Dev fallback secrets only in development, local or test environments, never on Vercel</td></tr>
+  <tr><td>Secrets are references or sealed</td><td><code>env:</code>/<code>file:</code>/<code>vault:</code>/<code>awssm:</code> references; tenant provider keys encrypted at rest (AES-GCM keyring, master key <code>GATEWAY_MASTER_KEY</code>); never returned by any API <span class="badge">ADDED</span></td></tr>
+  <tr><td>Tools are never run by the chat path</td><td>The separate tool gateway needs its own permission, allow-list, SSRF guard and, for writes, human approval <span class="badge">ADDED</span></td></tr>
+</table>
+
+<div class="note" style="margin-top:18px">Amber items were added in the second build wave and are now built. All 70 use cases (UC01–UC70) have runnable scenarios against the mock provider; real provider adapters (including Bedrock and Azure) have only been tested with fakes, and Postgres paths are untested. See the README for honest limitations.</div>
+</main>
+<footer class="site-footer"><span>&copy; 2026 LLM Gateway &middot; Built by Srini</span><nav aria-label="Documentation"><a href="arch.html">Architecture</a><a href="/use-cases" target="_top">Use cases</a><a href="guide.html">Guide &amp; FAQ</a><a href="guide.html#reference">API docs</a></nav></footer>
+</body>
+</html>

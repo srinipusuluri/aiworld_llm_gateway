@@ -1,0 +1,114 @@
+{
+  "id": "UC63",
+  "type": "Configuration & Change Management",
+  "subtype": "Rollout",
+  "name": "Draft, publish and staged activation",
+  "title": "UC63 \u00b7 Configuration & Change Management \u203a Rollout \u203a Draft, publish and staged activation",
+  "passed": true,
+  "skipped": null,
+  "seconds": 0.11,
+  "error": null,
+  "evidence": {
+    "staged": {
+      "status": "staged",
+      "rollout": {
+        "mode": "staged",
+        "apps": [
+          "uc63-beta-0d3740"
+        ],
+        "percent": null
+      }
+    },
+    "promote": {
+      "id": "cfv_01maf9sm5qcw0z88f80rqw4y1x",
+      "tenant_id": "uc63-sandbox",
+      "kind": "policy",
+      "resource_id": "pol_01maf9sm50pe2s2zg3ttmrnz7b",
+      "version": 1,
+      "action": "promote",
+      "content_hash": "418434155bba19ae0737e9373ab8d7acaf5a33c9cf83ad36b495fc36b3b3fd28",
+      "diff": [
+        {
+          "op": "create",
+          "path": "/",
+          "value": {
+            "id": "pol_01maf9sm50pe2s2zg3ttmrnz7b",
+            "tenant_id": "uc63-sandbox",
+            "application_id": null,
+            "model_alias": "mock-echo",
+            "allowed": true,
+            "max_tokens": 64,
+            "daily_token_budget": null,
+            "daily_cost_budget_usd": null,
+            "rpm_limit": null,
+            "locked": false
+          },
+          "text": "+ resource created"
+        }
+      ],
+      "actor": "apikey:key_01maf9sm4rb5ef19xxqyxv5mk0",
+      "reason": "cap tokens",
+      "source_version": null,
+      "created_at": "2026-12-22T16:36:46.903786+00:00",
+      "content": {
+        "id": "pol_01maf9sm50pe2s2zg3ttmrnz7b",
+        "tenant_id": "uc63-sandbox",
+        "application_id": null,
+        "model_alias": "mock-echo",
+        "allowed": true,
+        "max_tokens": 64,
+        "daily_token_budget": null,
+        "daily_cost_budget_usd": null,
+        "rpm_limit": null,
+        "locked": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "label": "developer can create a draft",
+      "ok": true,
+      "actual": "201"
+    },
+    {
+      "label": "developer cannot publish (RBAC 403)",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "staged to the named app only",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "beta app sees max_tokens=64, other app does not",
+      "ok": true,
+      "actual": "(64, None)"
+    },
+    {
+      "label": "promote activates for everyone and records a version",
+      "ok": true,
+      "actual": "200"
+    },
+    {
+      "label": "future schedule is not active yet",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "due schedule applies lazily at read time (no background job)",
+      "ok": true,
+      "actual": "9"
+    },
+    {
+      "label": "aborted rollout never activates",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "locked platform policy cannot be drafted by tenant admin",
+      "ok": true,
+      "actual": "403 permission_denied"
+    }
+  ]
+}

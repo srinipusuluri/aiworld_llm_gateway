@@ -1,0 +1,66 @@
+{
+  "base_url": "http://127.0.0.1:8911 (local temp DB + demo/fake_upstream.py; no real provider/secret store)",
+  "result": {
+    "id": "UC57",
+    "type": "Core LLM Access",
+    "subtype": "Provider coverage",
+    "name": "Azure OpenAI deployment adapter",
+    "title": "UC57 \u00b7 Core LLM Access \u203a Provider coverage \u203a Azure OpenAI deployment adapter",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.06,
+    "error": null,
+    "evidence": {
+      "azure_provider": [
+        {
+          "name": "azure_openai",
+          "configured": true,
+          "enabled": true,
+          "base_url": null,
+          "circuit": {
+            "state": "closed",
+            "failures": 0,
+            "open_until": null
+          }
+        }
+      ]
+    },
+    "checks": [
+      {
+        "label": "azure-gpt-4o / azure-embed seeded",
+        "ok": true,
+        "actual": "['azure-embed', 'azure-gpt-4o']"
+      },
+      {
+        "label": "azure_openai listed as a provider",
+        "ok": true,
+        "actual": "[{'name': 'azure_openai', 'configured': True, 'enabled': True, 'base_url': None, 'circuit': {'state': 'closed', 'failures': 0, 'open_until': None}}]"
+      },
+      {
+        "label": "chat via deployment 'gpt-4o'",
+        "ok": true,
+        "actual": "azure deployment=gpt-4o api-version=2024-10-21 served-by-key-ending-AZ01"
+      },
+      {
+        "label": "usage mapped from Azure response",
+        "ok": true,
+        "actual": "{'prompt_tokens': 5, 'completion_tokens': 7, 'total_tokens': 12}"
+      },
+      {
+        "label": "SSE stream relayed",
+        "ok": true,
+        "actual": "azure deployment=gpt-4o api-version=2024-10-21 served-by-key-ending-AZ01 "
+      },
+      {
+        "label": "embeddings via Azure deployment",
+        "ok": true,
+        "actual": "200"
+      },
+      {
+        "label": "no Azure key in any response",
+        "ok": true,
+        "actual": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# Keeps at least 2 pods serving during voluntary disruptions (node drains, cluster upgrades).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: llm-gateway
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels: { app: llm-gateway }

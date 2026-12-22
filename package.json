@@ -1,0 +1,9 @@
+{
+  "name": "llm-gateway",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/console", "packages/*"],
+  "scripts": {
+    "console": "npm --workspace apps/console run dev"
+  }
+}

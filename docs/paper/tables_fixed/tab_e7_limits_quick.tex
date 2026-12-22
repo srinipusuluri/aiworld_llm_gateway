@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrrl}
+\toprule
+Check & Trials & Violations & Violation rate (Wilson 95\%) \\
+\midrule
+call\_quota\_exact & 2 & 0 & 0.000 [0.000, 0.658] \\
+call\_quota\_remaining\_header\_exact & 1 & 0 & 0.000 [0.000, 0.793] \\
+tpm\_actual\_tokens\_within\_cap & 2 & 0 & 0.000 [0.000, 0.658] \\
+tpm\_burst\_estimate\_within\_cap & 1 & 0 & 0.000 [0.000, 0.793] \\
+concurrency\_cap\_exceeded & 3 & 0 & 0.000 [0.000, 0.561] \\
+lease\_leak & 3 & 0 & 0.000 [0.000, 0.561] \\
+run\_trip\_exact\_at\_cap\_plus\_1 & 8 & 0 & 0.000 [0.000, 0.324] \\
+run\_trip\_terminal & 8 & 0 & 0.000 [0.000, 0.324] \\
+loop\_duplicate\_detect\_exact & 3 & 0 & 0.000 [0.000, 0.561] \\
+loop\_false\_positives\_unique & 20 & 0 & 0.000 [0.000, 0.161] \\
+loop\_tool\_repeat\_threshold & 6 & 0 & 0.000 [0.000, 0.390] \\
+kill\_switch\_stale\_admits & 3 & 0 & 0.000 [0.000, 0.561] \\
+rate\_limit\_header\_consistency & 1 & 0 & 0.000 [0.000, 0.793] \\
+\bottomrule
+\end{tabular}
+\caption{Limits and safety controls: violations per check (0 expected).}
+\label{tab:e7-limits}
+\end{table}

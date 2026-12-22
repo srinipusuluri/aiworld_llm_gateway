@@ -1,0 +1,312 @@
+{
+ "experiment": "E12",
+ "title": "Engineering metrics",
+ "mode": "quick",
+ "preliminary": true,
+ "environment": {
+  "timestamp_utc": "2026-12-22T16:49:11+00:00",
+  "mode": "quick",
+  "cpu_model": "Apple M4",
+  "cpu_cores_logical": 10,
+  "ram_gb": 16.0,
+  "os": "Darwin 25.6.0 (arm64)",
+  "python_bench": "3.12.11",
+  "bench_packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "pandas": "3.1.2",
+   "matplotlib": "3.11.2",
+   "httpx": "0.29.0",
+   "python": "3.12.11"
+  },
+  "gateway_packages": {
+   "fastapi": "0.168.4",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "pydantic": "2.14.4",
+   "httpx": "0.29.0",
+   "sqlalchemy": "2.1.10",
+   "aiosqlite": "0.22.1",
+   "python": "3.12.11"
+  },
+  "gateway_code_sha256": "f6db4ec4eac07813cfba509c2b762ee5442dcece20029dd15486061f6ca43918",
+  "loadavg_at_start": [
+   1.5205078125,
+   2.154296875,
+   2.68115234375
+  ],
+  "experiment_started_utc": "2026-12-22T16:53:37Z"
+ },
+ "elapsed_s": 2.1,
+ "params": {
+  "coverage": false
+ },
+ "gateway_loc_by_package": {
+  "analytics": {
+   "files": 6,
+   "code": 627,
+   "comment": 30,
+   "blank": 103
+  },
+  "auth": {
+   "files": 5,
+   "code": 291,
+   "comment": 16,
+   "blank": 65
+  },
+  "authz": {
+   "files": 5,
+   "code": 244,
+   "comment": 16,
+   "blank": 46
+  },
+  "billing": {
+   "files": 3,
+   "code": 91,
+   "comment": 8,
+   "blank": 18
+  },
+  "config_mgmt": {
+   "files": 5,
+   "code": 649,
+   "comment": 24,
+   "blank": 91
+  },
+  "contracts": {
+   "files": 9,
+   "code": 802,
+   "comment": 59,
+   "blank": 246
+  },
+  "core": {
+   "files": 7,
+   "code": 1070,
+   "comment": 83,
+   "blank": 156
+  },
+  "evals": {
+   "files": 8,
+   "code": 1097,
+   "comment": 51,
+   "blank": 206
+  },
+  "governance": {
+   "files": 5,
+   "code": 385,
+   "comment": 28,
+   "blank": 77
+  },
+  "guardrails": {
+   "files": 7,
+   "code": 566,
+   "comment": 37,
+   "blank": 118
+  },
+  "ha": {
+   "files": 5,
+   "code": 691,
+   "comment": 71,
+   "blank": 133
+  },
+  "integrations": {
+   "files": 3,
+   "code": 187,
+   "comment": 37,
+   "blank": 43
+  },
+  "limits": {
+   "files": 4,
+   "code": 943,
+   "comment": 48,
+   "blank": 109
+  },
+  "prompts": {
+   "files": 2,
+   "code": 41,
+   "comment": 6,
+   "blank": 12
+  },
+  "providers": {
+   "files": 14,
+   "code": 1957,
+   "comment": 90,
+   "blank": 322
+  },
+  "resilience": {
+   "files": 5,
+   "code": 181,
+   "comment": 20,
+   "blank": 42
+  },
+  "routers": {
+   "files": 28,
+   "code": 3989,
+   "comment": 184,
+   "blank": 855
+  },
+  "routing": {
+   "files": 4,
+   "code": 449,
+   "comment": 26,
+   "blank": 55
+  },
+  "secrets": {
+   "files": 2,
+   "code": 300,
+   "comment": 25,
+   "blank": 53
+  },
+  "security": {
+   "files": 3,
+   "code": 170,
+   "comment": 31,
+   "blank": 59
+  },
+  "storage": {
+   "files": 27,
+   "code": 3215,
+   "comment": 155,
+   "blank": 574
+  },
+  "tools": {
+   "files": 5,
+   "code": 720,
+   "comment": 19,
+   "blank": 84
+  },
+  "validation": {
+   "files": 4,
+   "code": 301,
+   "comment": 25,
+   "blank": 47
+  },
+  "(top-level modules)": {
+   "files": 5,
+   "code": 731,
+   "comment": 52,
+   "blank": 160
+  }
+ },
+ "gateway_loc_total": {
+  "files": 171,
+  "code": 19697,
+  "comment": 1141,
+  "blank": 3674
+ },
+ "tests_loc": {
+  "contract": {
+   "files": 2,
+   "code": 47,
+   "comment": 1,
+   "blank": 13
+  },
+  "integration": {
+   "files": 26,
+   "code": 5321,
+   "comment": 162,
+   "blank": 1040
+  },
+  "security": {
+   "files": 5,
+   "code": 976,
+   "comment": 33,
+   "blank": 259
+  },
+  "unit": {
+   "files": 28,
+   "code": 3561,
+   "comment": 47,
+   "blank": 909
+  }
+ },
+ "tests_loc_total": {
+  "files": 63,
+  "code": 9962,
+  "comment": 243,
+  "blank": 2238
+ },
+ "typescript_loc": {
+  "console (apps/console/src)": {
+   "files": 47,
+   "code": 3772,
+   "comment": 37,
+   "blank": 222
+  },
+  "packages/sdk-ts": {
+   "files": 5,
+   "code": 260,
+   "comment": 2,
+   "blank": 16
+  },
+  "packages/mcp-server": {
+   "files": 3,
+   "code": 136,
+   "comment": 1,
+   "blank": 14
+  }
+ },
+ "test_counts": {
+  "by_suite": {
+   "contract": 5,
+   "integration": 387,
+   "security": 238,
+   "unit": 419
+  },
+  "total": 1049,
+  "collect_returncode": 0,
+  "collect_tail": [
+   "",
+   "1049 tests collected in 0.54s"
+  ]
+ },
+ "endpoints": {
+  "source": "regenerated",
+  "paths": 137,
+  "operations": 179,
+  "by_group": {
+   "admin/evals": 32,
+   "admin/limits": 15,
+   "admin/config": 14,
+   "admin/tools": 10,
+   "admin/billing": 9,
+   "admin/governance": 8,
+   "admin/tenants": 8,
+   "admin/alerts": 7,
+   "v1/rag": 7,
+   "admin/byok": 6,
+   "v1/tools": 6,
+   "admin/api-keys": 5,
+   "admin/ha": 5,
+   "admin/policies": 5,
+   "admin/models": 4,
+   "admin/routes": 4,
+   "v1/batch": 4,
+   "admin/prompt-templates": 3,
+   "admin/secrets": 3,
+   "admin/logs": 2,
+   "auth": 2,
+   "cron": 2,
+   "v1/messages": 2,
+   "admin/applications": 1,
+   "admin/audit": 1,
+   "admin/guardrails": 1,
+   "admin/providers": 1,
+   "admin/usage": 1,
+   "chat": 1,
+   "health": 1,
+   "mcp": 1,
+   "ready": 1,
+   "v1/chat": 1,
+   "v1/embeddings": 1,
+   "v1/feedback": 1,
+   "v1/gateway": 1,
+   "v1/models": 1,
+   "v1/runs": 1,
+   "version": 1
+  },
+  "committed_docs_openapi_operations": 45,
+  "committed_spec_stale": true
+ },
+ "coverage": null,
+ "watermark": "PRELIMINARY: quick smoke run with tiny N; not for publication"
+}

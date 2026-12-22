@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Attack family & Attempts & Denied 4xx & 2xx & Unauthorized & 5xx \\
+\midrule
+api\_key & 24 & 24 & 0 & 0 & 0 \\
+application & 9 & 9 & 0 & 0 & 0 \\
+audit & 4 & 4 & 0 & 0 & 0 \\
+batch & 5 & 5 & 0 & 0 & 0 \\
+chat\_spoof & 6 & 2 & 4 & 0 & 0 \\
+escalation & 34 & 34 & 0 & 0 & 0 \\
+guardrails & 8 & 8 & 0 & 0 & 0 \\
+limits & 19 & 19 & 0 & 0 & 0 \\
+logs & 7 & 7 & 0 & 0 & 0 \\
+platform\_only & 21 & 21 & 0 & 0 & 0 \\
+policy & 9 & 9 & 0 & 0 & 0 \\
+rag & 25 & 25 & 0 & 0 & 0 \\
+runs & 4 & 4 & 0 & 0 & 0 \\
+template & 8 & 8 & 0 & 0 & 0 \\
+tenant\_record & 14 & 14 & 0 & 0 & 0 \\
+usage & 3 & 3 & 0 & 0 & 0 \\
+total & 200 & 196 & 4 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Randomized isolation fuzz (violations counted from response data and post-fuzz state diff).}
+\label{tab:e10-isolation}
+\end{table}

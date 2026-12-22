@@ -1,0 +1,241 @@
+{
+  "id": "UC69",
+  "type": "Reliability & Resilience",
+  "subtype": "High availability",
+  "name": "Replica failover drill",
+  "title": "UC69 \u00b7 Reliability & Resilience \u203a High availability \u203a Replica failover drill",
+  "passed": true,
+  "skipped": null,
+  "seconds": 23.08,
+  "error": null,
+  "evidence": {
+    "drill caveat": "Local measurements only. Not evidence of RTO/RPO for Postgres, multi-replica or cross-AZ deployments.",
+    "measured (local, SQLite, loopback)": {
+      "kv_detect_s": 0.01,
+      "kv_recover_s": 0.01,
+      "db_ready_503_after_s": 2.0,
+      "db_recover_s": 0.02,
+      "replica_first_fallback_read_s": 5.12,
+      "sigterm_to_exit_s": 2.27
+    },
+    "full_report": {
+      "drill": "UC69 failover drill",
+      "machine": "darwin",
+      "python": "3.12.11",
+      "port": 8871,
+      "method": "local single gateway process, SQLite files, fake Upstash on loopback; faults = KV server stop, exclusive SQLite locks, SIGTERM",
+      "caveat": "Local measurements only. Not evidence of RTO/RPO for Postgres, multi-replica or cross-AZ deployments.",
+      "scenarios": {
+        "baseline": {
+          "health": 200,
+          "ready": 200,
+          "ready_status": "ok",
+          "ready_checks": {
+            "config": {
+              "ok": true,
+              "latency_ms": 0.6
+            },
+            "db": {
+              "ok": true,
+              "latency_ms": 2.5
+            },
+            "kv": {
+              "ok": true,
+              "latency_ms": 1.8
+            },
+            "replica": {
+              "ok": true,
+              "latency_ms": 3.2
+            },
+            "migrations": {
+              "ok": true,
+              "latency_ms": 10.9
+            }
+          },
+          "chat": 200,
+          "chat_s": 0.18,
+          "admin_usage": 200,
+          "kv_requests": 200,
+          "ok": true
+        },
+        "kv_outage": {
+          "first_request_during_outage": {
+            "status": 200,
+            "seconds": 0.04
+          },
+          "next_5_statuses": [
+            200,
+            200,
+            200,
+            200,
+            200
+          ],
+          "seconds_until_ready_reports_degraded": 0.01,
+          "ready_during": {
+            "status": "degraded",
+            "impaired": [
+              "kv"
+            ],
+            "failed_critical": [],
+            "kv_mode": "memory-fallback",
+            "replica_degraded": false
+          },
+          "ratelimit_remaining_header_during": "53",
+          "seconds_until_ready_ok_after_kv_restart": 0.01,
+          "ready_after": {
+            "status": "ok",
+            "impaired": [],
+            "failed_critical": [],
+            "kv_mode": "primary",
+            "replica_degraded": false
+          },
+          "total_s": 0.14,
+          "behaviour": "FAIL-OPEN: requests keep succeeding on per-process in-memory KV; rate limits/budgets/breaker/cache are NOT shared across replicas until KV returns; /ready is 200 + degraded.",
+          "ok": true
+        },
+        "primary_db_outage": {
+          "health_status": 200,
+          "ready": {
+            "http": 503,
+            "status": "not_ready",
+            "failed_critical": [
+              "db",
+              "migrations"
+            ],
+            "seconds": 2.0
+          },
+          "chat_with_api_key": {
+            "status": 503,
+            "seconds": 5.1,
+            "error_code": "internal_error"
+          },
+          "admin_usage_summary_from_replica": {
+            "status": 200,
+            "seconds": 0.0,
+            "second_call_s": 0.0
+          },
+          "seconds_to_detect_not_ready": 2.0,
+          "seconds_until_ready_200_after_unlock": 0.02,
+          "chat_after": 200,
+          "total_s": 7.33,
+          "behaviour": "FAIL-CLOSED for data-plane requests (API key lookup needs the primary; no writes are accepted or silently dropped); /health stays 200 so the pod is not killed; /ready 503 pulls it out of rotation. Admin analytics reads are served by the replica snapshot when configured (stale by design).",
+          "ok": true
+        },
+        "replica_outage": {
+          "first_admin_read": {
+            "status": 200,
+            "seconds": 5.12
+          },
+          "second_admin_read": {
+            "status": 200,
+            "seconds": 0.0
+          },
+          "ready_during": {
+            "http": 200,
+            "status": "degraded",
+            "impaired": [
+              "replica"
+            ]
+          },
+          "state_during": {
+            "status": "degraded",
+            "impaired": [
+              "replica"
+            ],
+            "failed_critical": [],
+            "kv_mode": "primary",
+            "replica_degraded": null
+          },
+          "chat_status": 200,
+          "seconds_until_ready_ok_after_unlock": 0.01,
+          "behaviour": "FAIL-OPEN to primary: reads fall back automatically (the first read pays SQLite's busy-timeout; later reads skip the replica for REPLICA_RETRY_S); /ready degraded, still 200.",
+          "ok": true
+        },
+        "graceful_shutdown": {
+          "model_created": 201,
+          "in_flight_request": {
+            "status": 504,
+            "seconds": 3.14,
+            "error_code": "upstream_timeout"
+          },
+          "ready_probe_after_sigterm": {
+            "first_503": true,
+            "statuses_seen": [
+              503,
+              "conn:ConnectError",
+              "conn:ConnectError"
+            ]
+          },
+          "process_exit_code": -15,
+          "seconds_sigterm_to_exit": 2.27,
+          "behaviour": "in-flight request was allowed to finish (any HTTP status = not dropped). /ready answers 503 'draining' only in the short window before uvicorn closes its listener, after which connections are refused (see statuses_seen); LBs need a preStop delay (infra/k8s).",
+          "ok": true
+        }
+      },
+      "all_ok": true
+    }
+  },
+  "checks": [
+    {
+      "label": "anonymous /ready is minimal (status only)",
+      "ok": true,
+      "actual": "{'status': 'ok'}"
+    },
+    {
+      "label": "db, kv, config, migrations each report ok + latency_ms",
+      "ok": true,
+      "actual": "{'config': (True, 0.2), 'db': (True, 1.0), 'kv': (True, 0.1), 'migrations': (True, 10.2), 'providers': (True, 0.1)}"
+    },
+    {
+      "label": "deep=1 adds a provider check that does not call the mock over the network",
+      "ok": true,
+      "actual": "{'ok': True, 'skipped': 'mock provider (no network)'}"
+    },
+    {
+      "label": "status is ok or degraded (never silently 5xx) with an explicit http code",
+      "ok": true,
+      "actual": "ok"
+    },
+    {
+      "label": "/admin/ha/status exposes KV and replica failover state",
+      "ok": true,
+      "actual": "{'draining': False, 'kv': {'mode': 'primary', 'degraded': False, 'fallback_enabled': False}, 'replica': {'configured': False}}"
+    },
+    {
+      "label": "tenant-role key cannot read /admin/ha/status",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "baseline: /health, /ready ok, chat 200",
+      "ok": true,
+      "actual": "ok"
+    },
+    {
+      "label": "KV outage fails OPEN: chat keeps returning 200, /ready degraded then ok after restart",
+      "ok": true,
+      "actual": "{'during': 'degraded', 'chat': [200, 200, 200, 200, 200], 'recover_s': 0.01}"
+    },
+    {
+      "label": "primary DB outage fails CLOSED: /health 200, /ready 503, chat not served, recovers",
+      "ok": true,
+      "actual": "{'ready': 503, 'chat': 503, 'recover_s': 0.02}"
+    },
+    {
+      "label": "admin analytics still served from the replica during the primary outage",
+      "ok": true,
+      "actual": "{'status': 200, 'seconds': 0.0, 'second_call_s': 0.0}"
+    },
+    {
+      "label": "replica outage falls back to primary (200) and /ready flags degraded",
+      "ok": true,
+      "actual": "{'first_read_s': 5.12, 'ready': {'http': 200, 'status': 'degraded', 'impaired': ['replica']}}"
+    },
+    {
+      "label": "SIGTERM: in-flight request finished (not dropped) and process exited cleanly",
+      "ok": true,
+      "actual": "{'in_flight': {'status': 504, 'seconds': 3.14, 'error_code': 'upstream_timeout'}, 'exit': -15}"
+    }
+  ],
+  "sample_note": "Real run against a locally started gateway (port 8872, temp SQLite DB). Local measurements only; not RTO/RPO claims."
+}

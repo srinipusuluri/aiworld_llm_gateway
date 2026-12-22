@@ -1,0 +1,98 @@
+{
+  "use_case": "UC64",
+  "name": "Usage reconciliation against provider invoices",
+  "generated_by": "demo/run_usecases.py against a local gateway (mock provider, temp SQLite)",
+  "scenario_passed": true,
+  "scenario_checks": [
+    {
+      "label": "run created (201)",
+      "ok": true,
+      "actual": "201"
+    },
+    {
+      "label": "exact line matches within tolerance",
+      "ok": true,
+      "actual": "{'date': '2026-12-22', 'provider': 'mock', 'model': 'mock-echo-b', 'invoice_cost_usd': 4.5e-05, 'gateway_cost_usd': 4.5e-05, 'invoice_tokens': 140, 'gateway_tokens': 140, 'gateway_requests': 5, 'status': 'match', 'cost_v..."
+    },
+    {
+      "label": "unknown model flagged missing_in_gateway",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "CSV upload accepted",
+      "ok": true,
+      "actual": "201"
+    },
+    {
+      "label": "+10% invoice line is a variance",
+      "ok": true,
+      "actual": "{'date': '2026-12-22', 'provider': 'mock', 'model': 'mock-echo-b', 'invoice_cost_usd': 5e-05, 'gateway_cost_usd': 4.5e-05, 'invoice_tokens': 140, 'gateway_tokens': 140, 'gateway_requests': 5, 'status': 'variance', 'cost_..."
+    },
+    {
+      "label": "totals report out of tolerance",
+      "ok": true,
+      "actual": "{'invoice_cost_usd': 5e-05, 'gateway_cost_usd': 4.5e-05, 'variance_usd': -5e-06, 'variance_pct': -10.0, 'within_tolerance': False}"
+    },
+    {
+      "label": "run stored and retrievable",
+      "ok": true,
+      "actual": ""
+    },
+    {
+      "label": "non platform-admin cannot reconcile",
+      "ok": true,
+      "actual": ""
+    }
+  ],
+  "scenario_evidence": {
+    "variance_pct_vs_invoice": -10.0,
+    "note": "invoice file is a synthetic test input derived from gateway logs"
+  },
+  "sample_reconciliation_run": {
+    "id": "rec_01maf9xnq9t1x52r1x0s1ep3y5",
+    "tenant_id": "uc64-sandbox",
+    "provider": "mock",
+    "source": "csv",
+    "tolerance_pct": 2.0,
+    "period_from": "2026-12-22",
+    "period_to": "2026-12-22",
+    "summary": {
+      "totals": {
+        "invoice_cost_usd": 5e-05,
+        "gateway_cost_usd": 4.5e-05,
+        "variance_usd": -5e-06,
+        "variance_pct": -10.0,
+        "within_tolerance": false
+      },
+      "counts": {
+        "match": 0,
+        "variance": 1,
+        "missing_in_gateway": 0,
+        "missing_in_invoice": 0,
+        "lines": 1
+      },
+      "providers": [
+        "mock"
+      ]
+    },
+    "lines": [
+      {
+        "date": "2026-12-22",
+        "provider": "mock",
+        "model": "mock-echo-b",
+        "invoice_cost_usd": 5e-05,
+        "gateway_cost_usd": 4.5e-05,
+        "invoice_tokens": 140,
+        "gateway_tokens": 140,
+        "gateway_requests": 5,
+        "status": "variance",
+        "cost_variance_usd": -5e-06,
+        "cost_variance_pct": -10.0,
+        "token_variance_pct": 0.0
+      }
+    ],
+    "created_by": "admin",
+    "created_at": "2026-12-22T16:38:59.561332+00:00"
+  }
+}

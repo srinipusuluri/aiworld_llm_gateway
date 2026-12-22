@@ -1,0 +1,96 @@
+{
+  "base_url": "http://127.0.0.1:8911 (local temp DB + demo/fake_upstream.py; no real provider/secret store)",
+  "result": {
+    "id": "UC55",
+    "type": "Access & Governance",
+    "subtype": "Secrets management",
+    "name": "Secret references (env, file, Vault, AWS Secrets Manager)",
+    "title": "UC55 \u00b7 Access & Governance \u203a Secrets management \u203a Secret references (env, file, Vault, AWS Secrets Manager)",
+    "passed": true,
+    "skipped": null,
+    "seconds": 0.14,
+    "error": null,
+    "evidence": {
+      "references": [
+        {
+          "name": "azure_openai_api_key",
+          "scheme": "file",
+          "reference": "file:\u2026/azu***"
+        },
+        {
+          "name": "master_key",
+          "scheme": "env",
+          "reference": "env:UC5***"
+        },
+        {
+          "name": "openai_api_key",
+          "scheme": "env",
+          "reference": "env:UC5***"
+        },
+        {
+          "name": "vault_token",
+          "scheme": "env",
+          "reference": "env:UC5***"
+        }
+      ],
+      "allowed_file_dir_hint": "/var/folders/jk/frcb7mks6v19mb1myby6ygpr0000gn/T"
+    },
+    "checks": [
+      {
+        "label": "platform admin can list references",
+        "ok": true,
+        "actual": "200"
+      },
+      {
+        "label": "references are masked (no raw locator or value)",
+        "ok": true,
+        "actual": "[{\"name\":\"azure_openai_api_key\",\"scheme\":\"file\",\"reference\":\"file:\u2026/azu***\",\"cached\":false,\"age_s\":null,\"version\":0},{\"n"
+      },
+      {
+        "label": "tenant_admin cannot read the secrets API",
+        "ok": true,
+        "actual": "403 permission_denied"
+      },
+      {
+        "label": "env: reference resolves (ok only, no value)",
+        "ok": true,
+        "actual": "{'ok': True, 'scheme': 'env', 'reference': 'env:PAT***', 'error': None, 'version': 1}"
+      },
+      {
+        "label": "missing reference -> ok=false, error=not_found",
+        "ok": true,
+        "actual": "{'ok': False, 'scheme': 'env', 'reference': 'env:UC5***', 'error': 'not_found', 'version': None}"
+      },
+      {
+        "label": "file: outside allowed secret dirs is rejected (400)",
+        "ok": true,
+        "actual": "400 invalid_request"
+      },
+      {
+        "label": "vault: (KV v2) reference resolves",
+        "ok": true,
+        "actual": "{'ok': True, 'scheme': 'vault', 'reference': 'vault:dem***#a***', 'error': None, 'version': 1}"
+      },
+      {
+        "label": "awssm: (SigV4 GetSecretValue) reference resolves",
+        "ok": true,
+        "actual": "{'ok': True, 'scheme': 'awssm', 'reference': 'awssm:dem***#a***', 'error': None, 'version': 1}"
+      },
+      {
+        "label": "vault: missing path -> not_found",
+        "ok": true,
+        "actual": "{'ok': False, 'scheme': 'vault', 'reference': 'vault:dem***#a***', 'error': 'not_found', 'version': None}"
+      },
+      {
+        "label": "rotate re-fetches and bumps version (value never returned)",
+        "ok": true,
+        "actual": "{'ok': True, 'scheme': 'env', 'reference': 'env:UC5***', 'error': None, 'version': 2}"
+      },
+      {
+        "label": "test-resolve/rotate are audited",
+        "ok": true,
+        "actual": "200"
+      }
+    ]
+  }
+}

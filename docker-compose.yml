@@ -1,0 +1,42 @@
+# Usage:
+#   cp .env.example .env
+#   docker compose up --build                       # gateway + sqlite volume
+#   docker compose --profile postgres up --build    # + postgres:16 (set DATABASE_URL below)
+#   docker compose --profile redis up               # + redis (informational; gateway KV uses Upstash REST)
+services:
+  gateway:
+    build: ./apps/gateway
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Production by default (real secrets required, docs off, no demo seed). For a local
+      # demo run: ENVIRONMENT=development docker compose up
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      # Override with the postgres URL when using the postgres profile:
+      # DATABASE_URL: postgresql+psycopg://gateway:gateway@postgres:5432/gateway
+    ports: ["8000:8000"]
+    volumes: ["gateway-data:/data"]
+    restart: unless-stopped
+
+  postgres:
+    profiles: [postgres]
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway   # local dev only
+      POSTGRES_DB: gateway
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    profiles: [redis]
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+volumes:
+  gateway-data:
+  pg-data:
