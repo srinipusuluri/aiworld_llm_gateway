@@ -75,6 +75,7 @@ function PurgeTab() {
   const [confirm, setConfirm] = useState(false);
   const [asOf, setAsOf] = useState("");
   const run = useAction((dry: boolean) => zcall("/admin/governance/purge", S.PurgeResult, { method: "POST", body: { dry_run: dry, tenant_id: scope ?? undefined, as_of: dry && asOf ? new Date(asOf).toISOString() : undefined } }), () => setConfirm(false));
+  useEffect(() => { run.mutate(true); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- show a dry-run example on open (read-only)
   return (
     <div className="space-y-4">
       <Notice>Dry run counts what the retention policy would delete without changing anything. Run for real only after reviewing the counts.</Notice>
@@ -123,7 +124,7 @@ function ErasureTab() {
           <Field label="Or request ids (comma or space separated)">{(id) => <Input id={id} value={ids} onChange={(e) => setIds(e.target.value)} />}</Field>
           <Field label="Mode" hint="anonymize keeps aggregate rows but strips identifiers; delete removes the rows.">{(id) => <Select id={id} value={mode} onChange={(e) => setMode(e.target.value)}><option value="anonymize">anonymize</option><option value="delete">delete</option></Select>}</Field>
         </div>
-        <div className="mt-4 flex gap-2"><Button disabled={!valid} loading={run.isPending && run.variables === true} onClick={() => run.mutate(true)}>Dry run</Button><Button variant="danger" disabled={!valid} onClick={() => setConfirm(true)}><Eraser className="h-4 w-4" aria-hidden />Erase</Button></div>
+        <div className="mt-4 flex gap-2"><Button disabled={!valid} loading={run.isPending && run.variables === true} onClick={() => run.mutate(true)}>Dry run</Button><Button onClick={() => { setUser("demo-user-1003"); setMode("anonymize"); run.mutate(true); }}>Try example (dry run)</Button><Button variant="danger" disabled={!valid} onClick={() => setConfirm(true)}><Eraser className="h-4 w-4" aria-hidden />Erase</Button></div>
       </Card>
       {run.error && !confirm && <p role="alert" className="text-sm text-bad">{errMsg(run.error)}</p>}
       {run.data && <ReceiptCard r={run.data.receipt} total={run.data.total} />}

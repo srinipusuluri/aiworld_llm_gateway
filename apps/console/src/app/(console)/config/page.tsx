@@ -1,6 +1,6 @@
 "use client";
 import { Download, FlaskConical, GitCompare, History, Play, RotateCcw, Rocket, Trash2, Upload } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Badge, Button, Card, DataTable, EmptyState, Field, Input, Modal, PageHeader, QueryBoundary, Select, Tabs, Td, Textarea } from "@/components/ui";
 import { ConfirmDialog, Json, Notice, TenantGate, tryJson } from "@/components/ops-ui";
@@ -136,7 +136,7 @@ function Drafts() {
               {d.items.map((x) => (
                 <tr key={x.id}>
                   <Td className="font-mono text-xs">{x.resource_id ?? "(new)"}</Td><Td><Badge tone="brand">{x.kind}</Badge></Td><Td><Badge tone={draftTone(x.status)}>{x.status}</Badge></Td>
-                  <Td className="text-xs">{x.rollout ? `${String(x.rollout.mode)}${x.rollout.percent ? ` ${String(x.rollout.percent)}%` : ""}${Array.isArray(x.rollout.apps) && x.rollout.apps.length ? ` apps: ${(x.rollout.apps as string[]).join(",")}` : ""}${x.rollout.activate_at ? ` at ${fmtDate(String(x.rollout.activate_at))}` : ""}` : "-"}</Td>
+                  <Td className="text-xs">{x.rollout && x.rollout.mode ? `${String(x.rollout.mode)}${x.rollout.percent ? ` ${String(x.rollout.percent)}%` : ""}${Array.isArray(x.rollout.apps) && x.rollout.apps.length ? ` apps: ${(x.rollout.apps as string[]).join(",")}` : ""}${x.rollout.activate_at ? ` at ${fmtDate(String(x.rollout.activate_at))}` : ""}` : "-"}</Td>
                   <Td className="max-w-xs truncate">{x.reason || "-"}</Td><Td>{x.created_by ?? "-"}</Td><Td>{fmtAgo(x.updated_at)}</Td>
                   <Td><span className="flex gap-1.5">
                     <Button size="sm" onClick={() => setOpen(x)}>{x.status === "draft" ? "Review and publish" : "View"}</Button>
@@ -206,6 +206,7 @@ function Simulator() {
   const [reqs, setReqs] = useState('[\n  { "model": "mock-echo", "text": "Email me at jane@example.com", "max_tokens": 1000 },\n  { "model": "fast", "text": "Summarize our refund policy" }\n]');
   const [bad, setBad] = useState<string | null>(null);
   const run = useAction((body: unknown) => zcall("/admin/config/simulate", S.SimResult, { method: "POST", body }));
+  useEffect(() => { const d = tryJson(draft), r = tryJson(reqs); if (d.ok && r.ok) run.mutate({ draft: d.value, requests: r.value }); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- run the prefilled example once (read-only)
   return (
     <div className="space-y-4">
       <Notice>The simulator evaluates a draft policy set against sample requests. It never calls a provider and never writes anything.</Notice>
@@ -251,6 +252,7 @@ function Bundle() {
   const [apply, setApply] = useState(false);
   const exp = useAction(async () => { const b = await zcall("/admin/config/export", S.ConfigBundle, { query: { include } }); saveJson(b, `config-${scope ?? "tenant"}.json`); return b; });
   const imp = useAction((v: { dry: boolean; bundle: unknown }) => zcall("/admin/config/import", S.ImportResult, { method: "POST", body: { bundle: v.bundle, dry_run: v.dry, reason } }), (_r, v) => { if (!v.dry) setApply(false); });
+  const loadExample = useAction(async () => { const b = await zcall("/admin/config/export", S.ConfigBundle, { query: { include } }); setText(JSON.stringify(b, null, 2)); return b; }, (b) => imp.mutate({ dry: true, bundle: (() => { const { content_hash: _h, ...rest } = b as Record<string, unknown>; void _h; return rest; })() }));
   const parse = () => {
     const p = tryJson(text); if (!p.ok) { setBad(p.error); return null; } setBad(null);
     // The optional content_hash cannot survive a browser JSON round-trip (floats like 200.0 become 200), so it is not sent.
@@ -263,6 +265,7 @@ function Bundle() {
         <div className="flex flex-wrap items-end gap-3">
           <Field label="Sections (comma separated, blank = all)">{(id) => <Input id={id} className="w-72" value={include} onChange={(e) => setInclude(e.target.value)} placeholder="policies,guardrails,limits" />}</Field>
           <Button variant="primary" loading={exp.isPending} onClick={() => exp.mutate(undefined)}><Download className="h-4 w-4" aria-hidden />Export bundle</Button>
+          <Button loading={loadExample.isPending} onClick={() => loadExample.mutate(undefined)}>Load current config as example</Button>
         </div>
         {exp.error && <p role="alert" className="mt-2 text-sm text-bad">{errMsg(exp.error)}</p>}
         <p className="mt-2 text-xs text-subtle">Bundles never include secrets. They can be imported into another tenant or environment.</p>

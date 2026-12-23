@@ -1,6 +1,6 @@
 "use client";
 import { FileText, Plus, Search, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Card, DataTable, EmptyState, Field, Input, Modal, PageHeader, QueryBoundary, Select, Tabs, Td, Textarea } from "@/components/ui";
 import { ConfirmDialog, Notice, TenantGate } from "@/components/ops-ui";
 import { errMsg, fmtDate } from "@/lib/format";
@@ -27,6 +27,8 @@ export default function RagPage() {
 
 function Collections({ sel, setSel }: { sel: string | null; setSel: (s: string | null) => void }) {
   const cols = useZ("/v1/rag/collections", S.RagCollections);
+  const first = cols.data?.data[0]?.id ?? null;
+  useEffect(() => { if (!sel && first) setSel(first); }, [sel, first, setSel]); // show documents straight away
   const [create, setCreate] = useState(false);
   const [del, setDel] = useState<z.infer<typeof S.RagCollection> | null>(null);
   const remove = useAction((c: z.infer<typeof S.RagCollection>) => zcall(`/v1/rag/collections/${c.id}`, Deleted, { method: "DELETE" }), (_r, c) => { setDel(null); if (sel === c.id) setSel(null); });
@@ -115,10 +117,13 @@ function AddDocument({ collection, onClose, onDone }: { collection: string; onCl
 function Tester({ defaultCollection }: { defaultCollection: string | null }) {
   const cols = useZ("/v1/rag/collections", S.RagCollections);
   const [collection, setCollection] = useState(defaultCollection ?? "");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState("How long is the refund window?");
   const [topK, setTopK] = useState("4");
   const [retriever, setRetriever] = useState("bm25");
   const run = useAction(() => zcall("/v1/rag/search", S.RagSearch, { method: "POST", body: { collection: collection || cols.data?.data[0]?.id, query, top_k: Number(topK) || 4, retriever } }));
+  const auto = useRef(false);
+  const ready = !!(collection || cols.data?.data[0]?.id);
+  useEffect(() => { if (ready && !auto.current) { auto.current = true; run.mutate(undefined); } }, [ready, run]); // run the example query once
   return (
     <div className="space-y-4">
       <Card title="Search tester">

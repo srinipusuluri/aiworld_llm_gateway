@@ -120,7 +120,7 @@ function AllowList({ tool, onClose }: { tool: S.TTool; onClose: () => void }) {
 }
 
 function Approvals() {
-  const [status, setStatus] = useState("pending");
+  const [status, setStatus] = useState("");
   const q = useZ("/admin/tools/approvals", Items(S.Approval), { status });
   const [token, setToken] = useState<{ id: string; token: string } | null>(null);
   const decide = useAction((v: { id: string; approve: boolean }) => zcall(`/v1/tools/approvals/${v.id}/${v.approve ? "approve" : "deny"}`, S.ApprovalDecision, { method: "POST" }),
