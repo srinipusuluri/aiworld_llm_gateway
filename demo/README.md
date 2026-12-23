@@ -80,3 +80,23 @@ Demo key secrets are deterministic and low-secrecy: use this loader on demo data
 
 Dashboard, Usage, Logs (filter status/model/provider; open a row for spans + attempts), Audit, Keys, Tenants, Policies, Models.
 Per-use-case pages are listed in `docs/use-cases.md`.
+
+## 4. Feature data loader (`load_feature_data.py`)
+
+Fills the feature screens (alerts, limits and breakers, tools and approvals, RAG, BYOK, governance, config versions
+and drafts, billing reconciliation, backups, feedback) through the **admin HTTP API only** (stdlib, no DB access).
+
+```bash
+ADMIN_PASSWORD=admin-demo-pass python3 demo/load_feature_data.py            # idempotent; re-run any time
+ADMIN_PASSWORD=... python3 demo/load_feature_data.py --only alerts rag      # selected sections
+ADMIN_PASSWORD=... python3 demo/load_feature_data.py --only batch           # opt-in: API-only batch job
+ADMIN_PASSWORD=... python3 demo/load_feature_data.py --reset                # remove only what it created
+```
+Flags: `--base-url` (default `http://127.0.0.1:8840`), `--admin-user`, `--admin-password` (or `ADMIN_PASSWORD`),
+`--demo-key`, `--tenant` (default `acme`). Everything it creates is named `demo-` / `demo_` (fake provider keys
+`demo-fake-key-NNNN`, fake webhook `https://hooks.example.com/...`, which is blocked as unresolvable so alert history
+shows `blocked` deliveries). It sends about 30 chat calls (paced) on first run, uses a dedicated app `demo-batch-runner` with two keys
+for the tripped run / consumer breakers, and leaves one clearly labelled `DEMO:` app pause (never a global pause).
+Notes: tool approvals expire after 15 minutes, so re-run `--only tools` to refresh the pending one; `--reset` keeps
+history rows (logs, audit, config versions, reconciliations, backups); secret references come from the gateway's
+`SECRET_REFS` startup setting and cannot be created over the API.

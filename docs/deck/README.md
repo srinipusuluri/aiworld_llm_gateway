@@ -1,6 +1,6 @@
 # LLM Gateway demo deck
 
-`LLM-Gateway-Demo.pptx` (31 slides, 16:9, speaker notes on every slide; PDF export alongside when rendered).
+`LLM-Gateway-Demo.pptx` (114 slides, 16:9: 31 core slides plus a 83-slide use-case appendix, speaker notes on every slide; PDF export alongside when rendered).
 Footer on each slide: "LLM Gateway · Built by Srini". Title slide uses the console favicon (`apps/console/src/app/icon.svg`).
 
 ## Files
@@ -70,3 +70,15 @@ Full click-paths, commands and expected results are in each slide's speaker note
   secrets and a fresh seeded DB. The loaders `demo/load_demo_data.py` and `demo/load_eval_data.py` hit a circular import
   when run as plain scripts; import `gateway.main` first (e.g. via `python -c "import gateway.main, runpy..."`).
 - Performance numbers are intentionally absent (no full benchmark run yet).
+
+## Use-case deep dive (slides 32-114)
+
+One slide per use case (UC01-UC70), grouped by type with a divider and 3 index slides. Each slide has: what it does, the
+pipeline stages involved (native shapes), a real captured request and response (abridged), knobs, console page and one
+honest gotcha. UC20 and UC60 have no plain HTTP capture, so they show the scenario checks instead.
+
+- Data: `uc_data.json` (read by `build_deck.js`).
+- Regenerate data: `uc/gen.py` merges `docs/use-case-taxonomy.md`, `docs/use-cases.md`, the captured I/O in
+  `apps/console/docs-src/use-case-io.html` (parsed by `uc/parse_io.py` into `io.json`, and `docs/use-cases.md` into
+  `ucdoc.json`) and the hand-written knobs/gotchas/stage highlights in `uc/meta.py`. Run the scripts inside `uc/`.
+- Captured values come from the mock provider, so model text, latency and cost are not representative of real providers.

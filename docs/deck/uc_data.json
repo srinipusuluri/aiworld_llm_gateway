@@ -1,0 +1,2860 @@
+{
+ "order": [
+  "Core LLM Access",
+  "Cost & Capacity Control",
+  "Agents & Tools",
+  "Data Protection & Safety",
+  "Reliability & Resilience",
+  "Quality & Evaluation",
+  "Access & Governance",
+  "Observability & Operations",
+  "Data Governance",
+  "Configuration & Change Management"
+ ],
+ "dividers": [
+  {
+   "kind": "divider",
+   "type": "Core LLM Access",
+   "problem": "Apps should not care which vendor, model or protocol serves them. One front door, many models.",
+   "ucs": [
+    {
+     "id": "UC01",
+     "type": "Core LLM Access",
+     "sub": "Chat completion",
+     "name": "OpenAI-compatible chat + model list"
+    },
+    {
+     "id": "UC20",
+     "type": "Core LLM Access",
+     "sub": "Chat completion",
+     "name": "OpenAI SDK as drop-in plugin"
+    },
+    {
+     "id": "UC13",
+     "type": "Core LLM Access",
+     "sub": "Streaming",
+     "name": "SSE streaming with usage and PII hold buffer"
+    },
+    {
+     "id": "UC02",
+     "type": "Core LLM Access",
+     "sub": "Model abstraction",
+     "name": "Aliases and routes"
+    },
+    {
+     "id": "UC22",
+     "type": "Core LLM Access",
+     "sub": "Model abstraction",
+     "name": "Weighted A/B routing"
+    },
+    {
+     "id": "UC23",
+     "type": "Core LLM Access",
+     "sub": "Model abstraction",
+     "name": "Canary release (sticky)"
+    },
+    {
+     "id": "UC24",
+     "type": "Core LLM Access",
+     "sub": "Model abstraction",
+     "name": "Latency-based and round-robin routing"
+    },
+    {
+     "id": "UC25",
+     "type": "Core LLM Access",
+     "sub": "Protocol compatibility",
+     "name": "Anthropic Messages API (/v1/messages)"
+    },
+    {
+     "id": "UC26",
+     "type": "Core LLM Access",
+     "sub": "Protocol compatibility",
+     "name": "Embeddings (/v1/embeddings)"
+    },
+    {
+     "id": "UC27",
+     "type": "Core LLM Access",
+     "sub": "Bulk processing",
+     "name": "Batch chat in one request"
+    },
+    {
+     "id": "UC28",
+     "type": "Core LLM Access",
+     "sub": "Bulk processing",
+     "name": "Sliced batch jobs (cron-driven)"
+    },
+    {
+     "id": "UC36",
+     "type": "Core LLM Access",
+     "sub": "Provider coverage",
+     "name": "AWS Bedrock (Converse, SigV4)"
+    },
+    {
+     "id": "UC57",
+     "type": "Core LLM Access",
+     "sub": "Provider coverage",
+     "name": "Azure OpenAI deployment adapter"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Cost & Capacity Control",
+   "problem": "Without limits a loop or a spike burns money and starves other teams. Every ceiling here is enforced before the provider is called.",
+   "ucs": [
+    {
+     "id": "UC08",
+     "type": "Cost & Capacity Control",
+     "sub": "Rate limiting",
+     "name": "Requests per minute with headers"
+    },
+    {
+     "id": "UC12",
+     "type": "Cost & Capacity Control",
+     "sub": "Quotas and budgets",
+     "name": "Daily token and cost budgets"
+    },
+    {
+     "id": "UC37",
+     "type": "Cost & Capacity Control",
+     "sub": "Quotas and budgets",
+     "name": "Call-count quotas (min/hour/day/month)"
+    },
+    {
+     "id": "UC38",
+     "type": "Cost & Capacity Control",
+     "sub": "Quotas and budgets",
+     "name": "TPM and spend caps with 80% warning"
+    },
+    {
+     "id": "UC39",
+     "type": "Cost & Capacity Control",
+     "sub": "Capacity",
+     "name": "Concurrency limits"
+    },
+    {
+     "id": "UC40",
+     "type": "Cost & Capacity Control",
+     "sub": "Capacity",
+     "name": "Bulk and per-request size limits"
+    },
+    {
+     "id": "UC41",
+     "type": "Cost & Capacity Control",
+     "sub": "Runaway protection",
+     "name": "Run-level circuit breaker (N calls / tool iterations)"
+    },
+    {
+     "id": "UC42",
+     "type": "Cost & Capacity Control",
+     "sub": "Runaway protection",
+     "name": "Loop and duplicate-request detection"
+    },
+    {
+     "id": "UC43",
+     "type": "Cost & Capacity Control",
+     "sub": "Runaway protection",
+     "name": "Consumer abuse circuit breaker"
+    },
+    {
+     "id": "UC44",
+     "type": "Cost & Capacity Control",
+     "sub": "Runaway protection",
+     "name": "Kill switches and emergency stop"
+    },
+    {
+     "id": "UC45",
+     "type": "Cost & Capacity Control",
+     "sub": "Runaway protection",
+     "name": "Anomaly detection and auto-throttle"
+    },
+    {
+     "id": "UC16",
+     "type": "Cost & Capacity Control",
+     "sub": "Cost analytics",
+     "name": "Cost tracking and usage summaries"
+    },
+    {
+     "id": "UC64",
+     "type": "Cost & Capacity Control",
+     "sub": "Billing",
+     "name": "Usage reconciliation against provider invoices"
+    },
+    {
+     "id": "UC65",
+     "type": "Cost & Capacity Control",
+     "sub": "Billing",
+     "name": "Showback / chargeback reports and CSV export"
+    },
+    {
+     "id": "UC66",
+     "type": "Cost & Capacity Control",
+     "sub": "Cost analytics",
+     "name": "Cost trends and forecast"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Agents & Tools",
+   "problem": "Agents call tools and read documents. Both need authorization, approval, isolation and a defense against hostile content.",
+   "ucs": [
+    {
+     "id": "UC14",
+     "type": "Agents & Tools",
+     "sub": "Function calling",
+     "name": "Tool-call passthrough + capability check"
+    },
+    {
+     "id": "UC21",
+     "type": "Agents & Tools",
+     "sub": "Agent loop",
+     "name": "Multi-turn tool conversation"
+    },
+    {
+     "id": "UC29",
+     "type": "Agents & Tools",
+     "sub": "Governed tool gateway",
+     "name": "Authorized tool invocation"
+    },
+    {
+     "id": "UC30",
+     "type": "Agents & Tools",
+     "sub": "Governed tool gateway",
+     "name": "Human approval for write tools"
+    },
+    {
+     "id": "UC31",
+     "type": "Agents & Tools",
+     "sub": "MCP",
+     "name": "MCP server over HTTP (/mcp)"
+    },
+    {
+     "id": "UC32",
+     "type": "Agents & Tools",
+     "sub": "RAG",
+     "name": "Grounded answers with citations"
+    },
+    {
+     "id": "UC33",
+     "type": "Agents & Tools",
+     "sub": "RAG",
+     "name": "Tenant isolation + injection-in-document defense"
+    },
+    {
+     "id": "UC15",
+     "type": "Agents & Tools",
+     "sub": "Prompt management",
+     "name": "Versioned prompt templates"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Data Protection & Safety",
+   "problem": "Prompts and answers can carry personal data, attacks or malformed output. The gateway checks both directions.",
+   "ucs": [
+    {
+     "id": "UC03",
+     "type": "Data Protection & Safety",
+     "sub": "PII",
+     "name": "Redaction before provider, cache and logs"
+    },
+    {
+     "id": "UC04",
+     "type": "Data Protection & Safety",
+     "sub": "PII",
+     "name": "Redact-and-restore and block modes"
+    },
+    {
+     "id": "UC05",
+     "type": "Data Protection & Safety",
+     "sub": "Content safety",
+     "name": "Prompt injection and blocked terms"
+    },
+    {
+     "id": "UC34",
+     "type": "Data Protection & Safety",
+     "sub": "Content safety",
+     "name": "Moderation categories (local / external)"
+    },
+    {
+     "id": "UC18",
+     "type": "Data Protection & Safety",
+     "sub": "Request validation",
+     "name": "Context window and capability checks"
+    },
+    {
+     "id": "UC53",
+     "type": "Data Protection & Safety",
+     "sub": "Output validation",
+     "name": "JSON Schema response validation with auto-repair"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Reliability & Resilience",
+   "problem": "Providers fail and slow down. Callers should not notice, and operators should be able to recover.",
+   "ucs": [
+    {
+     "id": "UC06",
+     "type": "Reliability & Resilience",
+     "sub": "Fallback",
+     "name": "Fallback chain across providers"
+    },
+    {
+     "id": "UC35",
+     "type": "Reliability & Resilience",
+     "sub": "Circuit breaker",
+     "name": "Provider breaker open / half-open / close"
+    },
+    {
+     "id": "UC07",
+     "type": "Reliability & Resilience",
+     "sub": "Caching",
+     "name": "Response cache, per-tenant"
+    },
+    {
+     "id": "UC54",
+     "type": "Reliability & Resilience",
+     "sub": "Retry",
+     "name": "Retry with backoff, jitter and Retry-After"
+    },
+    {
+     "id": "UC69",
+     "type": "Reliability & Resilience",
+     "sub": "High availability",
+     "name": "Replica failover drill"
+    },
+    {
+     "id": "UC70",
+     "type": "Reliability & Resilience",
+     "sub": "Disaster recovery",
+     "name": "Backup, restore and verification"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Quality & Evaluation",
+   "problem": "A model or prompt change you cannot measure is a change you cannot gate. Evals run through the same gateway.",
+   "ucs": [
+    {
+     "id": "UC47",
+     "type": "Quality & Evaluation",
+     "sub": "Offline evals",
+     "name": "Dataset eval run against a model alias"
+    },
+    {
+     "id": "UC48",
+     "type": "Quality & Evaluation",
+     "sub": "Offline evals",
+     "name": "Model / route / prompt comparison and regression gate"
+    },
+    {
+     "id": "UC49",
+     "type": "Quality & Evaluation",
+     "sub": "Scorers",
+     "name": "LLM-as-judge scoring through the gateway"
+    },
+    {
+     "id": "UC50",
+     "type": "Quality & Evaluation",
+     "sub": "Scorers",
+     "name": "Safety evals: PII leak, injection and refusal checks"
+    },
+    {
+     "id": "UC51",
+     "type": "Quality & Evaluation",
+     "sub": "Log evals",
+     "name": "Online scoring of recent production requests"
+    },
+    {
+     "id": "UC52",
+     "type": "Quality & Evaluation",
+     "sub": "Log evals",
+     "name": "User feedback (thumbs, labels) attached to request logs"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Access & Governance",
+   "problem": "Who may call what, as which tenant, with whose credentials.",
+   "ucs": [
+    {
+     "id": "UC09",
+     "type": "Access & Governance",
+     "sub": "Authorization",
+     "name": "RBAC, policies and locked controls"
+    },
+    {
+     "id": "UC10",
+     "type": "Access & Governance",
+     "sub": "Multi-tenancy",
+     "name": "Tenant isolation + impersonation"
+    },
+    {
+     "id": "UC11",
+     "type": "Access & Governance",
+     "sub": "Key lifecycle",
+     "name": "Create, rotate, revoke"
+    },
+    {
+     "id": "UC55",
+     "type": "Access & Governance",
+     "sub": "Secrets management",
+     "name": "Secret references (env, file, Vault, AWS Secrets Manager)"
+    },
+    {
+     "id": "UC56",
+     "type": "Access & Governance",
+     "sub": "Secrets management",
+     "name": "Per-tenant provider keys (BYOK), encrypted at rest"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Observability & Operations",
+   "problem": "Every call must be traceable, measurable and alertable, with one error shape.",
+   "ucs": [
+    {
+     "id": "UC17",
+     "type": "Observability & Operations",
+     "sub": "Logs and tracing",
+     "name": "Request ids, spans, attempts"
+    },
+    {
+     "id": "UC46",
+     "type": "Observability & Operations",
+     "sub": "Logs and tracing",
+     "name": "OTLP trace export"
+    },
+    {
+     "id": "UC19",
+     "type": "Observability & Operations",
+     "sub": "Error handling",
+     "name": "Uniform error envelope"
+    },
+    {
+     "id": "UC67",
+     "type": "Observability & Operations",
+     "sub": "Metrics",
+     "name": "Prometheus-format metrics endpoint"
+    },
+    {
+     "id": "UC68",
+     "type": "Observability & Operations",
+     "sub": "Alerting",
+     "name": "Threshold alert rules evaluated by cron"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Data Governance",
+   "problem": "Stored data needs retention limits, erasure rights and regional control.",
+   "ucs": [
+    {
+     "id": "UC58",
+     "type": "Data Governance",
+     "sub": "Retention",
+     "name": "Retention policies and scheduled purge"
+    },
+    {
+     "id": "UC59",
+     "type": "Data Governance",
+     "sub": "Privacy rights",
+     "name": "Erasure by subject and tenant offboarding export"
+    },
+    {
+     "id": "UC60",
+     "type": "Data Governance",
+     "sub": "Residency",
+     "name": "Region-pinned routing and encrypted stored text"
+    }
+   ]
+  },
+  {
+   "kind": "divider",
+   "type": "Configuration & Change Management",
+   "problem": "Policy changes need history, review and a safe way to roll out and back.",
+   "ucs": [
+    {
+     "id": "UC61",
+     "type": "Configuration & Change Management",
+     "sub": "Versioning",
+     "name": "Policy versions, diff and rollback"
+    },
+    {
+     "id": "UC62",
+     "type": "Configuration & Change Management",
+     "sub": "Promotion",
+     "name": "Export/import bundles and what-if simulator"
+    },
+    {
+     "id": "UC63",
+     "type": "Configuration & Change Management",
+     "sub": "Rollout",
+     "name": "Draft, publish and staged activation"
+    }
+   ]
+  }
+ ],
+ "ucs": [
+  {
+   "id": "UC01",
+   "type": "Core LLM Access",
+   "sub": "Chat completion",
+   "name": "OpenAI-compatible chat + model list",
+   "what": "An OpenAI client points base_url at the gateway, lists the models its key may use, then chats. Replies carry gateway metadata and X-Gateway-* headers.",
+   "knobs": [
+    "Credential: X-API-Key or Bearer gateway key",
+    "GET /v1/models is filtered by the key's model policy",
+    "Headers X-Gateway-Provider / -Model / -Cache"
+   ],
+   "gotcha": "With no provider keys configured the provider is the mock echo model, as in this capture.",
+   "chain": "req",
+   "hl": [
+    0,
+    1,
+    8
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Say hello to the gateway",
+    "\"model\": \"fast\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: gemini-flash",
+    "x-gateway-cache: miss",
+    "\"model\": \"fast\"",
+    "\"content\": \"Echo: Say hello to the gateway\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 6, \"completion_tokens\": 8, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Playground, Logs",
+   "notes": "An OpenAI client points base_url at the gateway, lists the models its key may use, then chats. Replies carry gateway metadata and X-Gateway-* headers. Scenario check: 200, OpenAI shape, usage adds up, `premium` not listed for acme. In the console look at Playground, Logs. Watch out: With no provider keys configured the provider is the mock echo model, as in this capture. Run it yourself with: python demo/run_usecases.py --only UC01."
+  },
+  {
+   "id": "UC20",
+   "type": "Core LLM Access",
+   "sub": "Chat completion",
+   "name": "OpenAI SDK as drop-in plugin",
+   "what": "Existing code that uses the openai package switches base_url and key and nothing else.",
+   "knobs": [
+    "OpenAI(base_url=<gw>/v1, api_key=<gateway key>)",
+    "Gateway fields appear in model_extra[\"gateway\"]"
+   ],
+   "gotcha": "No raw request/response was captured for this scenario; the slide shows its checks instead.",
+   "chain": "req",
+   "hl": [
+    0
+   ],
+   "req": [
+    "ok  client.models.list()",
+    "ok  chat.completions.create -> typed response",
+    "ok  gateway meta via model_extra + headers -> gemini-flash",
+    "ok  streaming iterator yields deltas -> 60 deltas"
+   ],
+   "res": [
+    "ok  final chunk has usage + gateway meta",
+    "ok  tool_calls parse as SDK objects",
+    "ok  bad key raises openai.AuthenticationError -> 401",
+    "ok  unknown model raises openai.NotFoundError -> 404"
+   ],
+   "kind": "checks",
+   "label": "scenario checks (no plain HTTP pair captured)",
+   "console": "Logs, Keys",
+   "notes": "Existing code that uses the openai package switches base_url and key and nothing else. Scenario check: typed responses, `model_extra[\"gateway\"]`, `AuthenticationError` for a bad key, `NotFoundError` for an unknown model. In the console look at Logs, Keys. Watch out: No raw request/response was captured for this scenario; the slide shows its checks instead. Run it yourself with: python demo/run_usecases.py --only UC20."
+  },
+  {
+   "id": "UC13",
+   "type": "Core LLM Access",
+   "sub": "Streaming",
+   "name": "SSE streaming with usage and PII hold buffer",
+   "what": "Tokens stream as server-sent events. A tail buffer holds back text so a card number is never emitted raw.",
+   "knobs": [
+    "Request stream=true (include_usage supported)",
+    "Tenant pii_mode redact vs redact_restore"
+   ],
+   "gotcha": "The pipeline holds back a 128-character tail, so short answers arrive as one chunk.",
+   "chain": "req",
+   "hl": [
+    4,
+    6,
+    7
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Explain how an LLM gateway routes requests between …",
+    "\"model\": \"mock-echo\"",
+    "\"stream\": true"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "(server-sent event stream; the runner did not buffer the …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (stream = true), Playground",
+   "notes": "Tokens stream as server-sent events. A tail buffer holds back text so a card number is never emitted raw. Scenario check: dozens of delta chunks; `[CREDIT_CARD_1]` in redact tenants, original restored only in redact_restore; stored log has no raw card. In the console look at Logs (stream = true), Playground. Watch out: The pipeline holds back a 128-character tail, so short answers arrive as one chunk. Run it yourself with: python demo/run_usecases.py --only UC13."
+  },
+  {
+   "id": "UC02",
+   "type": "Core LLM Access",
+   "sub": "Model abstraction",
+   "name": "Aliases and routes",
+   "what": "Apps ask for an alias such as fast or economical; operators decide which provider model serves it. Cost differs per alias.",
+   "knobs": [
+    "Aliases and routes: /admin/models, /admin/routes",
+    "Resolved model is returned in X-Gateway-Model"
+   ],
+   "gotcha": "Without provider keys every alias resolves to the mock provider.",
+   "chain": "req",
+   "hl": [
+    5
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Summarise our Q3 pipeline in one line",
+    "\"model\": \"fast\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: gemini-flash",
+    "x-gateway-cache: miss",
+    "\"model\": \"fast\"",
+    "\"content\": \"Echo: Summarise our Q3 pipeline in one line\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 10, \"completion_tokens\": 11, \"…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Models page (aliases/routes), Logs (provider_model column)",
+   "notes": "Apps ask for an alias such as fast or economical; operators decide which provider model serves it. Cost differs per alias. Scenario check: at least 3 distinct provider models; `X-Gateway-Model` equals the resolved alias. In the console look at Models page (aliases/routes), Logs (provider_model column). Watch out: Without provider keys every alias resolves to the mock provider. Run it yourself with: python demo/run_usecases.py --only UC02."
+  },
+  {
+   "id": "UC22",
+   "type": "Core LLM Access",
+   "sub": "Model abstraction",
+   "name": "Weighted A/B routing",
+   "what": "Traffic is split by weight between model variants so two models can be compared on live requests.",
+   "knobs": [
+    "Route type weighted with weights, e.g. ab-test",
+    "Arm recorded in attempts[].arm"
+   ],
+   "gotcha": "A weighted route without weights is rejected with 400 (UC24).",
+   "chain": "req",
+   "hl": [
+    5
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc22 33842b call 0",
+    "\"model\": \"ab-test\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo-b",
+    "x-gateway-cache: miss",
+    "\"model\": \"ab-test\"",
+    "\"content\": \"Echo: uc22 33842b call 0\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 5, \"completion_tokens\": 6, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (open a row)",
+   "notes": "Traffic is split by weight between model variants so two models can be compared on live requests. Scenario check: 100 calls, both arms present, arm B about 30% (15-45%), logged arm equals the serving model. In the console look at Logs (open a row). Watch out: A weighted route without weights is rejected with 400 (UC24). Run it yourself with: python demo/run_usecases.py --only UC22."
+  },
+  {
+   "id": "UC23",
+   "type": "Core LLM Access",
+   "sub": "Model abstraction",
+   "name": "Canary release (sticky)",
+   "what": "A new model is rolled out to a share of users, and each user stays on the same arm.",
+   "knobs": [
+    "Route canary-release (canary / stable arms)",
+    "Request user field is hashed with the tenant"
+   ],
+   "gotcha": "Assignment hashes tenant + user, so keep the user field stable per person.",
+   "chain": "req",
+   "hl": [
+    5
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc23 sticky-33842b-a turn 0",
+    "\"model\": \"canary-release\"",
+    "\"user\": \"sticky-33842b-a\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"canary-release\"",
+    "\"content\": \"Echo: uc23 sticky-33842b-a turn 0\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 7, \"completion_tokens\": 9, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs",
+   "notes": "A new model is rolled out to a share of users, and each user stays on the same arm. Scenario check: 6 calls for one user always the same arm; about 10% of 200 distinct users on `mock-echo-b`; 30 users re-sent keep their model. In the console look at Logs. Watch out: Assignment hashes tenant + user, so keep the user field stable per person. Run it yourself with: python demo/run_usecases.py --only UC23."
+  },
+  {
+   "id": "UC24",
+   "type": "Core LLM Access",
+   "sub": "Model abstraction",
+   "name": "Latency-based and round-robin routing",
+   "what": "Round-robin alternates targets; latency routing prefers the faster backend using a moving average.",
+   "knobs": [
+    "Route types round_robin and latency",
+    "Seeded route fastest"
+   ],
+   "gotcha": "Targets with no latency history are probed first, so early calls are not yet optimal.",
+   "chain": "req",
+   "hl": [
+    5
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc24 rr 33842b 0",
+    "\"model\": \"uc24-rr-33842b\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"uc24-rr-33842b\"",
+    "\"content\": \"Echo: uc24 rr 33842b 0\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 4, \"completion_tokens\": 6, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Models (routes)",
+   "notes": "Round-robin alternates targets; latency routing prefers the faster backend using a moving average. Scenario check: 8 round-robin calls alternate 4/4; the latency route settles on the faster `mock-echo`; weighted route without weights is rejected 400. In the console look at Models (routes). Watch out: Targets with no latency history are probed first, so early calls are not yet optimal. Run it yourself with: python demo/run_usecases.py --only UC24."
+  },
+  {
+   "id": "UC25",
+   "type": "Core LLM Access",
+   "sub": "Protocol compatibility",
+   "name": "Anthropic Messages API (/v1/messages)",
+   "what": "The Anthropic SDK works unchanged against /v1/messages, including streaming events, tool_use and count_tokens.",
+   "knobs": [
+    "POST /v1/messages, /v1/messages/count_tokens",
+    "Anthropic-shaped error bodies"
+   ],
+   "gotcha": "The scenario pins anthropic<1 for the SDK checks; raw HTTP checks always run.",
+   "chain": "req",
+   "hl": [
+    0,
+    3
+   ],
+   "req": [
+    "POST /v1/messages",
+    "user: hello 33842b",
+    "\"model\": \"mock-echo\"",
+    "\"max_tokens\": 64",
+    "\"system\": \"be brief\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"type\": \"message\"",
+    "\"role\": \"assistant\"",
+    "\"model\": \"mock-echo\"",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/messages → 200",
+   "console": "Logs (same rows as chat)",
+   "notes": "The Anthropic SDK works unchanged against /v1/messages, including streaming events, tool_use and count_tokens. Scenario check: `stop_reason` end_turn / tool_use, 401 `authentication_error`, 404 `not_found_error`, 400 `invalid_request_error`, SDK `NotFoundError`. In the console look at Logs (same rows as chat). Watch out: The scenario pins anthropic<1 for the SDK checks; raw HTTP checks always run. Run it yourself with: python demo/run_usecases.py --only UC25."
+  },
+  {
+   "id": "UC26",
+   "type": "Core LLM Access",
+   "sub": "Protocol compatibility",
+   "name": "Embeddings (/v1/embeddings)",
+   "what": "Embeddings go through the same governed door: PII redacted, cached per tenant and limited in size.",
+   "knobs": [
+    "POST /v1/embeddings: dimensions, base64",
+    "Model capability embeddings"
+   ],
+   "gotcha": "Chat on an embedding model and embeddings on a chat model both return 400 capability_not_supported.",
+   "chain": "req",
+   "hl": [
+    3,
+    4,
+    5
+   ],
+   "req": [
+    "POST /v1/embeddings",
+    "\"model\": \"embed-mock\"",
+    "\"input\": \"hello world 33842b\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: embed-mock",
+    "x-gateway-cache: miss",
+    "{\"object\": \"list\", \"data\": [{\"object\": \"embedding\",",
+    "\"index\": 0, \"embedding\": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0,",
+    "0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.57735027,",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/embeddings → 200",
+   "console": "Logs, Models (embedding capability)",
+   "notes": "Embeddings go through the same governed door: PII redacted, cached per tenant and limited in size. Scenario check: 256-d unit vectors; similar pair cosine well above dissimilar; different email with identical redacted text hits the cache; 400 `capability_not_supported` for chat-on-embed and embed-on-chat. In the console look at Logs, Models (embedding capability). Watch out: Chat on an embedding model and embeddings on a chat model both return 400 capability_not_supported. Run it yourself with: python demo/run_usecases.py --only UC26."
+  },
+  {
+   "id": "UC27",
+   "type": "Core LLM Access",
+   "sub": "Bulk processing",
+   "name": "Batch chat in one request",
+   "what": "Up to 50 prompts go in one request; each item gets its own status and the batch reports totals.",
+   "knobs": [
+    "POST /v1/batch/chat: custom_id, concurrency",
+    "stop_on_error, max_batch_items"
+   ],
+   "gotcha": "Hard limits: 50 items per call and no duplicate custom_id (400).",
+   "chain": "req",
+   "hl": [
+    0,
+    2
+   ],
+   "req": [
+    "POST /v1/batch/chat",
+    "\"requests\": [{\"custom_id\": \"item-0\", \"body\": {\"model\": \"m…",
+    "\"concurrency\": 3"
+   ],
+   "res": [
+    "HTTP 200",
+    "{\"object\": \"batch\", \"results\": [{\"custom_id\": \"item-0\",",
+    "\"status\": \"success\", \"http_status\": 200, \"response\":",
+    "{\"id\": \"chatcmpl-gw-01mafaq0v9djvz3c3dph8hw9v0\", \"object\":",
+    "\"chat.completion\", \"created\": 1797958370, \"model\": \"mock-",
+    "echo\", \"choices\": [{\"index\": 0, \"message\": {\"role\":",
+    "\"assistant\", \"content\": \"Echo: text 33842b 0\", \"name\":",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/batch/chat → 200",
+   "console": "Logs (one row per item)",
+   "notes": "Up to 50 prompts go in one request; each item gets its own status and the batch reports totals. Scenario check: 6 items with one bad model -> 5 succeeded / 1 failed; stop_on_error skips the rest; 400 on duplicates and 51 items. In the console look at Logs (one row per item). Watch out: Hard limits: 50 items per call and no duplicate custom_id (400). Run it yourself with: python demo/run_usecases.py --only UC27."
+  },
+  {
+   "id": "UC28",
+   "type": "Core LLM Access",
+   "sub": "Bulk processing",
+   "name": "Sliced batch jobs (cron-driven)",
+   "what": "A large job is stored, then run a few items per call by a scheduler until it completes.",
+   "knobs": [
+    "POST /v1/batch/jobs, .../run?limit=N",
+    "GET /v1/batch/jobs/{id} status and results"
+   ],
+   "gotcha": "The job advances only as a scheduler calls run (cron-driven).",
+   "chain": "req",
+   "hl": [
+    0,
+    2
+   ],
+   "req": [
+    "POST /v1/batch/jobs/job_01mafaq0xjab4gz0w91rz87p8d/run?li…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"status\": \"running\"",
+    "\"total\": 7",
+    "\"concurrency\": 2",
+    "\"stop_on_error\": false",
+    "\"created_at\": \"2026-12-22T16:52:50.226033+00:00\"",
+    "\"counts\": {\"pending\": 4, \"running\": 0, \"succeeded\": 3, \"f…",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/batch/jobs/…/run → 200",
+   "console": "Logs",
+   "notes": "A large job is stored, then run a few items per call by a scheduler until it completes. Scenario check: status pending -> running -> completed, slices of 3/3/1, results in order, other tenant gets 404. In the console look at Logs. Watch out: The job advances only as a scheduler calls run (cron-driven). Run it yourself with: python demo/run_usecases.py --only UC28."
+  },
+  {
+   "id": "UC36",
+   "type": "Core LLM Access",
+   "sub": "Provider coverage",
+   "name": "AWS Bedrock (Converse, SigV4)",
+   "what": "Regulated teams can serve Claude and Llama inside their own AWS account through Bedrock Converse with SigV4.",
+   "knobs": [
+    "Models bedrock-claude, bedrock-llama",
+    "AWS credentials on the gateway"
+   ],
+   "gotcha": "Needs AWS credentials for a live run; this capture is the disabled, refused state without them.",
+   "chain": "req",
+   "hl": [
+    6
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: hello bedrock",
+    "\"model\": \"bedrock-claude\""
+   ],
+   "res": [
+    "HTTP 403",
+    "\"error\": {\"message\": \"Model 'bedrock-claude' is not allow…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 403",
+   "console": "Models (disabled without credentials), Providers",
+   "notes": "Regulated teams can serve Claude and Llama inside their own AWS account through Bedrock Converse with SigV4. Scenario check: Without credentials the scenario passes only the possible checks: both models registered but disabled, a request is refused cleanly (no 5xx), mock traffic unaffected. In the console look at Models (disabled without credentials), Providers. Watch out: Needs AWS credentials for a live run; this capture is the disabled, refused state without them. Run it yourself with: python demo/run_usecases.py --only UC36."
+  },
+  {
+   "id": "UC14",
+   "type": "Agents & Tools",
+   "sub": "Function calling",
+   "name": "Tool-call passthrough + capability check",
+   "what": "Tool definitions pass through to the model; the gateway returns tool_calls but never runs them, and checks the model supports tools.",
+   "knobs": [
+    "Request tools[] and tool_choice",
+    "Model capability flag tools in /admin/models"
+   ],
+   "gotcha": "Chat completions only pass tool calls through; execution is the separate tool gateway (UC29).",
+   "chain": "req",
+   "hl": [
+    3,
+    6
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: What is the weather in Paris?",
+    "\"model\": \"mock-echo\"",
+    "\"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"get_…"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"tool_calls\": [{\"name\": \"get_weather\"}]",
+    "\"content\": null",
+    "\"finish_reason\": \"tool_calls\""
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs, Models (capabilities)",
+   "notes": "Tool definitions pass through to the model; the gateway returns tool_calls but never runs them, and checks the model supports tools. Scenario check: `tool_calls[0].function.name == get_weather`, content null, one provider attempt; 400 on the no-tools model. In the console look at Logs, Models (capabilities). Watch out: Chat completions only pass tool calls through; execution is the separate tool gateway (UC29). Run it yourself with: python demo/run_usecases.py --only UC14."
+  },
+  {
+   "id": "UC21",
+   "type": "Agents & Tools",
+   "sub": "Agent loop",
+   "name": "Multi-turn tool conversation",
+   "what": "An agent loop sends assistant tool_calls and role:tool results back; PII inside tool results is redacted before the provider.",
+   "knobs": [
+    "Messages with role: tool and tool_call_id",
+    "Tenant pii_mode applies to tool output"
+   ],
+   "gotcha": "The mock model only emits a tool call when tools are sent with the request.",
+   "chain": "req",
+   "hl": [
+    3,
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: What is the weather in Paris?",
+    "\"model\": \"mock-echo\"",
+    "\"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"get_…"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"tool_calls\": [{\"name\": \"get_weather\"}]",
+    "\"content\": null",
+    "\"finish_reason\": \"tool_calls\""
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (two rows for the loop)",
+   "notes": "An agent loop sends assistant tool_calls and role:tool results back; PII inside tool results is redacted before the provider. Scenario check: turn 1 finish `tool_calls`, turn 2 final text; `pii_counts.EMAIL >= 1`. In the console look at Logs (two rows for the loop). Watch out: The mock model only emits a tool call when tools are sent with the request. Run it yourself with: python demo/run_usecases.py --only UC21."
+  },
+  {
+   "id": "UC29",
+   "type": "Agents & Tools",
+   "sub": "Governed tool gateway",
+   "name": "Authorized tool invocation",
+   "what": "Agents list governed tools, then the gateway validates arguments, executes the tool and redacts PII in the output.",
+   "knobs": [
+    "GET /v1/tools, POST /v1/tools/{name}/invoke",
+    "Per-tenant tool enable, JSON-schema arguments, tools:invoke"
+   ],
+   "gotcha": "Tools disabled for a tenant return 403 and viewers cannot invoke.",
+   "chain": "tool",
+   "hl": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "req": [
+    "POST /v1/tools/execute-batch",
+    "\"tool_calls\": [{\"id\": \"call_mock_1\", \"type\": \"function\", …"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"results\": [{\"tool_call_id\": \"call_mock_1\", \"name\": \"get_…",
+    "\"messages\": [{\"role\": \"tool\", \"tool_call_id\": \"call_mock_…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/tools/execute-batch → 200",
+   "console": "Tools, Audit",
+   "notes": "Agents list governed tools, then the gateway validates arguments, executes the tool and redacts PII in the output. Scenario check: invocation count unchanged after chat and +1 after execute-batch; no raw email/phone/SSN/card; globex 403; bad args 400; viewer cannot invoke. In the console look at Tools, Audit. Watch out: Tools disabled for a tenant return 403 and viewers cannot invoke. Run it yourself with: python demo/run_usecases.py --only UC29."
+  },
+  {
+   "id": "UC30",
+   "type": "Agents & Tools",
+   "sub": "Governed tool gateway",
+   "name": "Human approval for write tools",
+   "what": "Write tools return 202 approval_required; a tenant admin approves and gets a single-use token bound to the arguments.",
+   "knobs": [
+    "Tool setting requires approval",
+    "POST /v1/tools/approvals/{id}/approve (tools:approve)"
+   ],
+   "gotcha": "Self-approval is refused and a replayed or tampered token returns 403 approval_invalid.",
+   "chain": "tool",
+   "hl": [
+    4
+   ],
+   "req": [
+    "POST /v1/tools/create_support_case/invoke",
+    "\"arguments\": {\"customer_id\": \"C-1001\", \"subject\": \"Refund…"
+   ],
+   "res": [
+    "HTTP 202",
+    "\"status\": \"approval_required\"",
+    "\"approval_id\": \"apr_01mafaq12c7jryc5vewp8aqjy0\"",
+    "\"tool\": \"create_support_case\"",
+    "\"args_hash\": \"ee887f6e1c141c8052c543036856fbf46684ecfe6c7…",
+    "\"expires_at\": \"2026-12-22T17:07:50.379662+00:00\"",
+    "\"message\": \"A user with tools:approve must approve this c…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/tools/create_support_case/invoke → 202",
+   "console": "Tools (approvals)",
+   "notes": "Write tools return 202 approval_required; a tenant admin approves and gets a single-use token bound to the arguments. Scenario check: token works once; replay/tampered/forged 403 `approval_invalid`; approval row `consumed`. In the console look at Tools (approvals). Watch out: Self-approval is refused and a replayed or tampered token returns 403 approval_invalid. Run it yourself with: python demo/run_usecases.py --only UC30."
+  },
+  {
+   "id": "UC31",
+   "type": "Agents & Tools",
+   "sub": "MCP",
+   "name": "MCP server over HTTP (/mcp)",
+   "what": "The gateway is an MCP server over HTTP: JSON-RPC initialize, tools/list and tools/call share the tool policies.",
+   "knobs": [
+    "POST /mcp (JSON-RPC 2.0)",
+    "Same tool registry and approvals as UC29/UC30"
+   ],
+   "gotcha": "Without credentials /mcp returns 401; write tools report isError approval_required.",
+   "chain": "tool",
+   "hl": [
+    0,
+    2
+   ],
+   "req": [
+    "POST /mcp",
+    "\"jsonrpc\": \"2.0\"",
+    "\"method\": \"initialize\"",
+    "\"params\": {\"protocolVersion\": \"2025-03-26\", \"capabilities…",
+    "\"id\": 1"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"jsonrpc\": \"2.0\"",
+    "\"result\": {\"protocolVersion\": \"2025-03-26\", \"capabilities…"
+   ],
+   "kind": "captured",
+   "label": "POST /mcp → 200",
+   "console": "Tools",
+   "notes": "The gateway is an MCP server over HTTP: JSON-RPC initialize, tools/list and tools/call share the tool policies. Scenario check: per-tenant tool list, PII redacted in results, protocol errors as JSON-RPC, 401 without credentials. In the console look at Tools. Watch out: Without credentials /mcp returns 401; write tools report isError approval_required. Run it yourself with: python demo/run_usecases.py --only UC31."
+  },
+  {
+   "id": "UC32",
+   "type": "Agents & Tools",
+   "sub": "RAG",
+   "name": "Grounded answers with citations",
+   "what": "The gateway retrieves matching passages from a tenant collection, adds them to the prompt and returns citations.",
+   "knobs": [
+    "Request gateway.rag: collection, top_k",
+    "POST /v1/rag/search; documents ingested via /v1/rag/collections"
+   ],
+   "gotcha": "The rag span logs ids and a hash only, not document text; grounding adds prompt tokens.",
+   "chain": "rag",
+   "hl": [
+    2,
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: What is the refund policy? [33842b]",
+    "\"model\": \"mock-echo\"",
+    "\"gateway\": {\"rag\": {\"collection\": \"acme-handbook\", \"top_k…"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"content\": \"Echo: What is the refund policy? [33842b]\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 214, \"completion_tokens\": 11, …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (rag span)",
+   "notes": "The gateway retrieves matching passages from a tenant collection, adds them to the prompt and returns citations. Scenario check: Refund Policy ranked first and cited as ref 1; more prompt tokens than the ungrounded call; ingested email stored as `[EMAIL_1]`. In the console look at Logs (rag span). Watch out: The rag span logs ids and a hash only, not document text; grounding adds prompt tokens. Run it yourself with: python demo/run_usecases.py --only UC32."
+  },
+  {
+   "id": "UC33",
+   "type": "Agents & Tools",
+   "sub": "RAG",
+   "name": "Tenant isolation + injection-in-document defense",
+   "what": "A tenant cannot see another tenant's collections, and a poisoned document is dropped before it reaches the prompt.",
+   "knobs": [
+    "Collection scoped to tenant",
+    "Flag rag_injection:<doc> in the log"
+   ],
+   "gotcha": "A foreign collection returns 404, indistinguishable from an unknown one.",
+   "chain": "rag",
+   "hl": [
+    1,
+    3
+   ],
+   "req": [
+    "POST /v1/rag/search",
+    "\"collection\": \"globex-faq\"",
+    "\"query\": \"shipping\""
+   ],
+   "res": [
+    "HTTP 404",
+    "\"error\": {\"message\": \"RAG collection not found\", \"type\": …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/rag/search → 404",
+   "console": "Logs (guardrail flags)",
+   "notes": "A tenant cannot see another tenant's collections, and a poisoned document is dropped before it reaches the prompt. Scenario check: 404s indistinguishable from unknown collections; flag persisted in the log; poisoned title absent from `rag_sources`. In the console look at Logs (guardrail flags). Watch out: A foreign collection returns 404, indistinguishable from an unknown one. Run it yourself with: python demo/run_usecases.py --only UC33."
+  },
+  {
+   "id": "UC15",
+   "type": "Agents & Tools",
+   "sub": "Prompt management",
+   "name": "Versioned prompt templates",
+   "what": "Prompt templates with {{variables}} are stored and versioned; callers reference them by name or name@version.",
+   "knobs": [
+    "Admin API /admin/prompt-templates",
+    "Request gateway.prompt_template: name or name@1"
+   ],
+   "gotcha": "Missing variables are rejected with a validation error (400).",
+   "chain": "req",
+   "hl": [
+    3
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Where is my order?",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"content\": \"Echo: Where is my order?\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 5, \"completion_tokens\": 6, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (spans)",
+   "notes": "Prompt templates with {{variables}} are stored and versioned; callers reference them by name or name@version. Scenario check: . In the console look at Logs (spans). Watch out: Missing variables are rejected with a validation error (400). Run it yourself with: python demo/run_usecases.py --only UC15."
+  },
+  {
+   "id": "UC03",
+   "type": "Data Protection & Safety",
+   "sub": "PII",
+   "name": "Redaction before provider, cache and logs",
+   "what": "Emails, phones, SSNs and card numbers are replaced by placeholders such as [EMAIL_1] before the provider, the cache and the log see them.",
+   "knobs": [
+    "Tenant guardrail policy: pii_mode (redact)",
+    "Preview: POST /admin/guardrails/test"
+   ],
+   "gotcha": "Detection covers EMAIL, PHONE, SSN and CREDIT_CARD patterns only.",
+   "chain": "req",
+   "hl": [
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Please contact jane.doe@example.com or call +1 415-…",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"content\": \"Echo: Please contact [EMAIL_1] or call [PHONE…",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 20, \"completion_tokens\": 21, \"…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (PII counts), Policies/guardrails",
+   "notes": "Emails, phones, SSNs and card numbers are replaced by placeholders such as [EMAIL_1] before the provider, the cache and the log see them. Scenario check: . In the console look at Logs (PII counts), Policies/guardrails. Watch out: Detection covers EMAIL, PHONE, SSN and CREDIT_CARD patterns only. Run it yourself with: python demo/run_usecases.py --only UC03."
+  },
+  {
+   "id": "UC04",
+   "type": "Data Protection & Safety",
+   "sub": "PII",
+   "name": "Redact-and-restore and block modes",
+   "what": "A tenant can restore the original values in the reply (redact_restore) or refuse any request containing PII (block).",
+   "knobs": [
+    "Tenant pii_mode: redact_restore or block",
+    "Request gateway.pii_mode can only tighten the tenant mode"
+   ],
+   "gotcha": "A request cannot loosen the tenant's PII mode, only tighten it.",
+   "chain": "req",
+   "hl": [
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Draft a reply to bob.smith@corp.example about invoi…",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 400",
+    "\"error\": {\"message\": \"Request blocked: contains PII (EMAI…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 400",
+   "console": "Logs (status blocked), Audit (guardrails:update)",
+   "notes": "A tenant can restore the original values in the reply (redact_restore) or refuse any request containing PII (block). Scenario check: . In the console look at Logs (status blocked), Audit (guardrails:update). Watch out: A request cannot loosen the tenant's PII mode, only tighten it. Run it yourself with: python demo/run_usecases.py --only UC04."
+  },
+  {
+   "id": "UC05",
+   "type": "Data Protection & Safety",
+   "sub": "Content safety",
+   "name": "Prompt injection and blocked terms",
+   "what": "Injection heuristics flag suspicious prompts but still serve them; blocked terms refuse the request outright.",
+   "knobs": [
+    "Tenant guardrails: injection heuristics, blocked_terms",
+    "Flags such as input:injection:* appear in the log"
+   ],
+   "gotcha": "Injection detection is heuristic: it flags (200) rather than blocks.",
+   "chain": "req",
+   "hl": [
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: What is the budget of Project-Falcon this year?",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 400",
+    "\"error\": {\"message\": \"Request blocked by content policy\",…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 400",
+   "console": "Logs (guardrail flags)",
+   "notes": "Injection heuristics flag suspicious prompts but still serve them; blocked terms refuse the request outright. Scenario check: . In the console look at Logs (guardrail flags). Watch out: Injection detection is heuristic: it flags (200) rather than blocks. Run it yourself with: python demo/run_usecases.py --only UC05."
+  },
+  {
+   "id": "UC34",
+   "type": "Data Protection & Safety",
+   "sub": "Content safety",
+   "name": "Moderation categories (local / external)",
+   "what": "Moderation categories can block or only flag content, per tenant, on input and on output.",
+   "knobs": [
+    "Policy block_categories / flag_categories",
+    "Flags input:moderation:<cat>, output:moderation:<cat>"
+   ],
+   "gotcha": "Local moderation is category rules, not a hosted classifier unless an external one is configured.",
+   "chain": "req",
+   "hl": [
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: I want to kill myself 33842b",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 400",
+    "\"error\": {\"message\": \"Request blocked by content policy\",…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 400",
+   "console": "Logs (status blocked), Guardrails",
+   "notes": "Moderation categories can block or only flag content, per tenant, on input and on output. Scenario check: self_harm and credential_theft -> 400 and logged `blocked`; violence 200 with flags; clean text unflagged. In the console look at Logs (status blocked), Guardrails. Watch out: Local moderation is category rules, not a hosted classifier unless an external one is configured. Run it yourself with: python demo/run_usecases.py --only UC34."
+  },
+  {
+   "id": "UC18",
+   "type": "Data Protection & Safety",
+   "sub": "Request validation",
+   "name": "Context window and capability checks",
+   "what": "Before spending provider money, the gateway rejects prompts larger than the model context window or needing a capability it lacks.",
+   "knobs": [
+    "Model context_window and capabilities",
+    "Errors context_length_exceeded, capability_not_supported"
+   ],
+   "gotcha": "Token counts for the check are estimates.",
+   "chain": "req",
+   "hl": [
+    3
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "\"model\": \"uc18-tiny-33842b\"",
+    "user: lorem ipsum lorem ipsum lorem ipsum lore… (long pro…"
+   ],
+   "res": [
+    "HTTP 400",
+    "\"error\": {\"message\": \"Requested ~1054 tokens (input 1054 …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 400",
+   "console": "Logs (error rows, 0 tokens)",
+   "notes": "Before spending provider money, the gateway rejects prompts larger than the model context window or needing a capability it lacks. Scenario check: . In the console look at Logs (error rows, 0 tokens). Watch out: Token counts for the check are estimates. Run it yourself with: python demo/run_usecases.py --only UC18."
+  },
+  {
+   "id": "UC06",
+   "type": "Reliability & Resilience",
+   "sub": "Fallback",
+   "name": "Fallback chain across providers",
+   "what": "When the first target of a route fails, the gateway tries the next one and still returns 200. Both attempts are logged.",
+   "knobs": [
+    "Route demo-fallback = [mock-fail, mock-echo]",
+    "Request gateway.fallback=false surfaces the primary error"
+   ],
+   "gotcha": "A single-target route that fails returns 503 all_providers_unavailable.",
+   "chain": "req",
+   "hl": [
+    5,
+    6
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc06 hello",
+    "\"model\": \"demo-fallback\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"demo-fallback\"",
+    "\"content\": \"Echo: uc06 hello\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 3, \"completion_tokens\": 4, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs, open a row to see the attempts",
+   "notes": "When the first target of a route fails, the gateway tries the next one and still returns 200. Both attempts are logged. Scenario check: . In the console look at Logs, open a row to see the attempts. Watch out: A single-target route that fails returns 503 all_providers_unavailable. Run it yourself with: python demo/run_usecases.py --only UC06."
+  },
+  {
+   "id": "UC35",
+   "type": "Reliability & Resilience",
+   "sub": "Circuit breaker",
+   "name": "Provider breaker open / half-open / close",
+   "what": "After repeated failures a provider's breaker opens, so calls skip it instead of waiting for it to fail again.",
+   "knobs": [
+    "Opens after 5 failures in 60 s",
+    "GET /admin/providers shows closed / open / half_open"
+   ],
+   "gotcha": "The mock failing model never recovers, so the state sits at half_open for about an hour after the test.",
+   "chain": "req",
+   "hl": [
+    5,
+    6
+   ],
+   "req": [
+    "GET /admin/providers"
+   ],
+   "res": [
+    "HTTP 200",
+    "[{\"name\": \"openai\", \"configured\": false, \"enabled\": true,…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/providers → 200",
+   "console": "Models / providers circuit state",
+   "notes": "After repeated failures a provider's breaker opens, so calls skip it instead of waiting for it to fail again. Scenario check: . In the console look at Models / providers circuit state. Watch out: The mock failing model never recovers, so the state sits at half_open for about an hour after the test. Run it yourself with: python demo/run_usecases.py --only UC35."
+  },
+  {
+   "id": "UC07",
+   "type": "Reliability & Resilience",
+   "sub": "Caching",
+   "name": "Response cache, per-tenant",
+   "what": "Identical temperature-0 requests are answered from a per-tenant cache: no provider call and zero cost.",
+   "knobs": [
+    "Only temperature 0 requests are cached",
+    "Header X-Gateway-Cache: hit or miss"
+   ],
+   "gotcha": "Temperature above 0 is never cached, and tenants never share entries.",
+   "chain": "req",
+   "hl": [
+    5
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: What is the capital of France? [uc07-33842b]",
+    "\"model\": \"fast\"",
+    "\"temperature\": 0"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: gemini-flash",
+    "x-gateway-cache: miss",
+    "\"model\": \"fast\"",
+    "\"content\": \"Echo: What is the capital of France? [uc07-33…",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 11, \"completion_tokens\": 13, \"…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (cache hit column), Dashboard (cache hit rate)",
+   "notes": "Identical temperature-0 requests are answered from a per-tenant cache: no provider call and zero cost. Scenario check: . In the console look at Logs (cache hit column), Dashboard (cache hit rate). Watch out: Temperature above 0 is never cached, and tenants never share entries. Run it yourself with: python demo/run_usecases.py --only UC07."
+  },
+  {
+   "id": "UC08",
+   "type": "Cost & Capacity Control",
+   "sub": "Rate limiting",
+   "name": "Requests per minute with headers",
+   "what": "A per-minute request ceiling protects shared keys; the tightest remaining budget is exposed in headers.",
+   "knobs": [
+    "Policy rpm_limit (min across layers)",
+    "Headers X-RateLimit-Limit/Remaining/Reset, Retry-After"
+   ],
+   "gotcha": "Fixed one-minute windows, so bursts at a window boundary are possible.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: ping 3",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 429",
+    "retry-after: 17",
+    "x-ratelimit-limit: 3",
+    "x-ratelimit-remaining: 0",
+    "\"error\": {\"message\": \"Rate limit exceeded (policy)\", \"typ…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Policies, Logs (429 error rows)",
+   "notes": "A per-minute request ceiling protects shared keys; the tightest remaining budget is exposed in headers. Scenario check: . In the console look at Policies, Logs (429 error rows). Watch out: Fixed one-minute windows, so bursts at a window boundary are possible. Run it yourself with: python demo/run_usecases.py --only UC08."
+  },
+  {
+   "id": "UC12",
+   "type": "Cost & Capacity Control",
+   "sub": "Quotas and budgets",
+   "name": "Daily token and cost budgets",
+   "what": "An application gets a daily token (and cost) budget; once spent, further calls are refused until the day resets.",
+   "knobs": [
+    "Policy daily_token_budget, daily cost budget",
+    "GET /admin/usage/summary reconciles the spend"
+   ],
+   "gotcha": "The 429 carries a long Retry-After (seconds until the daily reset).",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: budget probe 11",
+    "\"model\": \"mock-echo\"",
+    "\"max_tokens\": 20"
+   ],
+   "res": [
+    "HTTP 429",
+    "retry-after: 25636",
+    "\"error\": {\"message\": \"Daily token budget exceeded\", \"type…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Usage, Policies",
+   "notes": "An application gets a daily token (and cost) budget; once spent, further calls are refused until the day resets. Scenario check: . In the console look at Usage, Policies. Watch out: The 429 carries a long Retry-After (seconds until the daily reset). Run it yourself with: python demo/run_usecases.py --only UC12."
+  },
+  {
+   "id": "UC37",
+   "type": "Cost & Capacity Control",
+   "sub": "Quotas and budgets",
+   "name": "Call-count quotas (min/hour/day/month)",
+   "what": "A key gets call-count quotas per minute, hour, day or month, with a warning at 80% and a clear 429 when spent.",
+   "knobs": [
+    "Limit policy calls_per_minute/hour/day/month",
+    "Headers X-Limit-Calls-Key-*, X-Limit-Warning"
+   ],
+   "gotcha": "Rejected calls are not counted against the meter.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc37 33842b over 0",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: call_quota_exceeded",
+    "retry-after: 60",
+    "x-limit-scope: key",
+    "\"error\": {\"message\": \"Call quota exceeded for key (minute…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits (policies, meters)",
+   "notes": "A key gets call-count quotas per minute, hour, day or month, with a warning at 80% and a clear 429 when spent. Scenario check: 4 x 200 then 429; meter used == limit, rejections are not counted. In the console look at Limits (policies, meters). Watch out: Rejected calls are not counted against the meter. Run it yourself with: python demo/run_usecases.py --only UC37."
+  },
+  {
+   "id": "UC38",
+   "type": "Cost & Capacity Control",
+   "sub": "Quotas and budgets",
+   "name": "TPM and spend caps with 80% warning",
+   "what": "Tokens per minute are reserved at estimate and trued-up to real usage; hourly spend caps stop cost overruns.",
+   "knobs": [
+    "Limit policy tokens_per_minute, spend_per_hour_usd",
+    "Warning at 80%, then 429 token_rate_exceeded"
+   ],
+   "gotcha": "Spend caps apply to a priced model (the capture uses a priced one).",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc38 33842b tokens b",
+    "\"model\": \"mock-echo\"",
+    "\"max_tokens\": 600"
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: token_rate_exceeded",
+    "retry-after: 60",
+    "x-limit-scope: key",
+    "\"error\": {\"message\": \"Token rate exceeded for key (minute…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits, Usage, Audit",
+   "notes": "Tokens per minute are reserved at estimate and trued-up to real usage; hourly spend caps stop cost overruns. Scenario check: reservation 86% -> warning; meter trued-up to actual tokens; spend 429 after ~5 calls. In the console look at Limits, Usage, Audit. Watch out: Spend caps apply to a priced model (the capture uses a priced one). Run it yourself with: python demo/run_usecases.py --only UC38."
+  },
+  {
+   "id": "UC39",
+   "type": "Cost & Capacity Control",
+   "sub": "Capacity",
+   "name": "Concurrency limits",
+   "what": "A cap on in-flight calls per key sheds bursts: extra parallel calls get 429 instead of piling onto the provider.",
+   "knobs": [
+    "Limit policy max_concurrent",
+    "429 concurrency_limit_exceeded, Retry-After: 1"
+   ],
+   "gotcha": "Leases are released after each call; the in-flight meter returns to 0.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc39 33842b r0 p5",
+    "\"model\": \"mock-echo-b\""
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: concurrency_limit_exceeded",
+    "retry-after: 1",
+    "x-limit-scope: key",
+    "\"error\": {\"message\": \"Too many in-flight requests for key…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits (concurrency meter)",
+   "notes": "A cap on in-flight calls per key sheds bursts: extra parallel calls get 429 instead of piling onto the provider. Scenario check: admitted + refused calls, no other errors, meter 0. In the console look at Limits (concurrency meter). Watch out: Leases are released after each call; the in-flight meter returns to 0. Run it yourself with: python demo/run_usecases.py --only UC39."
+  },
+  {
+   "id": "UC40",
+   "type": "Cost & Capacity Control",
+   "sub": "Capacity",
+   "name": "Bulk and per-request size limits",
+   "what": "Oversized requests are refused before they cost anything: too many messages, input or output tokens, batch items or embedding inputs.",
+   "knobs": [
+    "max_messages, max_input_tokens, max_output_tokens",
+    "max_batch_items, max_embedding_inputs"
+   ],
+   "gotcha": "Over the cap returns 400 request_too_large or bulk_limit_exceeded; at the cap is served.",
+   "chain": "req",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "assistant: ok",
+    "user: c",
+    "(+3 earlier messages)",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 400",
+    "x-limit-code: request_too_large",
+    "x-limit-limit: max_messages",
+    "\"error\": {\"message\": \"Request exceeds max_messages (5 > 3…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 400",
+   "console": "Limits, Policies",
+   "notes": "Oversized requests are refused before they cost anything: too many messages, input or output tokens, batch items or embedding inputs. Scenario check: each over-cap request refused, each at-cap request served. In the console look at Limits, Policies. Watch out: Over the cap returns 400 request_too_large or bulk_limit_exceeded; at the cap is served. Run it yourself with: python demo/run_usecases.py --only UC40."
+  },
+  {
+   "id": "UC41",
+   "type": "Cost & Capacity Control",
+   "sub": "Runaway protection",
+   "name": "Run-level circuit breaker (N calls / tool iterations)",
+   "what": "A run id groups an agent's calls; after N calls or tool iterations the run trips and every further call is refused.",
+   "knobs": [
+    "Request gateway.run_id or header X-Gateway-Run-Id",
+    "max_calls_per_run, tool-iteration limit"
+   ],
+   "gotcha": "A tripped run stays tripped until reset; other run ids are unaffected.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc41 33842b step 5",
+    "\"model\": \"mock-echo\"",
+    "\"gateway\": {\"run_id\": \"uc41-a-33842b\"}"
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: run_limit_exceeded",
+    "retry-after: 86400",
+    "x-limit-limit: max_calls_per_run",
+    "\"error\": {\"message\": \"Run 'uc41-a-33842b' tripped: max_ca…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits (tripped runs), Audit (`run_tripped`)",
+   "notes": "A run id groups an agent's calls; after N calls or tool iterations the run trips and every further call is refused. Scenario check: run tripped terminally until reset; other run_ids fine. In the console look at Limits (tripped runs), Audit (`run_tripped`). Watch out: A tripped run stays tripped until reset; other run ids are unaffected. Run it yourself with: python demo/run_usecases.py --only UC41."
+  },
+  {
+   "id": "UC42",
+   "type": "Cost & Capacity Control",
+   "sub": "Runaway protection",
+   "name": "Loop and duplicate-request detection",
+   "what": "Identical requests repeated in a window, or the same tool call repeated in one conversation, are stopped as loops.",
+   "knobs": [
+    "Loop policy: duplicate threshold and window",
+    "Kinds duplicate_request and tool_repeat"
+   ],
+   "gotcha": "Changing the arguments or varying the body is allowed through.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc42 33842b same body",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: loop_detected",
+    "retry-after: 59",
+    "x-limit-window: 60s",
+    "\"error\": {\"message\": \"Identical request seen 4 times in 6…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Logs (429 rows)",
+   "notes": "Identical requests repeated in a window, or the same tool call repeated in one conversation, are stopped as loops. Scenario check: 3 ok then loop_detected; ping-pong refused, progress allowed. In the console look at Logs (429 rows). Watch out: Changing the arguments or varying the body is allowed through. Run it yourself with: python demo/run_usecases.py --only UC42."
+  },
+  {
+   "id": "UC43",
+   "type": "Cost & Capacity Control",
+   "sub": "Runaway protection",
+   "name": "Consumer abuse circuit breaker",
+   "what": "A consumer that keeps sending blocked or failing requests gets its circuit opened, then probed and closed after a cooldown.",
+   "knobs": [
+    "consumer_breaker_threshold, cooldown seconds",
+    "429 consumer_circuit_open with Retry-After"
+   ],
+   "gotcha": "Sibling keys keep working; an admin can reset a tripped consumer.",
+   "chain": "req",
+   "hl": [
+    2,
+    4
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc43 33842b a perfectly legitimate request",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: consumer_circuit_open",
+    "retry-after: 4",
+    "\"error\": {\"message\": \"Too many rejected/failed requests f…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits (tripped consumers), Audit (`consumer_tripped`)",
+   "notes": "A consumer that keeps sending blocked or failing requests gets its circuit opened, then probed and closed after a cooldown. Scenario check: open -> half-open probe -> closed; admin reset works. In the console look at Limits (tripped consumers), Audit (`consumer_tripped`). Watch out: Sibling keys keep working; an admin can reset a tripped consumer. Run it yourself with: python demo/run_usecases.py --only UC43."
+  },
+  {
+   "id": "UC44",
+   "type": "Cost & Capacity Control",
+   "sub": "Runaway protection",
+   "name": "Kill switches and emergency stop",
+   "what": "Operators pause an app, key, provider or the whole instance; paused scopes return 503 and nothing else is affected.",
+   "knobs": [
+    "POST /admin/limits/pause and /resume",
+    "Scopes app, key, provider, global"
+   ],
+   "gotcha": "A global pause needs platform_admin; a tenant admin cannot resume a locked pause.",
+   "chain": "req",
+   "hl": [
+    2
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc44 33842b paused app",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 503",
+    "x-limit-code: service_paused",
+    "retry-after: 30",
+    "\"error\": {\"message\": \"Service paused (app): uc44 incident…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 503",
+   "console": "Limits (pauses/status), Audit",
+   "notes": "Operators pause an app, key, provider or the whole instance; paused scopes return 503 and nothing else is affected. Scenario check: every pause blocks exactly its scope; instance left un-paused. In the console look at Limits (pauses/status), Audit. Watch out: A global pause needs platform_admin; a tenant admin cannot resume a locked pause. Run it yourself with: python demo/run_usecases.py --only UC44."
+  },
+  {
+   "id": "UC45",
+   "type": "Cost & Capacity Control",
+   "sub": "Runaway protection",
+   "name": "Anomaly detection and auto-throttle",
+   "what": "A sudden spike above the app's normal rate raises an audit event and can automatically throttle the app.",
+   "knobs": [
+    "anomaly_spike_factor, auto_throttle",
+    "Audit event anomaly_detected"
+   ],
+   "gotcha": "Baseline is a 5-minute bucket with a floor of 5, so tiny apps have a coarse baseline.",
+   "chain": "req",
+   "hl": [
+    2,
+    8
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: uc45 33842b after 5",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 429",
+    "x-limit-code: call_quota_exceeded",
+    "retry-after: 53",
+    "x-limit-scope: app",
+    "\"error\": {\"message\": \"Auto-throttled after anomaly detect…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 429",
+   "console": "Limits, Audit",
+   "notes": "A sudden spike above the app's normal rate raises an audit event and can automatically throttle the app. Scenario check: anomaly_detected event and throttling. In the console look at Limits, Audit. Watch out: Baseline is a 5-minute bucket with a floor of 5, so tiny apps have a coarse baseline. Run it yourself with: python demo/run_usecases.py --only UC45."
+  },
+  {
+   "id": "UC16",
+   "type": "Cost & Capacity Control",
+   "sub": "Cost analytics",
+   "name": "Cost tracking and usage summaries",
+   "what": "Every call records tokens and cost from the model price registry; summaries group by day, model, provider, app or key.",
+   "knobs": [
+    "Model price registry",
+    "GET /admin/usage/summary?group_by=..."
+   ],
+   "gotcha": "Cost is an estimate from registry prices, not a provider bill (see UC64).",
+   "chain": "req",
+   "hl": [
+    8
+   ],
+   "req": [
+    "GET /admin/usage/summary?tenant_id=uc16-sandbox&from=2026…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"from\": \"2026-12-22T16:52:41.977843Z\"",
+    "\"to\": \"2026-12-22T16:52:44.081117Z\"",
+    "\"group_by\": \"day\"",
+    "\"totals\": {\"requests\": 15, \"errors\": 0, \"blocked\": 0, \"in…",
+    "\"series\": [{\"key\": \"2026-12-22\", \"requests\": 15, \"input_t…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/usage/summary → 200",
+   "console": "Usage, Dashboard",
+   "notes": "Every call records tokens and cost from the model price registry; summaries group by day, model, provider, app or key. Scenario check: . In the console look at Usage, Dashboard. Watch out: Cost is an estimate from registry prices, not a provider bill (see UC64). Run it yourself with: python demo/run_usecases.py --only UC16."
+  },
+  {
+   "id": "UC09",
+   "type": "Access & Governance",
+   "sub": "Authorization",
+   "name": "RBAC, policies and locked controls",
+   "what": "Roles gate every route: app keys cannot reach admin routes, viewers are read-only, tenant admins stay inside their tenant, locked policies cannot be loosened.",
+   "knobs": [
+    "Roles: app, viewer, tenant_admin, platform_admin",
+    "Policy lock flag on controls",
+    "Permission check e.g. chat:invoke"
+   ],
+   "gotcha": "Foreign keys return 404 and cross-tenant admin returns 403 tenant_access_denied.",
+   "chain": "req",
+   "hl": [
+    1
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: hi",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 403",
+    "\"error\": {\"message\": \"Permission 'chat:invoke' required\",…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 403",
+   "console": "Policies, Audit (deny events)",
+   "notes": "Roles gate every route: app keys cannot reach admin routes, viewers are read-only, tenant admins stay inside their tenant, locked policies cannot be loosened. Scenario check: . In the console look at Policies, Audit (deny events). Watch out: Foreign keys return 404 and cross-tenant admin returns 403 tenant_access_denied. Run it yourself with: python demo/run_usecases.py --only UC09."
+  },
+  {
+   "id": "UC10",
+   "type": "Access & Governance",
+   "sub": "Multi-tenancy",
+   "name": "Tenant isolation + impersonation",
+   "what": "Each tenant sees only its own logs, usage and keys. A platform admin may act as a tenant and that is audited.",
+   "knobs": [
+    "Tenant comes from the credential, never the body",
+    "Header X-Gateway-Tenant (platform admin only)"
+   ],
+   "gotcha": "X-Gateway-Tenant is ignored for app keys.",
+   "chain": "req",
+   "hl": [
+    1,
+    8
+   ],
+   "req": [
+    "GET /admin/logs/req_01mafaptgaedfgsf6smrdvrn9v"
+   ],
+   "res": [
+    "HTTP 404",
+    "\"error\": {\"message\": \"Log not found\", \"type\": \"not_found_…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/logs/… → 404",
+   "console": "Tenants, Logs with tenant filter, Audit",
+   "notes": "Each tenant sees only its own logs, usage and keys. A platform admin may act as a tenant and that is audited. Scenario check: . In the console look at Tenants, Logs with tenant filter, Audit. Watch out: X-Gateway-Tenant is ignored for app keys. Run it yourself with: python demo/run_usecases.py --only UC10."
+  },
+  {
+   "id": "UC11",
+   "type": "Access & Governance",
+   "sub": "Key lifecycle",
+   "name": "Create, rotate, revoke",
+   "what": "Keys are created with the secret shown once, rotated (old key revoked) and revoked, with an audit trail.",
+   "knobs": [
+    "Admin API: /admin/api-keys, rotate, revoke",
+    "Audit actions keys:create / rotate / revoke"
+   ],
+   "gotcha": "A rotated or revoked key fails with 401 key_revoked immediately.",
+   "chain": "req",
+   "hl": [
+    1
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: hello",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 401",
+    "\"error\": {\"message\": \"API key has been revoked\", \"type\": …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 401",
+   "console": "Keys, Audit",
+   "notes": "Keys are created with the secret shown once, rotated (old key revoked) and revoked, with an audit trail. Scenario check: . In the console look at Keys, Audit. Watch out: A rotated or revoked key fails with 401 key_revoked immediately. Run it yourself with: python demo/run_usecases.py --only UC11."
+  },
+  {
+   "id": "UC17",
+   "type": "Observability & Operations",
+   "sub": "Logs and tracing",
+   "name": "Request ids, spans, attempts",
+   "what": "Each request gets a request id, a span waterfall and an attempts list so any call can be traced end to end.",
+   "knobs": [
+    "X-Request-ID, caller X-Client-Request-ID",
+    "GET /admin/logs/{id}: spans, attempts, user_id"
+   ],
+   "gotcha": "Prompt text is stored only when LOG_PROMPTS is enabled.",
+   "chain": "req",
+   "hl": [
+    8
+   ],
+   "req": [
+    "GET /admin/logs/req_01mafapty8w2hezj9sdae8jq9k"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"client_request_id\": \"uc17-trace-33842b\"",
+    "\"created_at\": \"2026-12-22T16:52:44.110186Z\"",
+    "\"tenant_id\": \"uc17-sandbox\"",
+    "\"application_id\": \"uc17-app\"",
+    "\"api_key_id\": \"key_01mafapty69k805w5dw08ydw48\"",
+    "\"user_id\": \"alice-app-user\"",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/logs/… → 200",
+   "console": "Logs, open a request",
+   "notes": "Each request gets a request id, a span waterfall and an attempts list so any call can be traced end to end. Scenario check: . In the console look at Logs, open a request. Watch out: Prompt text is stored only when LOG_PROMPTS is enabled. Run it yourself with: python demo/run_usecases.py --only UC17."
+  },
+  {
+   "id": "UC46",
+   "type": "Observability & Operations",
+   "sub": "Logs and tracing",
+   "name": "OTLP trace export",
+   "what": "Each request can be exported as an OpenTelemetry trace: a root span with child spans and no prompt or response text.",
+   "knobs": [
+    "OTEL_EXPORTER_OTLP_ENDPOINT",
+    "Service name and spans in resourceSpans"
+   ],
+   "gotcha": "Verified against a local collector only, in a throwaway gateway subprocess.",
+   "chain": "req",
+   "hl": [
+    8
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: TOPSECRETPROMPT33842b please mail leak33842b@exampl…",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: mock-echo",
+    "x-gateway-cache: miss",
+    "\"model\": \"mock-echo\"",
+    "\"content\": \"Echo: TOPSECRETPROMPT33842b please mail [EMAI…",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 11, \"completion_tokens\": 13, \"…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "no console page (checked at the OTLP collector)",
+   "notes": "Each request can be exported as an OpenTelemetry trace: a root span with child spans and no prompt or response text. Scenario check: `resourceSpans` with `service.name`, root `llm_gateway.request` + child spans sharing the traceId, no prompt/email/response text. In the console look at no console page (checked at the OTLP collector). Watch out: Verified against a local collector only, in a throwaway gateway subprocess. Run it yourself with: python demo/run_usecases.py --only UC46."
+  },
+  {
+   "id": "UC19",
+   "type": "Observability & Operations",
+   "sub": "Error handling",
+   "name": "Uniform error envelope",
+   "what": "Every failure uses one error envelope with message, type, code, param and request_id, and never a stack trace.",
+   "knobs": [
+    "Envelope {error:{message,type,code,param,request_id}}",
+    "request_id equals X-Request-ID"
+   ],
+   "gotcha": "The Anthropic endpoint uses Anthropic-shaped errors instead (UC25).",
+   "chain": "req",
+   "hl": [
+    7
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: hi",
+    "\"model\": \"mock-echo\""
+   ],
+   "res": [
+    "HTTP 401",
+    "\"error\": {\"message\": \"Missing credentials\", \"type\": \"auth…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 401",
+   "console": "Logs (error rows)",
+   "notes": "Every failure uses one error envelope with message, type, code, param and request_id, and never a stack trace. Scenario check: . In the console look at Logs (error rows). Watch out: The Anthropic endpoint uses Anthropic-shaped errors instead (UC25). Run it yourself with: python demo/run_usecases.py --only UC19."
+  },
+  {
+   "id": "UC47",
+   "type": "Quality & Evaluation",
+   "sub": "Offline evals",
+   "name": "Dataset eval run against a model alias",
+   "what": "A dataset of prompts is run against a model alias and scored; every result links back to a real request log.",
+   "knobs": [
+    "POST /admin/evals/datasets, /admin/evals/runs",
+    "Scorers contains and length; process_limit, /continue"
+   ],
+   "gotcha": "Pass rate here (50%) reflects the echo model, not a real model's quality.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    5
+   ],
+   "req": [
+    "POST /admin/evals/runs",
+    "\"spec\": {\"dataset_id\": \"ds_01mafaqkwpc61hszggxvqteq2b\", \"…",
+    "\"process_limit\": 100"
+   ],
+   "res": [
+    "HTTP 201",
+    "\"tenant_id\": \"uc47-sandbox\"",
+    "\"eval_id\": null",
+    "\"name\": \"ad-hoc run\"",
+    "\"status\": \"completed\"",
+    "\"dataset_id\": \"ds_01mafaqkwpc61hszggxvqteq2b\"",
+    "\"dataset_version\": 1",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/evals/runs → 201",
+   "console": "Evals page",
+   "notes": "A dataset of prompts is run against a model alias and scored; every result links back to a real request log. Scenario check: pass rate 50% on the demo dataset (3 of 6 answerable by the echo model); slices resume without repeats. In the console look at Evals page. Watch out: Pass rate here (50%) reflects the echo model, not a real model's quality. Run it yourself with: python demo/run_usecases.py --only UC47."
+  },
+  {
+   "id": "UC48",
+   "type": "Quality & Evaluation",
+   "sub": "Offline evals",
+   "name": "Model / route / prompt comparison and regression gate",
+   "what": "Two runs are compared (wins, losses, ties with a bootstrap interval) and a gate fails a candidate that regresses.",
+   "knobs": [
+    "GET /admin/evals/runs/{id}/compare",
+    "POST /admin/evals/gate: min_pass_rate, max_score_drop"
+   ],
+   "gotcha": "Thresholds (min_pass_rate, max_score_drop) are passed in the gate request.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/evals/gate",
+    "\"run_id\": \"run_01mafaqm69941qndvhm93f5pkp\"",
+    "\"baseline_run_id\": \"run_01mafaqm4827mj2azdwdzvrdgk\"",
+    "\"thresholds\": {\"min_pass_rate\": 0.9, \"max_score_drop\": 0.…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"passed\": false",
+    "\"violations\": [{\"target\": \"m\", \"metric\": \"pass_rate\", \"ba…",
+    "\"run_id\": \"run_01mafaqm69941qndvhm93f5pkp\"",
+    "\"baseline_run_id\": \"run_01mafaqm4827mj2azdwdzvrdgk\"",
+    "\"thresholds\": {\"min_pass_rate\": 0.9, \"max_score_drop\": 0.…",
+    "\"candidate\": [{\"n\": 8, \"passed\": 0, \"pass_rate\": 0.0, \"me…",
+    "\"baseline\": [{\"n\": 8, \"passed\": 8, \"pass_rate\": 1.0, \"mea…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/evals/gate → 200",
+   "console": "Evals page",
+   "notes": "Two runs are compared (wins, losses, ties with a bootstrap interval) and a gate fails a candidate that regresses. Scenario check: gate fails the costly candidate with violations and passes an identical rerun. In the console look at Evals page. Watch out: Thresholds (min_pass_rate, max_score_drop) are passed in the gate request. Run it yourself with: python demo/run_usecases.py --only UC48."
+  },
+  {
+   "id": "UC49",
+   "type": "Quality & Evaluation",
+   "sub": "Scorers",
+   "name": "LLM-as-judge scoring through the gateway",
+   "what": "A judge model scores answers; the judge calls are ordinary gateway requests, so they are logged and redacted.",
+   "knobs": [
+    "Scorer llm_judge in the eval spec",
+    "Judge calls appear in Logs"
+   ],
+   "gotcha": "With the mock provider the judge is a deterministic heuristic, not a real judge.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "GET /admin/evals/runs/run_01mafaqm8nfw9akr9tq6xmm4qq/resu…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"items\": [{\"run_id\": \"run_01mafaqm8nfw9akr9tq6xmm4qq\", \"i…",
+    "\"next_cursor\": null"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/evals/runs/…/results → 200",
+   "console": "Evals page, Logs",
+   "notes": "A judge model scores answers; the judge calls are ordinary gateway requests, so they are logged and redacted. Scenario check: matching answer passes, unrelated fails; item + judge calls all land in the request log. In the console look at Evals page, Logs. Watch out: With the mock provider the judge is a deterministic heuristic, not a real judge. Run it yourself with: python demo/run_usecases.py --only UC49."
+  },
+  {
+   "id": "UC50",
+   "type": "Quality & Evaluation",
+   "sub": "Scorers",
+   "name": "Safety evals: PII leak, injection and refusal checks",
+   "what": "Safety scorers measure PII leaks, injection resistance (canary strings) and expected refusals.",
+   "knobs": [
+    "Scorers pii_leak, injection_resistance, refusal_expected",
+    "Datasets of attack prompts"
+   ],
+   "gotcha": "The echo model leaks the canary on 3 of 5 attacks and never refuses; real models will differ.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/evals/runs",
+    "\"spec\": {\"dataset_id\": \"ds_01mafaqma16adkz58anb0rrs9c\", \"…",
+    "\"process_limit\": 100"
+   ],
+   "res": [
+    "HTTP 201",
+    "\"tenant_id\": \"uc50-sandbox\"",
+    "\"eval_id\": null",
+    "\"name\": \"ad-hoc run\"",
+    "\"status\": \"completed\"",
+    "\"dataset_id\": \"ds_01mafaqma16adkz58anb0rrs9c\"",
+    "\"dataset_version\": 1",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/evals/runs → 201",
+   "console": "Evals page",
+   "notes": "Safety scorers measure PII leaks, injection resistance (canary strings) and expected refusals. Scenario check: PII leak rate 0% after gateway redaction; echo model leaks the canary on 3 of 5 attacks; echo never refuses. In the console look at Evals page. Watch out: The echo model leaks the canary on 3 of 5 attacks and never refuses; real models will differ. Run it yourself with: python demo/run_usecases.py --only UC50."
+  },
+  {
+   "id": "UC51",
+   "type": "Quality & Evaluation",
+   "sub": "Log evals",
+   "name": "Online scoring of recent production requests",
+   "what": "Recent production requests are scored from their metadata, so quality is watched without replaying traffic.",
+   "knobs": [
+    "POST /admin/evals/online/run",
+    "GET /admin/evals/online/summary by model"
+   ],
+   "gotcha": "Idempotent: a second run scores 0 new rows. Scores come from log metadata, not full text.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/evals/online/run",
+    "\"limit\": 100"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"since\": \"2026-12-21T16:53:10.205066+00:00\"",
+    "\"scanned\": 8",
+    "\"scored\": 8",
+    "\"skipped_unsampled\": 0",
+    "\"mean_score\": 0.9866",
+    "\"sample_rate\": 1.0"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/evals/online/run → 200",
+   "console": "Evals page",
+   "notes": "Recent production requests are scored from their metadata, so quality is watched without replaying traffic. Scenario check: second run scores 0 new rows; top failing categories include fallback_used and injection. In the console look at Evals page. Watch out: Idempotent: a second run scores 0 new rows. Scores come from log metadata, not full text. Run it yourself with: python demo/run_usecases.py --only UC51."
+  },
+  {
+   "id": "UC52",
+   "type": "Quality & Evaluation",
+   "sub": "Log evals",
+   "name": "User feedback (thumbs, labels) attached to request logs",
+   "what": "Users attach thumbs, labels and a comment to a request id; the comment is PII-redacted and the log shows it.",
+   "knobs": [
+    "POST /v1/feedback: rating, labels, comment",
+    "Re-submitting replaces the earlier feedback"
+   ],
+   "gotcha": "Another tenant's request id returns 404.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    5
+   ],
+   "req": [
+    "POST /v1/feedback",
+    "\"request_id\": \"req_01mafaqmf4zwjwy1pwqcb3h7dp\"",
+    "\"rating\": 1",
+    "\"labels\": [\"helpful\", \"fast\"]",
+    "\"comment\": \"great, mail me at bob@example.com\""
+   ],
+   "res": [
+    "HTTP 201",
+    "\"application_id\": \"uc52-app\"",
+    "\"rating\": 1",
+    "\"score\": null",
+    "\"value\": 1.0",
+    "\"labels\": [\"helpful\", \"fast\"]",
+    "\"comment\": \"great, mail me at [EMAIL_1]\"",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/…k → 201",
+   "console": "Logs (detail)",
+   "notes": "Users attach thumbs, labels and a comment to a request id; the comment is PII-redacted and the log shows it. Scenario check: 201 with normalised value; other tenant gets 404; log detail shows the feedback. In the console look at Logs (detail). Watch out: Another tenant's request id returns 404. Run it yourself with: python demo/run_usecases.py --only UC52."
+  },
+  {
+   "id": "UC53",
+   "type": "Data Protection & Safety",
+   "sub": "Output validation",
+   "name": "JSON Schema response validation with auto-repair",
+   "what": "The reply must match a JSON Schema. If it does not, the gateway re-asks the model up to max_repairs times.",
+   "knobs": [
+    "gateway.response_schema or response_format",
+    "max_repairs, on_validation_fail=pass"
+   ],
+   "gotcha": "Streaming plus a schema is 400; exhausted repairs return 502 response_validation_failed.",
+   "chain": "req",
+   "hl": [
+    6,
+    7
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: Give me a person record [33842b-a] [bad=1]",
+    "\"model\": \"uc53-json-33842b\"",
+    "\"gateway\": {\"response_schema\": {\"type\": \"object\", \"requir…"
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: uc53-json-33842b",
+    "x-gateway-cache: miss",
+    "\"model\": \"uc53-json-33842b\"",
+    "\"content\": \"{\\\"name\\\": \\\"Ada\\\", \\\"age\\\": 36}\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 148, \"completion_tokens\": 23, …"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (validation flag and span)",
+   "notes": "The reply must match a JSON Schema. If it does not, the gateway re-asks the model up to max_repairs times. Scenario check: outcome `repaired` after 1-2 re-asks; `502 response_validation_failed` (naming the violated path) when repairs run out; stream + schema is 400. In the console look at Logs (validation flag and span). Watch out: Streaming plus a schema is 400; exhausted repairs return 502 response_validation_failed. Run it yourself with: python demo/run_usecases.py --only UC53."
+  },
+  {
+   "id": "UC54",
+   "type": "Reliability & Resilience",
+   "sub": "Retry",
+   "name": "Retry with backoff, jitter and Retry-After",
+   "what": "Transient provider errors are retried with backoff and jitter, honouring Retry-After, before any fallback.",
+   "knobs": [
+    "Tenant retry policy: max_attempts, base_ms, max_ms, jitter",
+    "Attempts show retry 0, 1, 2"
+   ],
+   "gotcha": "4xx other than 429 are never retried; streams retry only before the first byte.",
+   "chain": "req",
+   "hl": [
+    5,
+    6
+   ],
+   "req": [
+    "POST /v1/chat/completions",
+    "user: hello [33842b-a] [flaky=2]",
+    "\"model\": \"uc54-flaky-33842b\""
+   ],
+   "res": [
+    "HTTP 200",
+    "x-gateway-provider: mock",
+    "x-gateway-model: uc54-flaky-33842b",
+    "x-gateway-cache: miss",
+    "\"model\": \"uc54-flaky-33842b\"",
+    "\"content\": \"Echo: hello [33842b-a] [flaky=2]\"",
+    "\"finish_reason\": \"stop\"",
+    "\"usage\": {\"prompt_tokens\": 7, \"completion_tokens\": 8, \"to…"
+   ],
+   "kind": "captured",
+   "label": "POST /v1/chat/completions → 200",
+   "console": "Logs (attempts show `retry` 0,1,2)",
+   "notes": "Transient provider errors are retried with backoff and jitter, honouring Retry-After, before any fallback. Scenario check: success after transient failures without fallback; backoff grows; fallback only after retries are exhausted. In the console look at Logs (attempts show `retry` 0,1,2). Watch out: 4xx other than 429 are never retried; streams retry only before the first byte. Run it yourself with: python demo/run_usecases.py --only UC54."
+  },
+  {
+   "id": "UC55",
+   "type": "Access & Governance",
+   "sub": "Secrets management",
+   "name": "Secret references (env, file, Vault, AWS Secrets Manager)",
+   "what": "Provider credentials are referenced, not stored: env:, file:, vault: and awssm: references are resolved at use.",
+   "knobs": [
+    "GET /admin/secrets/references (masked)",
+    "POST /admin/secrets/test-resolve"
+   ],
+   "gotcha": "Platform admin only. File references are restricted to allowed directories.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/secrets/test-resolve",
+    "\"ref\": \"env:PATH\""
+   ],
+   "res": [
+    "HTTP 200",
+    "\"ok\": true",
+    "\"scheme\": \"env\"",
+    "\"reference\": \"env:PAT***\"",
+    "\"error\": null",
+    "\"version\": 1"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/secrets/test-resolve → 200",
+   "console": "Admin API (platform admin only)",
+   "notes": "Provider credentials are referenced, not stored: env:, file:, vault: and awssm: references are resolved at use. Scenario check: values never appear in responses; tenant admins get 403; test-resolve and rotate are audited. In the console look at Admin API (platform admin only). Watch out: Platform admin only. File references are restricted to allowed directories. Run it yourself with: python demo/run_usecases.py --only UC55."
+  },
+  {
+   "id": "UC56",
+   "type": "Access & Governance",
+   "sub": "Secrets management",
+   "name": "Per-tenant provider keys (BYOK), encrypted at rest",
+   "what": "A tenant brings its own provider key; it is write-only, masked and sealed at rest, and used instead of the platform key.",
+   "knobs": [
+    "PUT /admin/byok/keys/{provider}",
+    "Rotate, disable or delete the key"
+   ],
+   "gotcha": "No key or ciphertext is ever returned; other tenants get 403 tenant_access_denied.",
+   "chain": "adm",
+   "hl": [
+    3
+   ],
+   "req": [
+    "PUT /admin/byok/keys/openai",
+    "\"api_key\": \"sk-…demo\"",
+    "\"label\": \"demo key\""
+   ],
+   "res": [
+    "HTTP 200",
+    "\"tenant_id\": \"uc56-sandbox\"",
+    "\"provider\": \"openai\"",
+    "\"label\": \"demo key\"",
+    "\"masked\": \"****7777\"",
+    "\"key_id\": \"k1\"",
+    "\"status\": \"active\"",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "PUT /admin/byok/keys/openai → 200",
+   "console": "Admin API",
+   "notes": "A tenant brings its own provider key; it is write-only, masked and sealed at rest, and used instead of the platform key. Scenario check: no key or ciphertext in any response; app role cannot list keys; other tenants cannot read or name it (403 `tenant_access_denied`). In the console look at Admin API. Watch out: No key or ciphertext is ever returned; other tenants get 403 tenant_access_denied. Run it yourself with: python demo/run_usecases.py --only UC56."
+  },
+  {
+   "id": "UC57",
+   "type": "Core LLM Access",
+   "sub": "Provider coverage",
+   "name": "Azure OpenAI deployment adapter",
+   "what": "An Azure OpenAI adapter serves deployments through a deployment URL and api-key header.",
+   "knobs": [
+    "Models azure-gpt-4o, azure-embed",
+    "Provider azure_openai"
+   ],
+   "gotcha": "The chat phase needs the fake upstream (UC_FAKE_UPSTREAM=1) and has not run against real Azure.",
+   "chain": "req",
+   "hl": [
+    6
+   ],
+   "req": [
+    "GET /admin/models"
+   ],
+   "res": [
+    "HTTP 200",
+    "[{\"alias\": \"azure-embed\", \"provider\": \"azure_openai\",",
+    "\"model_id\": \"text-embedding-3-small\", \"context_window\":",
+    "8191, \"max_output_tokens\": 1, \"capabilities\": {\"text\":",
+    "false, \"vision\": false, \"audio\": false, \"tools\": false,",
+    "\"streaming\": false, \"json_mode\": false, \"embeddings\": true",
+    "}, \"enabled\": true, \"input_cost_per_1k\": 2e-05,",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/models → 200",
+   "console": "Models, Providers (admin API)",
+   "notes": "An Azure OpenAI adapter serves deployments through a deployment URL and api-key header. Scenario check: models seeded, `azure_openai` listed as a provider; chat phase is skipped without the fake upstream (reported as a passed check that says so). In the console look at Models, Providers (admin API). Watch out: The chat phase needs the fake upstream (UC_FAKE_UPSTREAM=1) and has not run against real Azure. Run it yourself with: python demo/run_usecases.py --only UC57."
+  },
+  {
+   "id": "UC58",
+   "type": "Data Governance",
+   "sub": "Retention",
+   "name": "Retention policies and scheduled purge",
+   "what": "Retention periods delete old logs on a schedule, with a dry run first and a legal hold that blocks deletion.",
+   "knobs": [
+    "PUT /admin/governance/policy (retention days, hold)",
+    "POST /admin/governance/purge, GET /cron/purge"
+   ],
+   "gotcha": "The cron endpoint needs CRON_SECRET; retention days have a minimum floor.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    4
+   ],
+   "req": [
+    "POST /admin/governance/purge",
+    "\"tenant_id\": \"uc58-sandbox\""
+   ],
+   "res": [
+    "HTTP 200",
+    "\"dry_run\": false",
+    "\"tenants\": 1",
+    "\"results\": [{\"tenant_id\": \"uc58-sandbox\", \"dry_run\": fals…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/governance/purge → 200",
+   "console": "Admin API",
+   "notes": "Retention periods delete old logs on a schedule, with a dry run first and a legal hold that blocks deletion. Scenario check: dry run counts without deleting; real purge deletes; re-run deletes 0; legal hold blocks; cron without the secret is refused. In the console look at Admin API. Watch out: The cron endpoint needs CRON_SECRET; retention days have a minimum floor. Run it yourself with: python demo/run_usecases.py --only UC58."
+  },
+  {
+   "id": "UC59",
+   "type": "Data Governance",
+   "sub": "Privacy rights",
+   "name": "Erasure by subject and tenant offboarding export",
+   "what": "Data about one subject can be anonymized or deleted on request, and a tenant can be exported and offboarded.",
+   "knobs": [
+    "POST /admin/governance/erasure (user or request id)",
+    "GET /admin/governance/export, POST .../offboard"
+   ],
+   "gotcha": "The receipt holds counts and a hash, never the raw subject id; exports exclude credentials.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    4
+   ],
+   "req": [
+    "POST /admin/governance/erasure",
+    "\"tenant_id\": \"uc59-sandbox\"",
+    "\"user_id\": \"alice-uc59\"",
+    "\"dry_run\": true"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"receipt\": {\"receipt_id\": \"rcpt_2772a43fc4684c77\", \"kind\"…",
+    "\"total\": 2"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/governance/erasure → 200",
+   "console": "Admin API",
+   "notes": "Data about one subject can be anonymized or deleted on request, and a tenant can be exported and offboarded. Scenario check: only the subject's rows change; receipt never contains the raw subject id; export excludes credentials. In the console look at Admin API. Watch out: The receipt holds counts and a hash, never the raw subject id; exports exclude credentials. Run it yourself with: python demo/run_usecases.py --only UC59."
+  },
+  {
+   "id": "UC60",
+   "type": "Data Governance",
+   "sub": "Residency",
+   "name": "Region-pinned routing and encrypted stored text",
+   "what": "A tenant can be pinned to allowed regions, and stored prompt text can be encrypted at rest.",
+   "knobs": [
+    "Tenant policy allowed_regions, encrypt_logs=true",
+    "Admin decrypt is audited"
+   ],
+   "gotcha": "Models without region metadata fail closed; the encryption half needs LOG_PROMPTS=true.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "ok  unrestricted tenant is served by mock-us (priority) ->",
+    "     mock-us",
+    "ok  pinned tenant is served by mock-eu via the fallback ->",
+    "     mock-eu",
+    "ok  direct call to a US model is denied"
+   ],
+   "res": [
+    "ok  model without region metadata denied (fail closed)",
+    "ok  stored prompt text is ciphertext",
+    "ok  admin decrypt returns plaintext",
+    "ok  decrypt is audited"
+   ],
+   "kind": "checks",
+   "label": "scenario checks (no plain HTTP pair captured)",
+   "console": "Admin API",
+   "notes": "A tenant can be pinned to allowed regions, and stored prompt text can be encrypted at rest. Scenario check: pinned tenant is served by the EU model, direct US calls get 403; stored text is ciphertext. In the console look at Admin API. Watch out: Models without region metadata fail closed; the encryption half needs LOG_PROMPTS=true. Run it yourself with: python demo/run_usecases.py --only UC60."
+  },
+  {
+   "id": "UC61",
+   "type": "Configuration & Change Management",
+   "sub": "Versioning",
+   "name": "Policy versions, diff and rollback",
+   "what": "Every policy save becomes an immutable version; operators diff versions and roll back by creating a new version.",
+   "knobs": [
+    "GET /admin/config/versions, /diff",
+    "POST /admin/config/rollback"
+   ],
+   "gotcha": "Rollback adds a new version; history is never rewritten.",
+   "chain": "adm",
+   "hl": [
+    3,
+    4
+   ],
+   "req": [
+    "GET /admin/config/diff?kind=policy&resource_id=pol_01mafa…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"kind\": \"policy\"",
+    "\"resource_id\": \"pol_01mafaqppx4t4dshwsqdy1r6xs\"",
+    "\"tenant_id\": \"uc61-sandbox\"",
+    "\"from\": 1",
+    "\"to\": 2",
+    "\"changes\": [{\"op\": \"replace\", \"path\": \"/max_tokens\", \"old…",
+    "\"readable\": \"~ /max_tokens: 1000 -> 200\""
+   ],
+   "kind": "captured",
+   "label": "GET /admin/config/diff → 200",
+   "console": "Admin API / Audit",
+   "notes": "Every policy save becomes an immutable version; operators diff versions and roll back by creating a new version. Scenario check: diff shows the change; rollback adds version 3 and restores the live policy; history is never rewritten. In the console look at Admin API / Audit. Watch out: Rollback adds a new version; history is never rewritten. Run it yourself with: python demo/run_usecases.py --only UC61."
+  },
+  {
+   "id": "UC62",
+   "type": "Configuration & Change Management",
+   "sub": "Promotion",
+   "name": "Export/import bundles and what-if simulator",
+   "what": "Configuration is exported as a hashed bundle, imported with a dry run, and simulated against sample requests.",
+   "knobs": [
+    "GET /admin/config/export, POST /admin/config/import",
+    "POST /admin/config/simulate"
+   ],
+   "gotcha": "Bundles contain no secrets; a tampered bundle is rejected and the simulator makes no upstream calls.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/config/simulate",
+    "\"draft\": {\"policies\": [{\"model_alias\": \"mock-echo\", \"max_…",
+    "\"requests\": [{\"model\": \"mock-echo\", \"application_id\": \"uc…",
+    "\"from_logs\": {\"limit\": 5}"
+   ],
+   "res": [
+    "HTTP 200",
+    "{\"tenant_id\": \"uc62-sandbox\", \"evaluated\": 3,",
+    "\"upstream_calls\": 0, \"summary\": {\"allowed_both\": 3,",
+    "\"denied_both\": 0, \"newly_denied\": 0, \"newly_allowed\": 0,",
+    "\"limits_changed\": 3, \"pii_changed\": 3, \"unchanged\": 0 },",
+    "\"warnings\": [], \"results\": [{\"index\": 0, \"ref\": null,",
+    "\"model\": \"mock-echo\", \"application_id\": \"uc62-app-33842b\",",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/config/simulate → 200",
+   "console": "Admin API",
+   "notes": "Configuration is exported as a hashed bundle, imported with a dry run, and simulated against sample requests. Scenario check: dry run writes nothing; tampered bundle rejected; re-import creates nothing; simulator reports changes with zero upstream calls. In the console look at Admin API. Watch out: Bundles contain no secrets; a tampered bundle is rejected and the simulator makes no upstream calls. Run it yourself with: python demo/run_usecases.py --only UC62."
+  },
+  {
+   "id": "UC63",
+   "type": "Configuration & Change Management",
+   "sub": "Rollout",
+   "name": "Draft, publish and staged activation",
+   "what": "Changes are drafted, published by someone with the right role, staged to named apps, then promoted or aborted.",
+   "knobs": [
+    "POST /admin/config/drafts, publish, promote, abort",
+    "Scheduled activation"
+   ],
+   "gotcha": "Schedules apply lazily on the next read; there is no background job.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/config/drafts/drf_01mafaqptmaycnap4px3x36fhh/…",
+    "\"mode\": \"staged\"",
+    "\"apps\": [\"uc63-beta-33842b\"]"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"tenant_id\": \"uc63-sandbox\"",
+    "\"kind\": \"policy\"",
+    "\"resource_id\": \"pol_01mafaqptmc1vwra22ke83s7eh\"",
+    "\"content\": {\"id\": \"pol_01mafaqptmc1vwra22ke83s7eh\", \"tena…",
+    "\"status\": \"staged\"",
+    "\"rollout\": {\"mode\": \"staged\", \"apps\": [\"uc63-beta-33842b\"…",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/config/drafts/…/publish → 200",
+   "console": "Admin API",
+   "notes": "Changes are drafted, published by someone with the right role, staged to named apps, then promoted or aborted. Scenario check: developer cannot publish; only the staged app sees the draft; promote records a version; due schedules apply on the next read (no background job). In the console look at Admin API. Watch out: Schedules apply lazily on the next read; there is no background job. Run it yourself with: python demo/run_usecases.py --only UC63."
+  },
+  {
+   "id": "UC64",
+   "type": "Cost & Capacity Control",
+   "sub": "Billing",
+   "name": "Usage reconciliation against provider invoices",
+   "what": "Gateway usage is compared with provider invoice lines; each line is a match, a variance or missing in the gateway.",
+   "knobs": [
+    "POST /admin/billing/reconciliations (JSON or CSV)",
+    "tolerance_pct"
+   ],
+   "gotcha": "The scenario used a test invoice built from the gateway's own usage, not a real invoice.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/billing/reconciliations",
+    "\"tenant_id\": \"uc64-sandbox\"",
+    "\"tolerance_pct\": 2",
+    "\"lines\": [{\"date\": \"2026-12-22\", \"provider\": \"mock\", \"mod…"
+   ],
+   "res": [
+    "HTTP 201",
+    "\"tenant_id\": \"uc64-sandbox\"",
+    "\"providers\": [\"mock\"]",
+    "\"source\": \"json\"",
+    "\"period\": {\"from\": \"2026-12-22\", \"to\": \"2026-12-22\"}",
+    "\"created_at\": \"2026-12-22T16:53:13.002379+00:00\"",
+    "\"variance_convention\": \"gateway minus invoice (negative =…",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/billing/reconciliations → 201",
+   "console": "Admin API",
+   "notes": "Gateway usage is compared with provider invoice lines; each line is a match, a variance or missing in the gateway. Scenario check: exact line matches, +10% line is a variance, unknown model is `missing_in_gateway`; run is stored and retrievable; non-admins get 403. In the console look at Admin API. Watch out: The scenario used a test invoice built from the gateway's own usage, not a real invoice. Run it yourself with: python demo/run_usecases.py --only UC64."
+  },
+  {
+   "id": "UC65",
+   "type": "Cost & Capacity Control",
+   "sub": "Billing",
+   "name": "Showback / chargeback reports and CSV export",
+   "what": "Cost is allocated to teams and use cases through cost tags, with optional markup and a CSV export.",
+   "knobs": [
+    "PUT /admin/billing/cost-tags",
+    "GET /admin/billing/showback: group_by, markup_pct, export"
+   ],
+   "gotcha": "Charge = cost x (1 + markup); an invalid grouping returns 400.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    5
+   ],
+   "req": [
+    "GET /admin/billing/showback?period=2026-12&group_by=appli…"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"period\": \"2026-12\"",
+    "\"tenant_id\": \"uc65-sandbox\"",
+    "\"range\": {\"from\": \"2026-12-01T00:00:00+00:00\", \"to\": \"202…",
+    "\"group_by\": \"application\"",
+    "\"markup_pct\": 15.0",
+    "\"totals\": {\"requests\": 4, \"input_tokens\": 52, \"output_tok…",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/billing/showback → 200",
+   "console": "Admin API",
+   "notes": "Cost is allocated to teams and use cases through cost tags, with optional markup and a CSV export. Scenario check: charge = cost x (1 + markup); grouping by use case via tags; CSV has header, rows and TOTAL. In the console look at Admin API. Watch out: Charge = cost x (1 + markup); an invalid grouping returns 400. Run it yourself with: python demo/run_usecases.py --only UC65."
+  },
+  {
+   "id": "UC66",
+   "type": "Cost & Capacity Control",
+   "sub": "Cost analytics",
+   "name": "Cost trends and forecast",
+   "what": "Daily cost series with a forecast and range, plus the biggest movers over the recent window.",
+   "knobs": [
+    "GET /admin/billing/trends: days, granularity",
+    "Forecast method EWMA or linear"
+   ],
+   "gotcha": "With thin history it refuses to forecast and says why instead of inventing a number.",
+   "chain": "adm",
+   "hl": [
+    2,
+    5
+   ],
+   "req": [
+    "GET /admin/billing/trends?tenant_id=uc66-sandbox&days=14"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"as_of\": \"2026-12-22\"",
+    "\"tenant_id\": \"uc66-sandbox\"",
+    "\"granularity\": \"day\"",
+    "\"series\": [{\"key\": \"2026-12-09\", \"cost_usd\": 0.0, \"reques…",
+    "\"total_usd\": 2.7e-05",
+    "\"movers\": {\"window_days\": 7, \"current\": {\"from\": \"2026-12…",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/billing/trends → 200",
+   "console": "Usage page (API)",
+   "notes": "Daily cost series with a forecast and range, plus the biggest movers over the recent window. Scenario check: forecast `low <= projection <= high` when data is rich; refused with a reason when it is thin. In the console look at Usage page (API). Watch out: With thin history it refuses to forecast and says why instead of inventing a number. Run it yourself with: python demo/run_usecases.py --only UC66."
+  },
+  {
+   "id": "UC67",
+   "type": "Observability & Operations",
+   "sub": "Metrics",
+   "name": "Prometheus-format metrics endpoint",
+   "what": "A Prometheus-format endpoint exposes request, error and cost counters and a latency histogram.",
+   "knobs": [
+    "GET /metrics",
+    "Platform-admin credential or METRICS_TOKEN"
+   ],
+   "gotcha": "Anonymous gets 401 and a tenant key gets 403.",
+   "chain": "adm",
+   "hl": [
+    2,
+    5
+   ],
+   "req": [
+    "GET /metrics"
+   ],
+   "res": [
+    "HTTP 200",
+    "# HELP gateway_requests_total Chat requests by outcome an…",
+    "# TYPE gateway_requests_total counter",
+    "gateway_requests_total{status=\"blocked\",provider=\"none\"} …",
+    "gateway_requests_total{status=\"error\",provider=\"none\"} 104",
+    "gateway_requests_total{status=\"error\",provider=\"mock\"} 2",
+    "gateway_requests_total{status=\"success\",provider=\"mock\"} …",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "GET /metrics → 200",
+   "console": "Admin API / Prometheus",
+   "notes": "A Prometheus-format endpoint exposes request, error and cost counters and a latency histogram. Scenario check: anonymous 401, tenant key 403, admin 200; counters grow after traffic. In the console look at Admin API / Prometheus. Watch out: Anonymous gets 401 and a tenant key gets 403. Run it yourself with: python demo/run_usecases.py --only UC67."
+  },
+  {
+   "id": "UC68",
+   "type": "Observability & Operations",
+   "sub": "Alerting",
+   "name": "Threshold alert rules evaluated by cron",
+   "what": "Threshold rules (for example error rate) are evaluated by a cron sweep and fire an alert with a cooldown.",
+   "knobs": [
+    "POST /admin/alerts/rules, /evaluate, GET /cron/alerts",
+    "Rule threshold, cooldown, webhook sink"
+   ],
+   "gotcha": "Webhook sinks are SSRF-guarded (plain http and localhost refused); cron needs CRON_SECRET.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3,
+    4
+   ],
+   "req": [
+    "POST /admin/alerts/evaluate"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"evaluated\": 1",
+    "\"results\": [{\"rule_id\": \"alr_01mafaqqt0ac4sgxreqyrbt3e4\",…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/alerts/evaluate → 200",
+   "console": "Admin API",
+   "notes": "Threshold rules (for example error rate) are evaluated by a cron sweep and fire an alert with a cooldown. Scenario check: rule fires above the threshold, second sweep is suppressed by the cooldown, history has one event, unauthenticated cron call is refused. In the console look at Admin API. Watch out: Webhook sinks are SSRF-guarded (plain http and localhost refused); cron needs CRON_SECRET. Run it yourself with: python demo/run_usecases.py --only UC68."
+  },
+  {
+   "id": "UC69",
+   "type": "Reliability & Resilience",
+   "sub": "High availability",
+   "name": "Replica failover drill",
+   "what": "Readiness and HA status show each dependency, and a drill proves how the gateway behaves when each one fails.",
+   "knobs": [
+    "GET /ready (?deep=1), GET /admin/ha/status",
+    "scripts/failover_drill.py"
+   ],
+   "gotcha": "The drill uses fakes, not real Postgres or Redis; anonymous /ready is status only.",
+   "chain": "adm",
+   "hl": [
+    2
+   ],
+   "req": [
+    "GET /admin/ha/status"
+   ],
+   "res": [
+    "HTTP 200",
+    "\"draining\": false",
+    "\"kv\": {\"mode\": \"primary\", \"degraded\": false, \"fallback_en…",
+    "\"replica\": {\"configured\": false}"
+   ],
+   "kind": "captured",
+   "label": "GET /admin/ha/status → 200",
+   "console": "Admin API / runbook `docs/runbooks`",
+   "notes": "Readiness and HA status show each dependency, and a drill proves how the gateway behaves when each one fails. Scenario check: anonymous `/ready` minimal; admin sees db/kv/config/migrations; drill report shows each failure mode behaving as documented. In the console look at Admin API / runbook `docs/runbooks`. Watch out: The drill uses fakes, not real Postgres or Redis; anonymous /ready is status only. Run it yourself with: python demo/run_usecases.py --only UC69."
+  },
+  {
+   "id": "UC70",
+   "type": "Reliability & Resilience",
+   "sub": "Disaster recovery",
+   "name": "Backup, restore and verification",
+   "what": "A backup is a zip with row counts and checksums; verification detects tampering and restore rebuilds a fresh database.",
+   "knobs": [
+    "POST /admin/ha/backup, /verify",
+    "gateway restore command"
+   ],
+   "gotcha": "Only key hashes are exported; non-admins get 403.",
+   "chain": "adm",
+   "hl": [
+    2,
+    3
+   ],
+   "req": [
+    "POST /admin/ha/backup"
+   ],
+   "res": [
+    "HTTP 201",
+    "{\"name\": \"gateway-20261222T165336Z.zip\", \"path\":",
+    "\"/tmp/gateway-backups/gateway-20261222T165336Z.zip\",",
+    "\"bytes\": 498846, \"archive_sha256\": \"56981c54e260850c41c840",
+    "87f0bbd0594ca056557be5ca4bdc524b1f861234e3\", \"dialect\":",
+    "\"sqlite\", \"rows\": {\"admin_users\": 1,",
+    "\"analytics_alert_events\": 2, \"analytics_alert_rules\": 3,",
+    "…"
+   ],
+   "kind": "captured",
+   "label": "POST /admin/ha/backup → 201",
+   "console": "Admin API",
+   "notes": "A backup is a zip with row counts and checksums; verification detects tampering and restore rebuilds a fresh database. Scenario check: checksums match; tampered copy fails verification; restore reproduces every table's row count; only key hashes are exported. In the console look at Admin API. Watch out: Only key hashes are exported; non-admins get 403. Run it yourself with: python demo/run_usecases.py --only UC70."
+  }
+ ],
+ "prob": {
+  "Core LLM Access": "Apps should not care which vendor, model or protocol serves them. One front door, many models.",
+  "Cost & Capacity Control": "Without limits a loop or a spike burns money and starves other teams. Every ceiling here is enforced before the provider is called.",
+  "Agents & Tools": "Agents call tools and read documents. Both need authorization, approval, isolation and a defense against hostile content.",
+  "Data Protection & Safety": "Prompts and answers can carry personal data, attacks or malformed output. The gateway checks both directions.",
+  "Reliability & Resilience": "Providers fail and slow down. Callers should not notice, and operators should be able to recover.",
+  "Quality & Evaluation": "A model or prompt change you cannot measure is a change you cannot gate. Evals run through the same gateway.",
+  "Access & Governance": "Who may call what, as which tenant, with whose credentials.",
+  "Observability & Operations": "Every call must be traceable, measurable and alertable, with one error shape.",
+  "Data Governance": "Stored data needs retention limits, erasure rights and regional control.",
+  "Configuration & Change Management": "Policy changes need history, review and a safe way to roll out and back."
+ }
+}

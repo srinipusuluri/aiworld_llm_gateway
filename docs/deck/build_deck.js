@@ -42,6 +42,15 @@ async function main() {
     slideNumber: { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 11, color: C.sl5, align: "right" },
   });
 
+  pres.defineSlideMaster({
+    title: "LIGHTUC", background: { color: C.white },
+    objects: [
+      { text: { text: FOOT, options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontSize: 11, color: C.sl5, margin: 0 } } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.3, w: 12.1, h: 0.85, fontSize: 22, bold: true, color: C.dk, margin: 0, valign: "middle", align: "left", fontFace: "Calibri" }, text: "" } },
+    ],
+    slideNumber: { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 11, color: C.sl5, align: "right" },
+  });
+
   const P = (sx, sy, H) => [(sx * 3.28 + 96) / 2720, (sy * 3.28 - 110) / (H * 1.1333)];
   const slides = [];
   const seen = new Set();
@@ -610,6 +619,100 @@ async function main() {
     T(s, "Questions?", { x: 2.8, y: 2.3, w: 9, h: 1.2, fontSize: 60, bold: true, color: C.white, valign: "middle" });
     T(s, "Run any scenario yourself:  python demo/run_usecases.py --only UCnn", { x: 2.8, y: 3.7, w: 9.5, h: 0.5, fontSize: 20, color: "93C5FD", fontFace: "Courier New" });
     T(s, "Docs: README.md · docs/architecture.md · docs/use-case-taxonomy.md · demo/README.md", { x: 2.8, y: 4.4, w: 9.5, h: 0.5, fontSize: 16, color: "94A3B8" });
+  }
+
+  // ---------- Appendix: use-case deep dive (generated from uc_data.json by uc/gen.py)
+  {
+    const UD = JSON.parse(fs.readFileSync(path.join(HERE, "uc_data.json"), "utf8"));
+    const SECT = "Use-case deep dive";
+    const first = slides.length + 1;
+    const CHAINS = {
+      req: ["Client", "Auth + RBAC", "Limits", "Validate", "Guard + PII", "Route + cache", "Provider", "Output checks", "Log + cost"],
+      adm: ["Admin client", "AuthZ (RBAC)", "Admin API", "Policy / config store", "Audit log", "Console"],
+      tool: ["Agent / MCP client", "Auth + RBAC", "Tool registry", "Argument check", "Approval", "Execute", "Redact + audit"],
+      rag: ["Chat + gateway.rag", "Auth + tenant", "Retrieve top_k", "Injection scan", "Prompt + citations", "Provider"],
+    };
+    const short = (t) => ({ "Core LLM Access": "Core LLM Access", "Cost & Capacity Control": "Cost & Capacity", "Agents & Tools": "Agents & Tools", "Data Protection & Safety": "Protection & Safety", "Reliability & Resilience": "Reliability", "Quality & Evaluation": "Quality & Evals", "Access & Governance": "Access & Governance", "Observability & Operations": "Observability & Ops", "Data Governance": "Data Governance", "Configuration & Change Management": "Config & Change" }[t] || t);
+    // index slides
+    const groups = [[0, 1], [2, 3, 4, 5], [6, 7, 8, 9]];
+    const typeUcs = (t) => UD.ucs.filter((u) => u.type === t);
+    const idxSlides = groups.length;
+    const total = 31 + idxSlides + UD.order.length + UD.ucs.length;
+    groups.forEach((g, gi) => {
+      const s = light(`Use-case index (${gi + 1} of ${idxSlides}): every use case, by type`,
+        "TALK TRACK: This is the map of the deep dive. Each of the 70 use cases has one slide after the divider for its type, titled UCnn, Type, Subtype, Name. Every slide has the same layout: what it does, the pipeline stages involved, a real captured request and response, the knobs and console page, and one honest limit. Pick any use case from this index; the order inside a type follows docs/use-case-taxonomy.md.", SECT);
+      const cols = g.length <= 2 ? 2 : 2;
+      // distribute types over two columns balancing line count
+      const items = g.map((ti) => ({ t: UD.order[ti], u: typeUcs(UD.order[ti]) }));
+      const colsArr = [[], []]; const lens = [0, 0];
+      items.forEach((it) => { const c = lens[0] <= lens[1] ? 0 : 1; colsArr[c].push(it); lens[c] += it.u.length + 1.4; });
+      colsArr.forEach((col, ci) => {
+        const runs = [];
+        col.forEach((it) => {
+          runs.push({ text: `${it.t} (${it.u.length})`, options: { bold: true, color: C.blueD, fontSize: 18, breakLine: true } });
+          it.u.forEach((u) => { runs.push({ text: u.id + "  ", options: { bold: true, color: C.dk, fontSize: 15 } }); runs.push({ text: u.name, options: { color: C.sl7, fontSize: 15, breakLine: true } }); });
+          runs.push({ text: " ", options: { fontSize: 6, breakLine: true } });
+        });
+        T(s, runs, { x: 0.6 + ci * 6.2, y: 1.4, w: 6.0, h: 5.5, valign: "top", paraSpaceAfter: 1 });
+      });
+    });
+    // dividers + UC slides
+    UD.order.forEach((tname, ti) => {
+      const ucs = typeUcs(tname);
+      const subs = []; ucs.forEach((u) => { let e = subs.find((x) => x.s === u.sub); if (!e) { e = { s: u.sub, ids: [] }; subs.push(e); } e.ids.push(u.id); });
+      const s = dark(`TALK TRACK: This section covers ${tname}: ${UD.prob[tname]} It has ${ucs.length} use cases, from ${ucs[0].id} to ${ucs[ucs.length - 1].id} in taxonomy order. The next ${ucs.length} slides each explain one of them with a real captured example.`, SECT);
+      T(s, `${ti + 1} of ${UD.order.length}`, { x: 0.8, y: 0.7, w: 4, h: 0.4, fontSize: 16, color: "93C5FD", bold: true });
+      T(s, tname, { x: 0.8, y: 1.2, w: 5.6, h: 2.4, fontSize: 44, bold: true, color: C.white, valign: "top" });
+      T(s, UD.prob[tname], { x: 0.8, y: 3.7, w: 5.4, h: 1.8, fontSize: 18, color: "CBD5E1", valign: "top" });
+      T(s, `${ucs.length} use cases`, { x: 0.8, y: 5.8, w: 5, h: 0.5, fontSize: 20, bold: true, color: C.amber });
+      s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: 0.9, w: 0.03, h: 5.8, fill: { color: "334155" }, line: { color: "334155", width: 0 } });
+      const runs = [];
+      subs.forEach((e) => { runs.push({ text: e.s, options: { bold: true, color: "93C5FD", fontSize: 18, breakLine: true } }); ucs.filter((u) => u.sub === e.s).forEach((u) => { runs.push({ text: u.id + "  ", options: { bold: true, color: C.white, fontSize: 14 } }); runs.push({ text: u.name, options: { color: "CBD5E1", fontSize: 14, breakLine: true } }); }); });
+      T(s, runs, { x: 6.9, y: 0.8, w: 5.9, h: 6.0, valign: "top", paraSpaceAfter: 2 });
+
+      ucs.forEach((u) => {
+        const title = `${u.id} · ${u.type} › ${u.sub} › ${u.name}`;
+        const sl = pres.addSlide({ masterName: "LIGHTUC", sectionTitle: sec(SECT) });
+        sl.addText(title, { placeholder: "title", align: "left" });
+        sl.addNotes(`TALK TRACK: ${u.notes}`);
+        slides.push(sl);
+        const lab = (t, x, y, w) => T(sl, t, { x, y, w, h: 0.26, fontSize: 12, bold: true, color: C.blueD, charSpacing: 1 });
+        lab("WHAT IT DOES", 0.6, 1.22, 6);
+        T(sl, u.what, { x: 0.6, y: 1.48, w: 12.1, h: 0.62, fontSize: 15, color: C.dk, valign: "top" });
+        // flow diagram
+        const stages = CHAINS[u.chain]; const n = stages.length;
+        lab("PIPELINE STAGES INVOLVED (highlighted)", 0.6, 2.2, 8);
+        const gap = 0.16, cw = (12.1 - gap * (n - 1)) / n, cy = 2.5, ch = 0.52;
+        stages.forEach((st, i) => {
+          const on = u.hl.includes(i); const cx = 0.6 + i * (cw + gap);
+          sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: cy, w: cw, h: ch, rectRadius: 0.08, fill: { color: on ? C.blue : C.sl1 }, line: { color: on ? C.blueD : C.sl3, width: on ? 1.5 : 1 } });
+          T(sl, st, { x: cx + 0.03, y: cy, w: cw - 0.06, h: ch, fontSize: 12, bold: on, color: on ? C.white : C.sl5, align: "center", valign: "middle" });
+          if (i < n - 1) sl.addShape(pres.shapes.LINE, { x: cx + cw + 0.01, y: cy + ch / 2, w: gap - 0.02, h: 0, line: { color: C.sl5, width: 1.25, endArrowType: "triangle" } });
+        });
+        // try it
+        let lbl = u.kind === "captured" ? `TRY IT · ${u.label} (captured, abridged)` : `TRY IT · ${u.label}`;
+        if (lbl.length > 62) lbl = `TRY IT · ${u.label} (abridged)`;
+        lab(lbl, 0.6, 3.2, 6.4);
+        const cb = (lines, y, h, hdrc) => {
+          sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y, w: 6.3, h, rectRadius: 0.06, fill: { color: C.dk }, line: { color: C.dk, width: 0 } });
+          T(sl, lines.map((l, i) => ({ text: l, options: { breakLine: i < lines.length - 1, color: i === 0 && hdrc ? "93C5FD" : "E2E8F0" } })), { x: 0.75, y: y + 0.1, w: 6.0, h: h - 0.2, fontFace: "Courier New", fontSize: 12, valign: "top", paraSpaceAfter: 0 });
+        };
+        const rq = u.req.slice(0, 5), rs = u.res.slice(0, 8);
+        const rqh = 0.2 * rq.length + 0.25, rsh = 0.2 * rs.length + 0.25;
+        cb(rq, 3.48, rqh, u.kind === "captured");
+        cb(rs, 3.48 + rqh + 0.12, rsh, u.kind === "captured");
+        // right column
+        lab("KNOBS", 7.2, 3.2, 3);
+        T(sl, u.knobs.map((k, i) => ({ text: k, options: { bullet: { indent: 14 }, breakLine: i < u.knobs.length - 1 } })), { x: 7.2, y: 3.48, w: 5.55, h: 1.5, fontSize: 13, color: C.dk, valign: "top", paraSpaceAfter: 4 });
+        lab("SEE IT IN THE CONSOLE", 7.2, 5.0, 5);
+        T(sl, u.console, { x: 7.2, y: 5.26, w: 5.55, h: 0.4, fontSize: 13, color: C.dk, valign: "top" });
+        sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.2, y: 5.75, w: 5.55, h: 1.1, rectRadius: 0.08, fill: { color: C.amberL }, line: { color: C.amber, width: 1 } });
+        T(sl, [{ text: "GOTCHA / LIMIT  ", options: { bold: true, fontSize: 12, color: "92400E", breakLine: true } }, { text: u.gotcha, options: { fontSize: 13, color: C.dk } }], { x: 7.35, y: 5.82, w: 5.25, h: 0.96, valign: "top" });
+      });
+    });
+    T(slides[5], `Deep dive: one slide per use case, slides ${first}-${slides.length}`, { x: 7.0, y: 0.55, w: 5.7, h: 0.35, align: "right", fontSize: 14, bold: true, color: C.blueD });
+    T(slides[30], `Appendix: all 70 use cases explained, slides ${first}-${slides.length} (index on slides ${first}-${first + idxSlides - 1})`, { x: 2.8, y: 5.0, w: 9.5, h: 0.5, fontSize: 16, color: "93C5FD" });
+    console.log("deep dive slides", first, "to", slides.length);
   }
 
   await pres.writeFile({ fileName: OUTFILE });
